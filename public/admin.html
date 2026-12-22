@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Chefe — LucroFácil MEI Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="landing-bg" style="min-height:100vh;">
+
+  <!-- Tela de Login Admin -->
+  <div id="admin-login-screen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div class="card" style="width:100%; max-width:420px;">
+      <div class="brand" style="justify-content:center; margin-bottom:18px;">
+        <span class="brand-icon">LF</span>
+        <span>LucroFácil <span class="accent">ADMIN</span></span>
+      </div>
+      <div style="text-align:center; margin-bottom:22px;">
+        <span class="badge badge-gold">👑 Painel do Chefe (Brandon)</span>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:10px;">
+          Digite a chave de administrador para gerenciar pedidos e liberar acessos PIX.
+        </p>
+      </div>
+
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-key-input">Senha de Acesso (x-admin-key)</label>
+          <input type="password" id="admin-key-input" class="form-input mono" placeholder="Digite a senha do Chefe" required />
+        </div>
+        <button type="submit" id="btn-admin-entrar" class="btn btn-primary btn-block">
+          🔓 Acessar Painel Financeiro
+        </button>
+      </form>
+      <div id="login-error" class="text-danger hidden" style="margin-top:12px; font-size:0.85rem; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- Painel Principal Admin -->
+  <div id="admin-panel" class="hidden">
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="brand">
+          <span class="brand-icon">LF</span>
+          <span>Painel do <span class="accent">Chefe</span></span>
+        </div>
+        <div class="nav-actions">
+          <button type="button" id="btn-refresh" class="btn btn-secondary btn-sm">🔄 Atualizar</button>
+          <a href="/" class="btn btn-secondary btn-sm">Ver Página de Vendas</a>
+          <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:32px; padding-bottom:60px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+        <div>
+          <span class="badge badge-emerald">🔑 Chave PIX Recebedora: brandon-rei@hotmail.com</span>
+          <h1 style="font-size:1.7rem; margin-top:8px;">Controle de Vendas & Liberação PIX</h1>
+        </div>
+        <div class="pill-filters" style="margin-bottom:0;" id="admin-filtros">
+          <button type="button" class="pill-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="pill-btn" data-filter="pendente">⏳ Pendentes</button>
+          <button type="button" class="pill-btn" data-filter="pago">✅ Confirmados</button>
+        </div>
+      </div>
+
+      <!-- KPIs Financeiros -->
+      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="kpi-card" style="border-color: rgba(16,185,129,0.35);">
+          <div class="kpi-label">Receita Confirmada no PIX</div>
+          <div id="adm-receita-confirmada" class="kpi-value text-emerald mono">R$ 0,00</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">brandon-rei@hotmail.com</div>
+        </div>
+        <div class="kpi-card" style="border-color: rgba(245,158,11,0.35);">
+          <div class="kpi-label">Receita Pendente (Aguardando PIX)</div>
+          <div id="adm-receita-pendente" class="kpi-value text-gold mono">R$ 0,00</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Pedidos aguardando confirmação</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total de Pedidos</div>
+          <div id="adm-total-pedidos" class="kpi-value mono">0</div>
+          <div id="adm-contagem-detalhe" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">0 pagos • 0 pendentes</div>
+        </div>
+      </div>
+
+      <!-- Lista de Pedidos -->
+      <div class="card">
+        <h2 style="font-size:1.15rem; margin-bottom:16px;">Pedidos Registrados</h2>
+        <div id="admin-pedidos-lista" style="display:flex; flex-direction:column; gap:14px;">
+          <p class="text-muted">Carregando pedidos...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      let adminKey = sessionStorage.getItem('lucrofacil_admin_key') || '';
+      let pedidosCache = [];
+      let filtroAtual = 'todos';
+
+      function formatBRL(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isPago(p) {
+        const s = String(p.status || '').toLowerCase();
+        return s === 'pago' || s === 'confirmado' || s === 'aprovado' || s === 'paid' || s === 'confirmed' || p.pago === true;
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = $('#toast-container');
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : type === 'gold' ? 'toast-gold' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      async function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        return true;
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return '-';
+        try {
+          return new Date(iso).toLocaleString('pt-BR');
+        } catch {
+          return iso;
+        }
+      }
+
+      function renderPedidos() {
+        let receitaConfirmada = 0;
+        let receitaPendente = 0;
+        let qtdPagos = 0;
+        let qtdPendentes = 0;
+
+        pedidosCache.forEach((p) => {
+          const val = Number(p.valor || p.total || 0);
+          if (isPago(p)) {
+            receitaConfirmada += val;
+            qtdPagos++;
+          } else {
+            receitaPendente += val;
+            qtdPendentes++;
+          }
+        });
+
+        $('#adm-receita-confirmada').textContent = formatBRL(receitaConfirmada);
+        $('#adm-receita-pendente').textContent = formatBRL(receitaPendente);
+        $('#adm-total-pedidos').textContent = String(pedidosCache.length);
+        $('#adm-contagem-detalhe').textContent = `${qtdPagos} pagos • ${qtdPendentes} pendentes`;
+
+        const filtrados = pedidosCache.filter((p) => {
+          if (filtroAtual === 'pago') return isPago(p);
+          if (filtroAtual === 'pendente') return !isPago(p);
+          return true;
+        });
+
+        const container = $('#admin-pedidos-lista');
+        if (filtrados.length === 0) {
+          container.innerHTML = '<p class="text-muted">Nenhum pedido encontrado neste filtro.</p>';
+          return;
+        }
+
+        container.innerHTML = filtrados
+          .map((p) => {
+            const pago = isPago(p);
+            const pid = p.pedidoId || p.id;
+            const valor = Number(p.valor || p.total || 0);
+            const token = p.tokenAcesso || p.token || p.accessToken || p.access_token || '';
+            const bump = Boolean(p.orderBump || p.order_bump);
+            const appUrl = token ? `${window.location.origin}/app?token=${encodeURIComponent(token)}` : '';
+            const created = p.criadoEm || p.criado_em || p.createdAt || p.data;
+
+            return `
+              <div style="background:var(--bg-input); border:1px solid ${pago ? 'rgba(16,185,129,0.32)' : 'rgba(245,158,11,0.32)'}; border-radius:14px; padding:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+                  <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <strong style="font-size:1.05rem;">${escapeHtml(p.nome || 'Cliente')}</strong>
+                      <span class="badge ${pago ? 'badge-emerald' : 'badge-gold'}" style="font-size:0.74rem; padding:3px 10px;">
+                        ${pago ? '✅ PIX Confirmado' : '⏳ Aguardando PIX'}
+                      </span>
+                      ${bump ? '<span class="badge badge-gold" style="font-size:0.72rem; padding:3px 9px;">⭐ + Kit Blindagem &amp; Contratos MEI</span>' : ''}
+                    </div>
+                    <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:5px;">
+                      Pedido <span class="mono">#${escapeHtml(pid)}</span> • ${formatDateTime(created)}
+                    </div>
+                    <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:3px;">
+                      📧 ${escapeHtml(p.email || '-')} • 📱 ${escapeHtml(p.whatsapp || '-')}
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="mono ${pago ? 'text-emerald' : 'text-gold'}" style="font-size:1.4rem; font-weight:800;">
+                      ${formatBRL(valor)}
+                    </div>
+                  </div>
+                </div>
+
+                ${
+                  pago && token
+                    ? `
+                      <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:12px; margin-top:12px;">
+                        <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">Link de Acesso Liberado:</div>
+                        <a href="/app?token=${encodeURIComponent(token)}" target="_blank" rel="noopener noreferrer" class="mono text-emerald" style="font-size:0.84rem; word-break:break-all; text-decoration:underline;">
+                          ${escapeHtml(appUrl)}
+                        </a>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                          <button type="button" class="btn btn-secondary btn-sm" data-copy-link="${escapeHtml(appUrl)}">📋 Copiar Link</button>
+                          <button type="button" class="btn btn-primary btn-sm" data-send-wpp="${escapeHtml(pid)}">💬 Enviar Acesso no WhatsApp do Cliente</button>
+                        </div>
+                      </div>
+                    `
+                    : `
+                      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+                        <button type="button" class="btn btn-primary btn-sm" data-confirm-pix="${escapeHtml(pid)}">
+                          ✅ Confirmar PIX Recebido
+                        </button>
+                      </div>
+                    `
+                }
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      async function carregarPedidos() {
+        try {
+          const res = await fetch('/api/admin/pedidos', {
+            headers: { 'x-admin-key': adminKey }
+          });
+
+          if (res.status === 401 || res.status === 403) {
+            sessionStorage.removeItem('lucrofacil_admin_key');
+            adminKey = '';
+            $('#admin-panel').classList.add('hidden');
+            $('#admin-login-screen').classList.remove('hidden');
+            $('#login-error').textContent = 'Senha de administrador inválida.';
+            $('#login-error').classList.remove('hidden');
+            return false;
+          }
+
+          if (!res.ok) {
+            throw new Error('Erro ao buscar pedidos.');
+          }
+
+          const data = await res.json();
+          pedidosCache = Array.isArray(data) ? data : (data.pedidos || data.data || []);
+
+          $('#admin-login-screen').classList.add('hidden');
+          $('#admin-panel').classList.remove('hidden');
+          renderPedidos();
+          return true;
+        } catch (err) {
+          showToast(err.message || 'Erro ao conectar com o servidor.', 'error');
+          return false;
+        }
+      }
+
+      async function confirmarPix(pedidoId, btnEl) {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = '⏳ Confirmando...';
+        }
+        try {
+          const res = await fetch(`/api/admin/pedidos/${encodeURIComponent(pedidoId)}/confirmar`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-admin-key': adminKey
+            }
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.erro || data.error || 'Erro ao confirmar PIX.');
+          }
+          showToast('PIX confirmado e acesso liberado com sucesso!', 'success');
+          await carregarPedidos();
+        } catch (err) {
+          showToast(err.message || 'Falha ao confirmar pedido.', 'error');
+          if (btnEl) {
+            btnEl.disabled = false;
+            btnEl.textContent = '✅ Confirmar PIX Recebido';
+          }
+        }
+      }
+
+      function enviarWhatsAppCliente(pedidoId) {
+        const p = pedidosCache.find((x) => String(x.pedidoId || x.id) === String(pedidoId));
+        if (!p) return;
+        const token = p.tokenAcesso || p.token || p.accessToken || p.access_token || '';
+        const link = `${window.location.origin}/app?token=${encodeURIComponent(token)}`;
+        const fone = String(p.whatsapp || '').replace(/\D/g, '');
+        const numero = fone.length >= 10 ? (fone.startsWith('55') ? fone : `55${fone}`) : '';
+
+        const msg =
+          `Olá, *${p.nome || 'empreendedor(a)'}*! 🎉\n\n` +
+          `Seu PIX do *LucroFácil MEI* foi confirmado com sucesso!\n\n` +
+          `🔑 *Aqui está o seu link exclusivo de acesso vitalício:*\n${link}\n\n` +
+          `💡 Salve esse link nos favoritos do seu celular ou computador para acessar sempre que quiser.\n` +
+          (p.orderBump || p.order_bump ? `⭐ Seu *Kit Blindagem & Contratos MEI* também está liberado na aba Contratos & DASN!\n\n` : '\n') +
+          `Qualquer dúvida, conte comigo. Sucesso nas vendas! 🚀`;
+
+        window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }
+
+      // Event Listeners
+      $('#admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#login-error').classList.add('hidden');
+        adminKey = $('#admin-key-input').value.trim();
+        if (!adminKey) return;
+        const ok = await carregarPedidos();
+        if (ok) {
+          sessionStorage.setItem('lucrofacil_admin_key', adminKey);
+          showToast('Bem-vindo ao Painel do Chefe!', 'success');
+        }
+      });
+
+      $('#btn-refresh').addEventListener('click', async () => {
+        await carregarPedidos();
+        showToast('Pedidos atualizados!', 'success');
+      });
+
+      $('#btn-logout').addEventListener('click', () => {
+        sessionStorage.removeItem('lucrofacil_admin_key');
+        adminKey = '';
+        $('#admin-key-input').value = '';
+        $('#admin-panel').classList.add('hidden');
+        $('#admin-login-screen').classList.remove('hidden');
+      });
+
+      $('#admin-filtros').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        filtroAtual = btn.dataset.filter;
+        $$('#admin-filtros .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPedidos();
+      });
+
+      $('#admin-pedidos-lista').addEventListener('click', async (e) => {
+        const btnConfirm = e.target.closest('[data-confirm-pix]');
+        const btnCopy = e.target.closest('[data-copy-link]');
+        const btnWpp = e.target.closest('[data-send-wpp]');
+
+        if (btnConfirm) return confirmarPix(btnConfirm.dataset.confirmPix, btnConfirm);
+        if (btnCopy) {
+          await copiarTexto(btnCopy.dataset.copyLink);
+          showToast('Link de acesso copiado!', 'success');
+          return;
+        }
+        if (btnWpp) return enviarWhatsAppCliente(btnWpp.dataset.sendWpp);
+      });
+
+      // Auto-login se já tiver chave na sessão
+      if (adminKey) {
+        carregarPedidos();
+      }
+    })();
+  </script>
+</body>
+</html>

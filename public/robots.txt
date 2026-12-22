@@ -1,0 +1,16 @@
+# robots.txt — Diretrizes de Indexação SEO (Google, Bing e Buscadores)
+# Máquina de Tráfego Orgânico — Acesso total às páginas públicas e guias
+
+User-agent: *
+Allow: /
+Allow: /loja
+Allow: /guias
+Allow: /delivery
+Allow: /curriculo
+Allow: /upsell
+
+# Áreas administrativas e endpoints internos bloqueados para indexação
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo Blindado ATS (Passa na Gupy &amp; RH) — Construtor Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* ========================================================================
+       CURRÍCULO BLINDADO ATS — Estilos Específicos + Folha A4 + @media print
+       ======================================================================== */
+    .cv-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .cv-tab-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cv-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .cv-tab-btn.active {
+      background: var(--emerald-soft);
+      color: #34D399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    /* Layout 2 Colunas do Construtor */
+    .cv-builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cv-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cv-section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cv-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cv-section-head h2 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cv-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Modelos 1 clique */
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-btn:hover {
+      background: rgba(16, 185, 129, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .skill-chip-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .skill-chip-btn:hover {
+      border-color: var(--emerald);
+      color: #34D399;
+      background: var(--emerald-soft);
+    }
+
+    /* Itens repetíveis (Experiências / Formação) */
+    .repeat-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .repeat-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .repeat-item-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Score ATS */
+    .ats-score-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(17, 24, 39, 0.98) 55%, rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .ats-score-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ats-score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .ats-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .ats-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .ats-check-item.ok {
+      color: #34D399;
+    }
+
+    .ats-check-item.miss {
+      color: #FBBF24;
+    }
+
+    /* Preview Sticky & Folha A4 Branca Profissional */
+    .cv-preview-col {
+      position: sticky;
+      top: 86px;
+    }
+
+    .cv-preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .a4-frame {
+      background: #1E293B;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .a4-sheet {
+      background: #FFFFFF;
+      color: #0F172A;
+      width: 100%;
+      min-height: 820px;
+      padding: 36px 40px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      line-height: 1.48;
+      font-size: 13px;
+    }
+
+    .a4-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .a4-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .a4-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: #047857;
+      margin-top: 4px;
+    }
+
+    .a4-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #334155;
+    }
+
+    .a4-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .a4-section {
+      margin-bottom: 16px;
+    }
+
+    .a4-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .a4-summary {
+      font-size: 12.5px;
+      color: #1E293B;
+      white-space: pre-line;
+      text-align: justify;
+    }
+
+    .a4-exp-item {
+      margin-bottom: 11px;
+    }
+
+    .a4-exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .a4-exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .a4-exp-role {
+      font-weight: 700;
+      font-size: 13px;
+      color: #0F172A;
+    }
+
+    .a4-exp-company {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .a4-exp-period {
+      font-size: 11.5px;
+      color: #475569;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .a4-bullets {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      color: #1E293B;
+      font-size: 12.2px;
+    }
+
+    .a4-bullets li {
+      margin-bottom: 3px;
+    }
+
+    .a4-edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .a4-edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .a4-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .a4-skill-tag {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Aba Bônus */
+    .bonus-locked-blur {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .bonus-card-locked {
+      position: relative;
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .bonus-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.4), rgba(11, 17, 32, 0.92));
+      border-radius: var(--radius-lg);
+    }
+
+    .interview-tip {
+      font-size: 0.8rem;
+      color: #FBBF24;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 1024px) {
+      .cv-builder-grid {
+        grid-template-columns: 1fr;
+      }
+      .cv-preview-col {
+        position: static;
+      }
+      .ats-checklist {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cv-form-row {
+        grid-template-columns: 1fr;
+      }
+      .a4-sheet {
+        padding: 22px 18px;
+        min-height: 600px;
+      }
+    }
+
+    /* ========================================================================
+       @media print — FOLHA A4 BRANCA LIMPA (OCULTA TODO O RESTO DA TELA)
+       ======================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .demo-banner,
+      .navbar,
+      .cv-tabs-bar,
+      .ats-score-card,
+      .cv-form-col,
+      .cv-preview-toolbar,
+      #tab-bonus,
+      .footer,
+      .toast-container,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      main.container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #tab-construtor {
+        display: block !important;
+      }
+
+      .cv-builder-grid {
+        display: block !important;
+      }
+
+      .cv-preview-col {
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-frame {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        width: 100% !important;
+        font-size: 11.5pt !important;
+      }
+
+      .a4-section {
+        page-break-inside: avoid;
+      }
+
+      .a4-exp-item {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="landing-bg" style="min-height:100vh;">
+
+  <!-- Banner Modo DEMO -->
+  <div id="cv-demo-banner" class="demo-banner hidden no-print">
+    <div>
+      <strong class="text-gold">👀 Modo Prévia Grátis:</strong>
+      <span>Monte seu currículo ATS agora e desbloqueie o <strong>Acesso Vitalício + 10 Respostas de Entrevista + Mensagens de Envio</strong> por pagamento único!</span>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" data-open-checkout>
+      🔓 Desbloquear Acesso Vitalício por R$ 14,90 no PIX
+    </button>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar no-print">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">ATS</span>
+        <span>Currículo <span class="accent">Blindado</span></span>
+      </a>
+      <div class="nav-actions">
+        <span id="cv-user-badge" class="badge badge-emerald">Carregando...</span>
+        <button type="button" id="btn-nav-unlock" class="btn btn-gold btn-sm hidden" data-open-checkout>
+          Desbloquear R$ 14,90
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:26px; padding-bottom:64px;">
+
+    <!-- Barra de Abas e Ações Rápidas -->
+    <div class="cv-tabs-bar no-print">
+      <div class="cv-tab-group" role="tablist">
+        <button type="button" class="cv-tab-btn active" data-tab="construtor" role="tab" aria-selected="true">
+          📄 Construtor de Currículo ATS
+        </button>
+        <button type="button" class="cv-tab-btn" data-tab="bonus" role="tab" aria-selected="false">
+          🎯 Bônus: 10 Respostas de Entrevista + Mensagens
+        </button>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span id="autosave-status" class="badge badge-neutral" style="font-size:0.76rem;">💾 Salvo automaticamente</span>
+        <button type="button" id="btn-carregar-exemplo" class="btn btn-secondary btn-sm">✨ Preencher Exemplo</button>
+        <button type="button" id="btn-limpar-cv" class="btn btn-danger btn-sm">🗑️ Limpar</button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         ABA 1: CONSTRUTOR DE CURRÍCULO EM TEMPO REAL
+         ==================================================================== -->
+    <section id="tab-construtor">
+
+      <!-- Score ATS ao Vivo -->
+      <div class="ats-score-card no-print">
+        <div class="ats-score-top">
+          <div>
+            <span class="badge badge-emerald" style="margin-bottom:6px;">🤖 ANALISADOR ATS AO VIVO (GUPY / KENOBY / LINKEDIN)</span>
+            <h1 style="font-size:1.35rem; font-weight:800;">Score de Aprovação nos Robôs de RH</h1>
+          </div>
+          <div style="text-align:right;">
+            <div id="ats-score-value" class="ats-score-num text-emerald">0%</div>
+            <small id="ats-score-label" class="text-muted" style="font-weight:700;">Preencha seus dados para começar</small>
+          </div>
+        </div>
+        <div class="progress-track" style="height:12px; margin-top:12px;">
+          <div id="ats-progress-bar" class="progress-fill progress-red" style="width:0%;"></div>
+        </div>
+        <div id="ats-checklist" class="ats-checklist"></div>
+      </div>
+
+      <div class="cv-builder-grid">
+
+        <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+        <div class="cv-form-col cv-form-stack no-print">
+
+          <!-- 1. Dados Pessoais -->
+          <div class="cv-section-card">
+            <div class="cv-section-head">
+              <h2>👤 1. Dados Pessoais &amp; Contato</h2>
+              <span class="badge badge-neutral" style="font-size:0.72rem;">Cabeçalho ATS</span>
+            </div>
+
+            <div class="cv-form-row">
+              <div class="form-group">
+                <label class="form-label" for="cv-nome">Nome Completo *</label>
+                <input type="text" id="cv-nome" class="form-input" placeholder="Ex: Lucas Ferreira da Silva" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-cargo">Cargo Alvo *</label>
+                <input type="text" id="cv-cargo" class="form-input" placeholder="Ex: Assistente Administrativo" />
+              </div>
+            </div>
+
+            <div class="cv-form-row">
+              <div class="form-group">
+                <label class="form-label" for="cv-cidade">Cidade / Estado *</label>
+                <input type="text" id="cv-cidade" class="form-input" placeholder="Ex: São Paulo - SP" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cv-whatsapp">WhatsApp / Telefone *</label>
+                <input type="tel" id="cv-whatsapp" class="form-input" placeholder="Ex: (11) 98765-4321" />
+              </div>
+            </div>
+
+            <div class="cv-form-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="cv-email">E-mail Profissional *</label>
+                <input type="email" id="cv-email" class="form-input" placeholder="Ex: lucas.ferreira@email.com" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="cv-linkedin">LinkedIn (opcional, +10% ATS)</label>
+                <input type="text" id="cv-linkedin" class="form-input" placeholder="Ex: linkedin.com/in/lucasferreira" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Resumo Profissional -->
+          <div class="cv-section-card">
+            <div class="cv-section-head">
+              <h2>✍️ 2. Resumo Profissional</h2>
+              <span class="badge badge-emerald" style="font-size:0.72rem;">3 Modelos em 1 Clique</span>
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
+              Escolha um modelo otimizado para robôs ATS e personalize se quiser:
+            </p>
+            <div class="preset-pills">
+              <button type="button" class="preset-btn" data-resumo-preset="primeiro">🎓 Primeiro Emprego</button>
+              <button type="button" class="preset-btn" data-resumo-preset="operacional">⚙️ Operacional / Atendimento</button>
+              <button type="button" class="preset-btn" data-resumo-preset="administrativo">📊 Administrativo / Comercial</button>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="cv-resumo">Seu Resumo (3 a 5 linhas objetivas)</label>
+              <textarea id="cv-resumo" class="form-textarea" rows="4" placeholder="Descreva seu objetivo, principais resultados e competências..."></textarea>
+            </div>
+          </div>
+
+          <!-- 3. Experiências Profissionais -->
+          <div class="cv-section-card">
+            <div class="cv-section-head">
+              <h2>💼 3. Experiências Profissionais</h2>
+              <button type="button" id="btn-add-exp" class="btn btn-primary btn-sm">+ Adicionar</button>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
+              Dica ATS: coloque <strong>1 atividade ou resultado por linha</strong> no campo de descrição — cada linha vira um tópico limpo no PDF.
+            </p>
+            <div id="exp-list-container"></div>
+          </div>
+
+          <!-- 4. Formação & Cursos -->
+          <div class="cv-section-card">
+            <div class="cv-section-head">
+              <h2>🎓 4. Formação Acadêmica &amp; Cursos</h2>
+              <button type="button" id="btn-add-edu" class="btn btn-secondary btn-sm">+ Adicionar</button>
+            </div>
+            <div id="edu-list-container"></div>
+          </div>
+
+          <!-- 5. Habilidades-Chave ATS -->
+          <div class="cv-section-card">
+            <div class="cv-section-head">
+              <h2>🔑 5. Habilidades-Chave ATS (Palavras-Chave)</h2>
+              <span class="badge badge-gold" style="font-size:0.72rem;">Mín. 5 recomendadas</span>
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label" for="cv-habilidades">Separe por vírgula (ex: Excel Intermediário, Atendimento ao Cliente, ERP)</label>
+              <textarea id="cv-habilidades" class="form-textarea" rows="3" placeholder="Pacote Office, Excel Intermediário, Atendimento ao Cliente, Organização, Comunicação..."></textarea>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;" id="quick-skills">
+              <button type="button" class="skill-chip-btn" data-add-skill="Pacote Office">+ Pacote Office</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Excel Intermediário">+ Excel Intermediário</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Atendimento ao Cliente">+ Atendimento ao Cliente</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Organização e Controle">+ Organização</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Comunicação Clara">+ Comunicação</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Trabalho em Equipe">+ Trabalho em Equipe</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Sistemas ERP / CRM">+ ERP / CRM</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Gestão de Tempo">+ Gestão de Tempo</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Vendas e Negociação">+ Vendas e Negociação</button>
+              <button type="button" class="skill-chip-btn" data-add-skill="Proatividade">+ Proatividade</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA: FOLHA A4 AO VIVO -->
+        <div class="cv-preview-col">
+          <div class="cv-preview-toolbar no-print">
+            <div>
+              <strong style="font-size:0.95rem;">📄 Pré-visualização Folha A4 (Padrão ATS)</strong>
+              <p style="font-size:0.78rem; color:var(--text-secondary);">Formato limpo de 1 coluna — 100% legível por Gupy, Kenoby e RH.</p>
+            </div>
+            <button type="button" id="btn-print-pdf" class="btn btn-primary btn-sm">
+              📄 Baixar / Imprimir Currículo em PDF Limpo
+            </button>
+          </div>
+
+          <div class="a4-frame">
+            <article id="a4-preview-sheet" class="a4-sheet" aria-label="Pré-visualização do Currículo em formato A4">
+              <!-- Renderizado dinamicamente via JS com escapeHtml -->
+            </article>
+          </div>
+
+          <div class="no-print" style="margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+            <button type="button" id="btn-print-pdf-bottom" class="btn btn-primary btn-block">
+              📄 Baixar / Imprimir Currículo em PDF Limpo
+            </button>
+            <button type="button" id="btn-unlock-below-a4" class="btn btn-gold btn-block hidden" data-open-checkout>
+              🔓 Desbloquear Acesso Vitalício por R$ 14,90 no PIX
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABA 2: BÔNUS — 10 RESPOSTAS DE ENTREVISTA + MENSAGENS DE ENVIO
+         ==================================================================== -->
+    <section id="tab-bonus" class="hidden no-print">
+
+      <div class="card" style="margin-bottom:24px; border-color:rgba(245,158,11,0.32);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:8px;">🎯 BÔNUS EXCLUSIVO — CONQUISTE A VAGA</span>
+            <h2 style="font-size:1.5rem; font-weight:800;">10 Respostas Prontas para Entrevista + Mensagens de Envio</h2>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:6px; max-width:740px;">
+              Scripts testados que recrutadores adoram ouvir. Seu <strong>Nome</strong> e <strong>Cargo Alvo</strong> preenchidos no construtor já são inseridos automaticamente abaixo — basta copiar em 1 clique!
+            </p>
+          </div>
+          <button type="button" id="btn-unlock-bonus-top" class="btn btn-gold hidden" data-open-checkout>
+            🔓 Desbloquear Tudo por R$ 14,90 no PIX
+          </button>
+        </div>
+      </div>
+
+      <!-- Bloco A: Mensagens de Envio no WhatsApp e E-mail -->
+      <div style="margin-bottom:28px;">
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:14px;">
+          📩 Mensagens Prontas de Envio (WhatsApp &amp; E-mail)
+        </h3>
+        <div id="mensagens-envio-grid" class="scripts-grid"></div>
+      </div>
+
+      <!-- Bloco B: 10 Respostas Prontas para Entrevista -->
+      <div>
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:14px;">
+          🎤 10 Respostas Prontas para Entrevista de Emprego
+        </h3>
+        <div id="entrevista-grid" class="scripts-grid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container">
+      <p>Currículo Blindado ATS — Desenvolvido para aprovação rápida na Gupy, LinkedIn e processos seletivos de RH.</p>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODAL CHECKOUT PIX (R$ 14,90 — produto: 'curriculo')
+       ==================================================================== -->
+  <div id="checkout-modal" class="modal-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card">
+      <button type="button" id="close-checkout" class="modal-close" aria-label="Fechar checkout">&times;</button>
+
+      <!-- Passo 1: Formulário -->
+      <div id="checkout-step-form">
+        <span class="badge badge-gold" style="margin-bottom:10px;">⚡ ACESSO VITALÍCIO — PAGAMENTO ÚNICO</span>
+        <h2 id="checkout-modal-title" style="font-size:1.35rem; font-weight:800; margin-bottom:6px;">
+          Desbloquear Currículo Blindado ATS
+        </h2>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">
+          Libere acesso vitalício sem mensalidade ao construtor ATS + todas as 10 respostas prontas de entrevista e mensagens de envio no WhatsApp/E-mail.
+        </p>
+
+        <div class="pix-key-pill" style="margin-bottom:16px;">
+          <span>Currículo Blindado ATS + Bônus Entrevista</span>
+          <strong class="text-emerald mono" style="font-size:1.1rem;">R$ 14,90</strong>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="cliente-nome">Seu Nome Completo</label>
+            <input type="text" id="cliente-nome" class="form-input" placeholder="Ex: Maria Oliveira" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cliente-email">Seu Melhor E-mail</label>
+            <input type="email" id="cliente-email" class="form-input" placeholder="Ex: maria@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cliente-whatsapp">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="cliente-whatsapp" class="form-input" placeholder="(11) 99999-9999" required />
+          </div>
+
+          <button type="submit" id="btn-gerar-pix" class="btn btn-primary btn-block btn-lg">
+            Gerar QR Code PIX (R$ 14,90) →
+          </button>
+        </form>
+      </div>
+
+      <!-- Passo 2: QR Code PIX & Copia-e-Cola -->
+      <div id="checkout-step-pix" class="hidden" style="text-align:center;">
+        <span class="badge badge-emerald" style="margin-bottom:8px;">✅ PEDIDO GERADO — PAGUE VIA PIX</span>
+        <h2 style="font-size:1.25rem; font-weight:800;">Escaneie o QR Code ou Copie o Código</h2>
+        <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">
+          Pedido <strong id="pix-pedido-id" class="mono">#PIX</strong> • Valor exato: <strong id="pix-valor-exato" class="text-emerald mono">R$ 14,90</strong>
+        </p>
+
+        <div class="pix-qr-wrapper">
+          <img id="pix-qr-img" src="" alt="QR Code PIX" />
+          <div id="pix-qr-fallback" class="hidden" style="color:#0F172A; font-size:0.82rem; padding:12px;">
+            Use o código Copia-e-Cola abaixo no app do seu banco.
+          </div>
+        </div>
+
+        <div class="pix-key-pill">
+          <span style="font-size:0.8rem; color:var(--text-secondary);">Chave PIX (E-mail):</span>
+          <strong id="pix-chave-texto" class="mono text-emerald">brandon-rei@hotmail.com</strong>
+          <button type="button" id="btn-copiar-chave" class="btn btn-secondary btn-sm">Copiar</button>
+        </div>
+
+        <div id="pix-copia-cola" class="pix-code-box"></div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="btn-copiar-pix" class="btn btn-primary btn-block">
+            📋 Copiar Código PIX (Copia-e-Cola)
+          </button>
+          <button type="button" id="btn-verificar-pix" class="btn btn-gold btn-block">
+            ✅ Já fiz o PIX — verificar liberação
+          </button>
+          <button type="button" id="btn-voltar-form" class="btn btn-secondary btn-sm">
+            ← Alterar dados do pedido
+          </button>
+        </div>
+
+        <p id="pix-status-msg" style="font-size:0.82rem; color:var(--text-secondary); margin-top:12px;">
+          Assim que realizar o pagamento, clique no botão acima para liberar seu acesso vitalício.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'curriculo_blindado_ats_v1';
+      const PRECO_PRODUTO = 14.90;
+      const CHAVE_PIX_PADRAO = 'brandon-rei@hotmail.com';
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const params = new URLSearchParams(window.location.search);
+      const TOKEN = (params.get('token') || 'DEMO').trim() || 'DEMO';
+
+      let modoDemo = TOKEN.toUpperCase() === 'DEMO';
+      let pedidoAtual = null;
+      let pollingTimer = null;
+
+      // ======================================================================
+      // Utilitários de Segurança (XSS) & UI
+      // ======================================================================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBRL(valor) {
+        return Number(valor || 0).toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        });
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = $('#toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : type === 'gold' ? 'toast-gold' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      async function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
+
+      // ======================================================================
+      // Estado do Currículo + LocalStorage
+      // ======================================================================
+      function criarEstadoVazio() {
+        return {
+          nome: '',
+          cargo: '',
+          cidade: '',
+          whatsapp: '',
+          email: '',
+          linkedin: '',
+          resumo: '',
+          experiencias: [
+            { id: 'exp_1', cargo: '', empresa: '', periodo: '', descricao: '' }
+          ],
+          formacoes: [
+            { id: 'edu_1', curso: '', instituicao: '', periodo: '' }
+          ],
+          habilidades: ''
+        };
+      }
+
+      function criarEstadoExemplo() {
+        return {
+          nome: 'Lucas Ferreira da Silva',
+          cargo: 'Assistente Administrativo',
+          cidade: 'São Paulo - SP',
+          whatsapp: '(11) 98765-4321',
+          email: 'lucas.ferreira@email.com',
+          linkedin: 'linkedin.com/in/lucasferreira',
+          resumo: 'Profissional organizado e orientado a resultados com atuação em rotinas administrativas, controle de planilhas em Excel, emissão de notas fiscais e atendimento ao cliente. Facilidade com sistemas ERP, foco em agilidade operacional e redução de retrabalho. Pronto para contribuir imediatamente com a eficiência da equipe.',
+          experiencias: [
+            {
+              id: 'exp_ex1',
+              cargo: 'Auxiliar Administrativo',
+              empresa: 'Distribuidora Horizonte Ltda.',
+              periodo: 'Mar/2023 – Atual',
+              descricao: 'Controle diário de planilhas de faturamento, contas a pagar e contas a receber no Excel.\nEmissão de notas fiscais eletrônicas (NF-e) e conferência de pedidos no sistema ERP.\nAtendimento ágil a clientes e fornecedores via WhatsApp, telefone e e-mail, reduzindo o tempo médio de resposta em 30%.'
+            },
+            {
+              id: 'exp_ex2',
+              cargo: 'Atendente Comercial',
+              empresa: 'Comercial Nova Era',
+              periodo: 'Jan/2021 – Fev/2023',
+              descricao: 'Atendimento presencial e digital a mais de 40 clientes por dia com foco em fidelização.\nApoio na organização de estoque, conferência de mercadorias e fechamento de caixa diário sem divergências.'
+            }
+          ],
+          formacoes: [
+            {
+              id: 'edu_ex1',
+              curso: 'Tecnólogo em Gestão Empresarial',
+              instituicao: 'FATEC São Paulo',
+              periodo: 'Concluído em 2024'
+            },
+            {
+              id: 'edu_ex2',
+              curso: 'Excel Intermediário & Rotinas Administrativas (60h)',
+              instituicao: 'SENAC',
+              periodo: 'Concluído em 2023'
+            }
+          ],
+          habilidades: 'Pacote Office, Excel Intermediário, Sistemas ERP, Emissão de NF-e, Atendimento ao Cliente, Organização de Documentos, Comunicação Clara, Trabalho em Equipe'
+        };
+      }
+
+      function carregarEstado() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return criarEstadoVazio();
+          const parsed = JSON.parse(raw);
+          return {
+            nome: String(parsed.nome || ''),
+            cargo: String(parsed.cargo || ''),
+            cidade: String(parsed.cidade || ''),
+            whatsapp: String(parsed.whatsapp || ''),
+            email: String(parsed.email || ''),
+            linkedin: String(parsed.linkedin || ''),
+            resumo: String(parsed.resumo || ''),
+            experiencias: Array.isArray(parsed.experiencias) && parsed.experiencias.length
+              ? parsed.experiencias
+              : [{ id: 'exp_1', cargo: '', empresa: '', periodo: '', descricao: '' }],
+            formacoes: Array.isArray(parsed.formacoes) && parsed.formacoes.length
+              ? parsed.formacoes
+              : [{ id: 'edu_1', curso: '', instituicao: '', periodo: '' }],
+            habilidades: String(parsed.habilidades || '')
+          };
+        } catch {
+          return criarEstadoVazio();
+        }
+      }
+
+      let cv = carregarEstado();
+
+      function salvarEstado() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cv));
+          const status = $('#autosave-status');
+          if (status) {
+            status.textContent = '💾 Salvo agora';
+            setTimeout(() => {
+              if (status) status.textContent = '💾 Salvo automaticamente';
+            }, 1400);
+          }
+        } catch {
+          // Ignora erro de quota
+        }
+      }
+
+      // ======================================================================
+      // 3 Modelos Prontos de Resumo Profissional (1 Clique)
+      // ======================================================================
+      function aplicarResumoPreset(tipo) {
+        const cargoAlvo = cv.cargo.trim() || 'a vaga pretendida';
+        const modelos = {
+          primeiro: `Profissional dedicado, pontual e com rápida capacidade de aprendizado em busca da primeira oportunidade formal como ${cargoAlvo}. Forte facilidade com tecnologia, Pacote Office, organização de tarefas e comunicação clara. Comprometido em seguir processos, trabalhar em equipe e gerar resultados positivos desde o primeiro mês.`,
+          operacional: `Profissional com perfil prático, ágil e comprometido em atuar como ${cargoAlvo}. Experiência no atendimento ao público, cumprimento rigoroso de prazos, organização de rotina operacional e trabalho colaborativo em equipe. Foco total em qualidade na entrega, cordialidade e resolução rápida de demandas do dia a dia.`,
+          administrativo: `Profissional orientado a resultados com atuação em rotinas administrativas e comerciais, direcionado para a posição de ${cargoAlvo}. Domínio de Pacote Office/Excel, controle de planilhas, suporte a clientes, organização de documentos e apoio no batimento de metas. Perfil analítico, proativo e focado em produtividade.`
+        };
+        if (!modelos[tipo]) return;
+        cv.resumo = modelos[tipo];
+        $('#cv-resumo').value = cv.resumo;
+        salvarEstado();
+        renderTudo();
+        showToast('Modelo de resumo ATS aplicado! Personalize se desejar.', 'success');
+      }
+
+      // ======================================================================
+      // Renderização dos Formulários Dinâmicos (Experiências e Formação)
+      // ======================================================================
+      function sincronizarCamposFixos() {
+        $('#cv-nome').value = cv.nome;
+        $('#cv-cargo').value = cv.cargo;
+        $('#cv-cidade').value = cv.cidade;
+        $('#cv-whatsapp').value = cv.whatsapp;
+        $('#cv-email').value = cv.email;
+        $('#cv-linkedin').value = cv.linkedin;
+        $('#cv-resumo').value = cv.resumo;
+        $('#cv-habilidades').value = cv.habilidades;
+      }
+
+      function renderFormExperiencias() {
+        const container = $('#exp-list-container');
+        container.innerHTML = cv.experiencias
+          .map((exp, idx) => `
+            <div class="repeat-item" data-exp-idx="${idx}">
+              <div class="repeat-item-head">
+                <span class="repeat-item-title">Experiência #${idx + 1}</span>
+                ${cv.experiencias.length > 1
+                  ? `<button type="button" class="btn btn-danger btn-sm" data-remove-exp="${idx}" style="padding:4px 10px; font-size:0.76rem;">Remover</button>`
+                  : ''}
+              </div>
+              <div class="cv-form-row">
+                <div class="form-group">
+                  <label class="form-label">Cargo / Função</label>
+                  <input type="text" class="form-input" data-exp-field="cargo" data-idx="${idx}" value="${escapeHtml(exp.cargo)}" placeholder="Ex: Auxiliar Administrativo" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Empresa</label>
+                  <input type="text" class="form-input" data-exp-field="empresa" data-idx="${idx}" value="${escapeHtml(exp.empresa)}" placeholder="Ex: Empresa ABC Ltda." />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Período</label>
+                <input type="text" class="form-input" data-exp-field="periodo" data-idx="${idx}" value="${escapeHtml(exp.periodo)}" placeholder="Ex: Jan/2023 – Atual" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Atividades e Resultados (1 tópico por linha)</label>
+                <textarea class="form-textarea" rows="3" data-exp-field="descricao" data-idx="${idx}" placeholder="Ex: Controle de planilhas financeiras no Excel.&#10;Atendimento a clientes via WhatsApp e e-mail.">${escapeHtml(exp.descricao)}</textarea>
+              </div>
+            </div>
+          `)
+          .join('');
+      }
+
+      function renderFormFormacoes() {
+        const container = $('#edu-list-container');
+        container.innerHTML = cv.formacoes
+          .map((edu, idx) => `
+            <div class="repeat-item" data-edu-idx="${idx}">
+              <div class="repeat-item-head">
+                <span class="repeat-item-title">Formação / Curso #${idx + 1}</span>
+                ${cv.formacoes.length > 1
+                  ? `<button type="button" class="btn btn-danger btn-sm" data-remove-edu="${idx}" style="padding:4px 10px; font-size:0.76rem;">Remover</button>`
+                  : ''}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Curso / Escolaridade</label>
+                <input type="text" class="form-input" data-edu-field="curso" data-idx="${idx}" value="${escapeHtml(edu.curso)}" placeholder="Ex: Ensino Médio Completo ou Curso de Excel" />
+              </div>
+              <div class="cv-form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Instituição</label>
+                  <input type="text" class="form-input" data-edu-field="instituicao" data-idx="${idx}" value="${escapeHtml(edu.instituicao)}" placeholder="Ex: SENAI / Escola Estadual" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Período / Status</label>
+                  <input type="text" class="form-input" data-edu-field="periodo" data-idx="${idx}" value="${escapeHtml(edu.periodo)}" placeholder="Ex: Concluído em 2024" />
+                </div>
+              </div>
+            </div>
+          `)
+          .join('');
+      }
+
+      // ======================================================================
+      // Score ATS ao Vivo (0 a 100%)
+      // ======================================================================
+      function parseHabilidades() {
+        return cv.habilidades
+          .split(/[,;\n]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function calcularScoreATS() {
+        const skills = parseHabilidades();
+        const temExpValida = cv.experiencias.some(
+          (e) => e.cargo.trim() && (e.empresa.trim() || e.descricao.trim().length >= 20)
+        );
+        const temEduValida = cv.formacoes.some((f) => f.curso.trim());
+
+        const checks = [
+          {
+            ok: cv.nome.trim().length >= 5 && cv.cargo.trim().length >= 3,
+            pts: 15,
+            label: 'Nome completo e Cargo Alvo definidos (+15%)'
+          },
+          {
+            ok: cv.cidade.trim().length >= 2 && cv.whatsapp.trim().length >= 8 && cv.email.includes('@'),
+            pts: 15,
+            label: 'Cidade, WhatsApp e E-mail válidos (+15%)'
+          },
+          {
+            ok: cv.linkedin.trim().length >= 6,
+            pts: 10,
+            label: 'Perfil LinkedIn informado (+10%)'
+          },
+          {
+            ok: cv.resumo.trim().length >= 100,
+            pts: 20,
+            label: 'Resumo Profissional objetivo (mín. 100 caracteres) (+20%)'
+          },
+          {
+            ok: temExpValida,
+            pts: 20,
+            label: 'Experiência profissional com atividades/resultados (+20%)'
+          },
+          {
+            ok: temEduValida,
+            pts: 10,
+            label: 'Formação acadêmica ou curso complementar (+10%)'
+          },
+          {
+            ok: skills.length >= 5,
+            pts: 10,
+            label: `Pelo menos 5 Habilidades-Chave ATS (${skills.length}/5) (+10%)`
+          }
+        ];
+
+        const score = checks.reduce((acc, c) => acc + (c.ok ? c.pts : 0), 0);
+        return { score, checks };
+      }
+
+      function renderScoreATS() {
+        const { score, checks } = calcularScoreATS();
+        const valEl = $('#ats-score-value');
+        const lblEl = $('#ats-score-label');
+        const barEl = $('#ats-progress-bar');
+
+        valEl.textContent = `${score}%`;
+        barEl.style.width = `${score}%`;
+
+        if (score >= 85) {
+          valEl.className = 'ats-score-num text-emerald';
+          barEl.className = 'progress-fill progress-green';
+          lblEl.textContent = '🚀 Blindado! Pronto para passar na Gupy & RH';
+        } else if (score >= 55) {
+          valEl.className = 'ats-score-num text-gold';
+          barEl.className = 'progress-fill progress-yellow';
+          lblEl.textContent = '⚡ Bom caminho — complete os itens abaixo para 85%+';
+        } else {
+          valEl.className = 'ats-score-num text-danger';
+          barEl.className = 'progress-fill progress-red';
+          lblEl.textContent = '⚠️ Risco de reprovação automática no robô ATS';
+        }
+
+        $('#ats-checklist').innerHTML = checks
+          .map((c) => `
+            <div class="ats-check-item ${c.ok ? 'ok' : 'miss'}">
+              <span>${c.ok ? '✅' : '⚠️'}</span>
+              <span>${escapeHtml(c.label)}</span>
+            </div>
+          `)
+          .join('');
+      }
+
+      // ======================================================================
+      // Renderização da Folha A4 (100% Escapada contra XSS)
+      // ======================================================================
+      function renderFolhaA4() {
+        const nome = cv.nome.trim() || 'SEU NOME COMPLETO';
+        const cargo = cv.cargo.trim() || 'Cargo Alvo Desejado';
+
+        const contatos = [];
+        if (cv.cidade.trim()) contatos.push(`📍 ${cv.cidade.trim()}`);
+        if (cv.whatsapp.trim()) contatos.push(`📱 ${cv.whatsapp.trim()}`);
+        if (cv.email.trim()) contatos.push(`✉️ ${cv.email.trim()}`);
+        if (cv.linkedin.trim()) contatos.push(`🔗 ${cv.linkedin.trim()}`);
+
+        const contatosHtml = contatos.length
+          ? contatos.map((c) => `<span class="a4-contact-item">${escapeHtml(c)}</span>`).join('')
+          : '<span class="a4-contact-item" style="color:#94A3B8;">Cidade - UF • (00) 90000-0000 • seu@email.com</span>';
+
+        const resumoHtml = cv.resumo.trim()
+          ? `
+            <section class="a4-section">
+              <h2 class="a4-section-title">Resumo Profissional</h2>
+              <p class="a4-summary">${escapeHtml(cv.resumo.trim())}</p>
+            </section>
+          `
+          : '';
+
+        const expsPreenchidas = cv.experiencias.filter(
+          (e) => e.cargo.trim() || e.empresa.trim() || e.descricao.trim()
+        );
+        const expHtml = expsPreenchidas.length
+          ? `
+            <section class="a4-section">
+              <h2 class="a4-section-title">Experiência Profissional</h2>
+              ${expsPreenchidas
+                .map((e) => {
+                  const linhas = e.descricao
+                    .split('\n')
+                    .map((l) => l.replace(/^[-•*]\s*/, '').trim())
+                    .filter(Boolean);
+                  const bullets = linhas.length
+                    ? `<ul class="a4-bullets">${linhas.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`
+                    : '';
+                  return `
+                    <div class="a4-exp-item">
+                      <div class="a4-exp-top">
+                        <div>
+                          <span class="a4-exp-role">${escapeHtml(e.cargo.trim() || 'Cargo')}</span>
+                          ${e.empresa.trim() ? `<span class="a4-exp-company"> — ${escapeHtml(e.empresa.trim())}</span>` : ''}
+                        </div>
+                        ${e.periodo.trim() ? `<span class="a4-exp-period">${escapeHtml(e.periodo.trim())}</span>` : ''}
+                      </div>
+                      ${bullets}
+                    </div>
+                  `;
+                })
+                .join('')}
+            </section>
+          `
+          : '';
+
+        const edusPreenchidas = cv.formacoes.filter(
+          (f) => f.curso.trim() || f.instituicao.trim()
+        );
+        const eduHtml = edusPreenchidas.length
+          ? `
+            <section class="a4-section">
+              <h2 class="a4-section-title">Formação Acadêmica &amp; Cursos</h2>
+              ${edusPreenchidas
+                .map(
+                  (f) => `
+                  <div class="a4-edu-item">
+                    <div>
+                      <strong style="color:#0F172A;">${escapeHtml(f.curso.trim() || 'Curso')}</strong>
+                      ${f.instituicao.trim() ? `<span style="color:#334155;"> — ${escapeHtml(f.instituicao.trim())}</span>` : ''}
+                    </div>
+                    ${f.periodo.trim() ? `<span class="a4-exp-period">${escapeHtml(f.periodo.trim())}</span>` : ''}
+                  </div>
+                `
+                )
+                .join('')}
+            </section>
+          `
+          : '';
+
+        const skills = parseHabilidades();
+        const skillsHtml = skills.length
+          ? `
+            <section class="a4-section" style="margin-bottom:0;">
+              <h2 class="a4-section-title">Habilidades-Chave &amp; Competências</h2>
+              <div class="a4-skills-list">
+                ${skills.map((s) => `<span class="a4-skill-tag">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </section>
+          `
+          : '';
+
+        const vazioPlaceholder =
+          !resumoHtml && !expHtml && !eduHtml && !skillsHtml
+            ? '<p style="color:#64748B; font-style:italic; margin-top:20px;">Comece preenchendo os campos à esquerda (ou clique em "✨ Preencher Exemplo") para ver seu currículo ATS tomando forma em tempo real.</p>'
+            : '';
+
+        $('#a4-preview-sheet').innerHTML = `
+          <header class="a4-header">
+            <div class="a4-name">${escapeHtml(nome)}</div>
+            <div class="a4-role">${escapeHtml(cargo)}</div>
+            <div class="a4-contacts">${contatosHtml}</div>
+          </header>
+          ${resumoHtml}
+          ${expHtml}
+          ${eduHtml}
+          ${skillsHtml}
+          ${vazioPlaceholder}
+        `;
+      }
+
+      // ======================================================================
+      // Aba Bônus: 10 Respostas de Entrevista + 3 Mensagens de Envio
+      // ======================================================================
+      const MENSAGENS_ENVIO = [
+        {
+          id: 'msg_1',
+          demo: true,
+          canal: 'WhatsApp (Recrutador / RH)',
+          titulo: 'Mensagem de Envio Direto pelo WhatsApp',
+          texto: 'Olá! Tudo bem? Me chamo [NOME] e vi a oportunidade para [CARGO]. Tenho perfil alinhado às atividades da vaga, facilidade de aprendizado e disponibilidade imediata. Segue meu currículo atualizado em PDF para avaliação. Fico à disposição para conversarmos!'
+        },
+        {
+          id: 'msg_2',
+          demo: false,
+          canal: 'E-mail Profissional',
+          titulo: 'Assunto + Corpo de E-mail que o RH Abre na Hora',
+          texto: 'Assunto: Candidatura para [CARGO] — [NOME]\n\nOlá, equipe de Recrutamento!\n\nEnvio em anexo meu currículo atualizado para a vaga de [CARGO]. Tenho forte foco em organização, cumprimento de metas e trabalho em equipe, e acredito que posso contribuir rapidamente com os resultados da empresa.\n\nAgradeço desde já pela atenção e fico à disposição para entrevista.\n\nAtenciosamente,\n[NOME]\n[WHATSAPP]'
+        },
+        {
+          id: 'msg_3',
+          demo: false,
+          canal: 'Follow-up (Após 5 Dias)',
+          titulo: 'Mensagem Educada para Retomar Contato Sem Parecer Insistente',
+          texto: 'Olá! Tudo bem? Aqui é [NOME]. Enviei meu currículo há alguns dias para a vaga de [CARGO] e gostaria apenas de reforçar meu grande interesse na oportunidade. Caso precisem de alguma informação adicional ou queiram agendar uma conversa rápida, estou à disposição. Obrigado(a)!'
+        }
+      ];
+
+      const RESPOSTAS_ENTREVISTA = [
+        {
+          id: 'ent_1',
+          demo: true,
+          pergunta: '1. "Fale um pouco sobre você"',
+          dica: 'Use a fórmula Presente → Passado → Futuro em até 90 segundos.',
+          resposta: 'Meu nome é [NOME] e meu foco profissional está na área de [CARGO]. Ao longo da minha trajetória, desenvolvi forte organização, facilidade no atendimento/trabalho em equipe e compromisso com prazos e qualidade. Hoje busco uma oportunidade onde eu possa aplicar essa energia para ajudar a empresa a bater metas e continuar crescendo profissionalmente.'
+        },
+        {
+          id: 'ent_2',
+          demo: true,
+          pergunta: '2. "Qual é o seu maior defeito / ponto de melhoria?"',
+          dica: 'Nunca diga "sou perfeccionista". Mostre um ponto real + ação prática de melhoria.',
+          resposta: 'No início, eu tinha o hábito de querer assumir várias tarefas ao mesmo tempo para tentar ajudar todo mundo rápido. Percebi que isso podia reduzir meu foco, então passei a usar listas de prioridade diárias e validar prazos antes de começar. Hoje consigo entregar com mais calma, qualidade e pontualidade.'
+        },
+        {
+          id: 'ent_3',
+          demo: true,
+          pergunta: '3. "Por que devemos contratar você?"',
+          dica: 'Conecte confiabilidade, curva rápida de aprendizado e resultado.',
+          resposta: 'Porque além de atender aos requisitos de [CARGO], eu trago comprometimento real com a rotina da empresa. Sou uma pessoa que aprende rápido, segue processos, se comunica com clareza e não precisa ser cobrada duas vezes para entregar bem feito. Meu objetivo é ser alguém em quem a liderança possa confiar desde as primeiras semanas.'
+        },
+        {
+          id: 'ent_4',
+          demo: false,
+          pergunta: '4. "Qual é a sua pretensão salarial?"',
+          dica: 'Evite dar um número solto cedo demais; traga uma faixa alinhada ao mercado.',
+          resposta: 'Pesquisei a média de mercado para a posição de [CARGO] na região e estou aberto(a) a uma proposta compatível com o pacote e os benefícios da empresa. Se puderem compartilhar a faixa prevista para a vaga, consigo confirmar com total transparência se está dentro do que planejei.'
+        },
+        {
+          id: 'ent_5',
+          demo: false,
+          pergunta: '5. "Por que você saiu do último emprego? (ou busca mudança)"',
+          dica: 'Jamais fale mal do antigo chefe ou empresa. Foque em ciclo concluído e crescimento.',
+          resposta: 'Sou muito grato(a) pelo aprendizado que tive na minha última experiência, onde evoluí bastante na prática. Senti que aquele ciclo foi concluído e agora busco um ambiente estruturado como o de vocês, onde eu possa atuar como [CARGO], assumir novos desafios e construir uma trajetória de longo prazo.'
+        },
+        {
+          id: 'ent_6',
+          demo: false,
+          pergunta: '6. "Conte sobre um problema difícil que você resolveu"',
+          dica: 'Use o método STAR: Situação, Tarefa, Ação e Resultado.',
+          resposta: 'Em uma situação de alta demanda e prazo apertado, percebi que havia risco de atraso na entrega. Em vez de esperar o problema acontecer, organizei as prioridades por urgência, alinhei com a equipe quem faria cada etapa e mantive comunicação transparente. Conseguimos concluir tudo no prazo e sem erros.'
+        },
+        {
+          id: 'ent_7',
+          demo: false,
+          pergunta: '7. "Onde você se vê daqui a 2 a 5 anos?"',
+          dica: 'Mostre estabilidade, vontade de evoluir dentro da empresa e foco em entrega.',
+          resposta: 'Nos próximos anos, quero primeiro dominar com excelência todas as entregas de [CARGO] e me tornar referência de confiança dentro da equipe. A médio prazo, quero continuar me capacitando e assumir responsabilidades maiores acompanhando o crescimento da empresa.'
+        },
+        {
+          id: 'ent_8',
+          demo: false,
+          pergunta: '8. "Como você lida com pressão, metas e prazos curtos?"',
+          dica: 'Demonstre equilíbrio emocional e método de organização.',
+          resposta: 'Lido com pressão de forma organizada: quando o volume aumenta, eu paro por 2 minutos, listo o que é mais crítico, elimino distrações e foco em resolver uma entrega por vez. Manter a calma e comunicar o andamento para a liderança evita retrabalho e garante o resultado.'
+        },
+        {
+          id: 'ent_9',
+          demo: false,
+          pergunta: '9. "Por que você quer trabalhar nesta empresa?"',
+          dica: 'Cite a reputação, o segmento e o quanto a vaga combina com seu perfil.',
+          resposta: 'Acompanhei o trabalho da empresa e admirei a seriedade com os clientes e a estrutura de crescimento. A vaga de [CARGO] combina exatamente com o que faço melhor, e quero fazer parte de um time onde meu trabalho gere impacto visível no dia a dia.'
+        },
+        {
+          id: 'ent_10',
+          demo: false,
+          pergunta: '10. "Você tem alguma pergunta para nós?" (Feche com chave de ouro)',
+          dica: 'Nunca diga "não tenho dúvidas". Faça 1 ou 2 destas perguntas inteligentes:',
+          resposta: 'Sim! Gostaria de saber duas coisas:\n1) Quais são os principais desafios dos primeiros 90 dias para quem assumir a vaga de [CARGO]?\n2) O que diferencia um profissional bom de um profissional excelente aqui dentro da equipe?'
+        }
+      ];
+
+      function personalizarScript(texto) {
+        const nome = cv.nome.trim() || '[Seu Nome]';
+        const cargo = cv.cargo.trim() || '[Cargo Alvo]';
+        const whatsapp = cv.whatsapp.trim() || '[Seu WhatsApp]';
+        return texto
+          .replace(/\[NOME\]/g, nome)
+          .replace(/\[CARGO\]/g, cargo)
+          .replace(/\[WHATSAPP\]/g, whatsapp);
+      }
+
+      function renderAbaBonus() {
+        // Mensagens de Envio
+        $('#mensagens-envio-grid').innerHTML = MENSAGENS_ENVIO.map((m) => {
+          const desbloqueado = !modoDemo || m.demo;
+          const textoFinal = personalizarScript(m.texto);
+
+          if (!desbloqueado) {
+            return `
+              <article class="card bonus-card-locked">
+                <span class="badge badge-gold" style="font-size:0.72rem; padding:3px 9px;">${escapeHtml(m.canal)} 🔒</span>
+                <h4 style="font-size:1rem; margin-top:10px;">${escapeHtml(m.titulo)}</h4>
+                <div class="script-body bonus-locked-blur">${escapeHtml(textoFinal)}</div>
+                <div class="bonus-lock-overlay">
+                  <span class="badge badge-gold" style="margin-bottom:8px;">🔒 Exclusivo Acesso Vitalício</span>
+                  <p style="font-size:0.82rem; color:var(--text-primary); margin-bottom:10px;">Desbloqueie todas as mensagens e respostas de entrevista agora.</p>
+                  <button type="button" class="btn btn-gold btn-sm" data-open-checkout>Desbloquear por R$ 14,90 →</button>
+                </div>
+              </article>
+            `;
+          }
+
+          return `
+            <article class="card">
+              <span class="badge badge-emerald" style="font-size:0.72rem; padding:3px 9px;">${escapeHtml(m.canal)}</span>
+              <h4 style="font-size:1rem; margin-top:10px;">${escapeHtml(m.titulo)}</h4>
+              <div class="script-body">${escapeHtml(textoFinal)}</div>
+              <button type="button" class="btn btn-primary btn-sm btn-block" data-copy-script="${escapeHtml(m.id)}">
+                📋 Copiar Mensagem em 1 Clique
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        // 10 Respostas de Entrevista
+        $('#entrevista-grid').innerHTML = RESPOSTAS_ENTREVISTA.map((r) => {
+          const desbloqueado = !modoDemo || r.demo;
+          const textoFinal = personalizarScript(r.resposta);
+
+          if (!desbloqueado) {
+            return `
+              <article class="card bonus-card-locked">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="badge badge-gold" style="font-size:0.72rem; padding:3px 9px;">Entrevista RH 🔒</span>
+                </div>
+                <h4 style="font-size:1rem; margin-top:10px;">${escapeHtml(r.pergunta)}</h4>
+                <div class="script-body bonus-locked-blur">${escapeHtml(textoFinal)}</div>
+                <div class="bonus-lock-overlay">
+                  <span class="badge badge-gold" style="margin-bottom:8px;">🔒 Acesso Vitalício — R$ 14,90</span>
+                  <p style="font-size:0.82rem; color:var(--text-primary); margin-bottom:10px;">Libere esta e mais 6 respostas prontas de entrevista.</p>
+                  <button type="button" class="btn btn-gold btn-sm" data-open-checkout>Desbloquear por R$ 14,90 →</button>
+                </div>
+              </article>
+            `;
+          }
+
+          return `
+            <article class="card">
+              <span class="badge badge-emerald" style="font-size:0.72rem; padding:3px 9px;">Entrevista RH</span>
+              <h4 style="font-size:1rem; margin-top:10px;">${escapeHtml(r.pergunta)}</h4>
+              <div class="interview-tip">💡 ${escapeHtml(r.dica)}</div>
+              <div class="script-body">${escapeHtml(textoFinal)}</div>
+              <button type="button" class="btn btn-primary btn-sm btn-block" data-copy-script="${escapeHtml(r.id)}">
+                📋 Copiar Resposta em 1 Clique
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderTudo() {
+        renderScoreATS();
+        renderFolhaA4();
+        renderAbaBonus();
+      }
+
+      // ======================================================================
+      // Validação de Acesso via GET /api/app/validar?token=...
+      // ======================================================================
+      async function validarAcesso() {
+        try {
+          const res = await fetch(`/api/app/validar?token=${encodeURIComponent(TOKEN)}`);
+          if (res.ok) {
+            const info = await res.json();
+            const isDemo = Boolean(
+              info.demo ||
+              info.modoDemo ||
+              String(info.modo || '').toUpperCase() === 'DEMO' ||
+              TOKEN.toUpperCase() === 'DEMO'
+            );
+            modoDemo = isDemo || info.valido === false;
+            $('#cv-user-badge').textContent = modoDemo
+              ? '👀 Prévia Grátis'
+              : `✅ Acesso Vitalício — ${info.nome || 'Cliente'}`;
+            $('#cv-user-badge').className = `badge ${modoDemo ? 'badge-gold' : 'badge-emerald'}`;
+          } else {
+            modoDemo = true;
+            $('#cv-user-badge').textContent = '👀 Prévia Grátis';
+            $('#cv-user-badge').className = 'badge badge-gold';
+          }
+        } catch {
+          modoDemo = TOKEN.toUpperCase() === 'DEMO';
+          $('#cv-user-badge').textContent = modoDemo ? '👀 Prévia Grátis' : '✅ Acesso Vitalício';
+          $('#cv-user-badge').className = `badge ${modoDemo ? 'badge-gold' : 'badge-emerald'}`;
+        }
+
+        if (modoDemo) {
+          $('#cv-demo-banner').classList.remove('hidden');
+          $('#btn-nav-unlock').classList.remove('hidden');
+          $('#btn-unlock-below-a4').classList.remove('hidden');
+          $('#btn-unlock-bonus-top').classList.remove('hidden');
+        }
+        renderAbaBonus();
+      }
+
+      // ======================================================================
+      // Checkout PIX Transparente (POST /api/checkout com produto: 'curriculo')
+      // ======================================================================
+      function crc16CCITT(str) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < str.length; i++) {
+          crc ^= str.charCodeAt(i) << 8;
+          for (let j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          }
+        }
+        return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function emvField(id, val) {
+        return `${id}${String(val.length).padStart(2, '0')}${val}`;
+      }
+
+      function gerarPayloadPixFallback(chave, valor, txid) {
+        const gui = emvField('00', 'br.gov.bcb.pix');
+        const key = emvField('01', chave);
+        const merchantAcc = emvField('26', gui + key);
+        const amount = Number(valor).toFixed(2);
+        const safeTxid = String(txid || 'CURRICULOATS').replace(/[^a-zA-Z0-9]/g, '').slice(0, 25) || 'CURRICULOATS';
+
+        const payloadSemCrc =
+          emvField('00', '01') +
+          merchantAcc +
+          emvField('52', '0000') +
+          emvField('53', '986') +
+          emvField('54', amount) +
+          emvField('58', 'BR') +
+          emvField('59', 'BRANDON CASTILHO') +
+          emvField('60', 'SAO PAULO') +
+          emvField('62', emvField('05', safeTxid)) +
+          '6304';
+
+        return payloadSemCrc + crc16CCITT(payloadSemCrc);
+      }
+
+      function openCheckoutModal() {
+        const modal = $('#checkout-modal');
+        if (!modal) return;
+        // Pré-preenche com os dados do currículo se já estiverem digitados
+        if (!$('#cliente-nome').value && cv.nome.trim()) $('#cliente-nome').value = cv.nome.trim();
+        if (!$('#cliente-email').value && cv.email.trim()) $('#cliente-email').value = cv.email.trim();
+        if (!$('#cliente-whatsapp').value && cv.whatsapp.trim()) $('#cliente-whatsapp').value = cv.whatsapp.trim();
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCheckoutModal() {
+        const modal = $('#checkout-modal');
+        if (!modal) return;
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+          pollingTimer = null;
+        }
+      }
+
+      function exibirTelaPix(dados) {
+        const id = dados.id || dados.pedidoId || dados.pedido?.id || 'PIX';
+        const valor = Number(dados.valor || dados.total || dados.pedido?.valor || PRECO_PRODUTO);
+        const chave = dados.chavePix || dados.chave_pix || dados.pixKey || CHAVE_PIX_PADRAO;
+        const copiaECola =
+          dados.pixCopiaECola ||
+          dados.pix_copia_e_cola ||
+          dados.brcode ||
+          dados.codigoPix ||
+          dados.payloadPix ||
+          dados.pix?.copiaECola ||
+          gerarPayloadPixFallback(chave, valor, id);
+
+        pedidoAtual = { id, valor, chave, copiaECola };
+
+        $('#pix-valor-exato').textContent = formatBRL(valor);
+        $('#pix-pedido-id').textContent = `#${id}`;
+        $('#pix-chave-texto').textContent = chave;
+        $('#pix-copia-cola').textContent = copiaECola;
+        $('#pix-status-msg').textContent = 'Assim que realizar o pagamento, clique no botão acima para liberar seu acesso vitalício.';
+
+        const qrImg = $('#pix-qr-img');
+        const qrFallback = $('#pix-qr-fallback');
+        qrFallback.classList.add('hidden');
+        qrImg.classList.remove('hidden');
+
+        qrImg.onerror = () => {
+          qrImg.classList.add('hidden');
+          qrFallback.classList.remove('hidden');
+        };
+        qrImg.src = `/api/qr?data=${encodeURIComponent(copiaECola)}`;
+
+        $('#checkout-step-form').classList.add('hidden');
+        $('#checkout-step-pix').classList.remove('hidden');
+      }
+
+      async function verificarLiberacao(silencioso = false) {
+        if (!pedidoAtual || !pedidoAtual.id) return;
+        const btn = $('#btn-verificar-pix');
+        const statusEl = $('#pix-status-msg');
+
+        if (!silencioso && btn) {
+          btn.disabled = true;
+          btn.textContent = '⏳ Verificando pagamento...';
+        }
+
+        try {
+          const res = await fetch(`/api/pedidos/${encodeURIComponent(pedidoAtual.id)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const pedido = data.pedido || data;
+          const status = String(pedido.status || '').toLowerCase();
+          const token = pedido.tokenAcesso || pedido.token || data.tokenAcesso || data.token;
+          const pago =
+            status === 'pago' ||
+            status === 'confirmado' ||
+            status === 'aprovado' ||
+            status === 'paid' ||
+            status === 'confirmed' ||
+            pedido.pago === true;
+
+          if (pago && token) {
+            if (pollingTimer) {
+              clearInterval(pollingTimer);
+              pollingTimer = null;
+            }
+            statusEl.innerHTML = '<strong class="text-emerald">🎉 PIX Confirmado! Liberando seu Acesso Vitalício...</strong>';
+            showToast('Pagamento confirmado! Liberando tudo...', 'success');
+            setTimeout(() => {
+              window.location.href = `/curriculo.html?token=${encodeURIComponent(token)}`;
+            }, 1100);
+            return;
+          }
+
+          if (!silencioso) {
+            statusEl.innerHTML = '<span class="text-gold">⏳ Aguardando confirmação do PIX.</span> Assim que o pagamento for validado, o acesso libera automaticamente.';
+            showToast('Aguardando confirmação do PIX...', 'gold');
+            if (!pollingTimer) {
+              pollingTimer = setInterval(() => verificarLiberacao(true), 6000);
+            }
+          }
+        } catch {
+          if (!silencioso) {
+            statusEl.innerHTML = '<span class="text-danger">Não foi possível consultar agora. Tente novamente em instantes.</span>';
+            showToast('Erro de conexão ao verificar pedido.', 'error');
+          }
+        } finally {
+          if (!silencioso && btn) {
+            btn.disabled = false;
+            btn.textContent = '✅ Já fiz o PIX — verificar liberação';
+          }
+        }
+      }
+
+      // ======================================================================
+      // Listeners
+      // ======================================================================
+      function bindEvents() {
+        // Abas
+        $$('[data-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            $$('[data-tab]').forEach((b) => {
+              const ativo = b === btn;
+              b.classList.toggle('active', ativo);
+              b.setAttribute('aria-selected', String(ativo));
+            });
+            $('#tab-construtor').classList.toggle('hidden', tab !== 'construtor');
+            $('#tab-bonus').classList.toggle('hidden', tab !== 'bonus');
+          });
+        });
+
+        // Campos fixos
+        const camposFixos = [
+          ['#cv-nome', 'nome'],
+          ['#cv-cargo', 'cargo'],
+          ['#cv-cidade', 'cidade'],
+          ['#cv-whatsapp', 'whatsapp'],
+          ['#cv-email', 'email'],
+          ['#cv-linkedin', 'linkedin'],
+          ['#cv-resumo', 'resumo'],
+          ['#cv-habilidades', 'habilidades']
+        ];
+        camposFixos.forEach(([sel, key]) => {
+          $(sel).addEventListener('input', (e) => {
+            cv[key] = e.target.value;
+            salvarEstado();
+            renderTudo();
+          });
+        });
+
+        // 3 Modelos prontos de Resumo
+        $$('[data-resumo-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => aplicarResumoPreset(btn.dataset.resumoPreset));
+        });
+
+        // Sugestões rápidas de Habilidades ATS
+        $('#quick-skills').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-add-skill]');
+          if (!btn) return;
+          const skill = btn.dataset.addSkill;
+          const atuais = parseHabilidades();
+          if (atuais.some((s) => s.toLowerCase() === skill.toLowerCase())) {
+            showToast(`"${skill}" já está na sua lista!`, 'gold');
+            return;
+          }
+          atuais.push(skill);
+          cv.habilidades = atuais.join(', ');
+          $('#cv-habilidades').value = cv.habilidades;
+          salvarEstado();
+          renderTudo();
+        });
+
+        // Experiências: adicionar, editar, remover
+        $('#btn-add-exp').addEventListener('click', () => {
+          cv.experiencias.push({
+            id: `exp_${Date.now()}`,
+            cargo: '',
+            empresa: '',
+            periodo: '',
+            descricao: ''
+          });
+          salvarEstado();
+          renderFormExperiencias();
+          renderTudo();
+        });
+
+        $('#exp-list-container').addEventListener('input', (e) => {
+          const el = e.target.closest('[data-exp-field]');
+          if (!el) return;
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.expField;
+          if (!cv.experiencias[idx]) return;
+          cv.experiencias[idx][field] = el.value;
+          salvarEstado();
+          renderScoreATS();
+          renderFolhaA4();
+        });
+
+        $('#exp-list-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-remove-exp]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.removeExp);
+          if (cv.experiencias.length <= 1) return;
+          cv.experiencias.splice(idx, 1);
+          salvarEstado();
+          renderFormExperiencias();
+          renderTudo();
+        });
+
+        // Formações: adicionar, editar, remover
+        $('#btn-add-edu').addEventListener('click', () => {
+          cv.formacoes.push({
+            id: `edu_${Date.now()}`,
+            curso: '',
+            instituicao: '',
+            periodo: ''
+          });
+          salvarEstado();
+          renderFormFormacoes();
+          renderTudo();
+        });
+
+        $('#edu-list-container').addEventListener('input', (e) => {
+          const el = e.target.closest('[data-edu-field]');
+          if (!el) return;
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.eduField;
+          if (!cv.formacoes[idx]) return;
+          cv.formacoes[idx][field] = el.value;
+          salvarEstado();
+          renderScoreATS();
+          renderFolhaA4();
+        });
+
+        $('#edu-list-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-remove-edu]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.removeEdu);
+          if (cv.formacoes.length <= 1) return;
+          cv.formacoes.splice(idx, 1);
+          salvarEstado();
+          renderFormFormacoes();
+          renderTudo();
+        });
+
+        // Exemplo / Limpar
+        $('#btn-carregar-exemplo').addEventListener('click', () => {
+          cv = criarEstadoExemplo();
+          salvarEstado();
+          sincronizarCamposFixos();
+          renderFormExperiencias();
+          renderFormFormacoes();
+          renderTudo();
+          showToast('Currículo de exemplo ATS carregado! Edite com seus dados.', 'success');
+        });
+
+        $('#btn-limpar-cv').addEventListener('click', () => {
+          cv = criarEstadoVazio();
+          salvarEstado();
+          sincronizarCamposFixos();
+          renderFormExperiencias();
+          renderFormFormacoes();
+          renderTudo();
+          showToast('Campos limpos com sucesso.', 'gold');
+        });
+
+        // Imprimir / Baixar PDF Limpo
+        const acionarPrint = () => {
+          if (!cv.nome.trim()) {
+            showToast('Preencha ao menos seu Nome antes de gerar o PDF.', 'gold');
+          }
+          window.print();
+        };
+        $('#btn-print-pdf').addEventListener('click', acionarPrint);
+        $('#btn-print-pdf-bottom').addEventListener('click', acionarPrint);
+
+        // Cópia em 1 clique na Aba Bônus + Delegação para botões [data-open-checkout]
+        document.addEventListener('click', async (e) => {
+          const openCheckoutBtn = e.target.closest('[data-open-checkout]');
+          if (openCheckoutBtn) {
+            openCheckoutModal();
+            return;
+          }
+
+          const copyBtn = e.target.closest('[data-copy-script]');
+          if (!copyBtn) return;
+          const id = copyBtn.dataset.copyScript;
+          const item =
+            MENSAGENS_ENVIO.find((x) => x.id === id) ||
+            RESPOSTAS_ENTREVISTA.find((x) => x.id === id);
+          if (!item) return;
+          if (modoDemo && !item.demo) return;
+
+          const textoBruto = item.texto || item.resposta || '';
+          try {
+            await copiarTexto(personalizarScript(textoBruto));
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = '✅ Copiado com sucesso!';
+            showToast('Texto copiado! Agora é só colar ou treinar.', 'success');
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 2000);
+          } catch {
+            showToast('Não foi possível copiar automaticamente.', 'error');
+          }
+        });
+
+        // Modal Checkout PIX
+        $('#close-checkout').addEventListener('click', closeCheckoutModal);
+        $('#checkout-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'checkout-modal') closeCheckoutModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeCheckoutModal();
+        });
+
+        // Máscara WhatsApp do Checkout
+        $('#cliente-whatsapp').addEventListener('input', (e) => {
+          let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+          if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+          else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+          else if (v.length > 0) v = `(${v}`;
+          e.target.value = v;
+        });
+
+        $('#btn-voltar-form').addEventListener('click', () => {
+          if (pollingTimer) {
+            clearInterval(pollingTimer);
+            pollingTimer = null;
+          }
+          $('#checkout-step-pix').classList.add('hidden');
+          $('#checkout-step-form').classList.remove('hidden');
+        });
+
+        $('#btn-copiar-pix').addEventListener('click', async () => {
+          if (!pedidoAtual) return;
+          const btn = $('#btn-copiar-pix');
+          try {
+            await copiarTexto(pedidoAtual.copiaECola);
+            btn.textContent = '✅ Código PIX Copiado!';
+            showToast('Código PIX Copia-e-Cola copiado!', 'success');
+            setTimeout(() => {
+              btn.textContent = '📋 Copiar Código PIX (Copia-e-Cola)';
+            }, 2400);
+          } catch {
+            showToast('Copie o código manualmente.', 'error');
+          }
+        });
+
+        $('#btn-copiar-chave').addEventListener('click', async () => {
+          const chave = $('#pix-chave-texto').textContent || CHAVE_PIX_PADRAO;
+          try {
+            await copiarTexto(chave);
+            showToast('Chave PIX copiada!', 'success');
+          } catch {
+            showToast('Não foi possível copiar a chave.', 'error');
+          }
+        });
+
+        $('#btn-verificar-pix').addEventListener('click', () => verificarLiberacao(false));
+
+        $('#checkout-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nome = $('#cliente-nome').value.trim();
+          const email = $('#cliente-email').value.trim();
+          const whatsapp = $('#cliente-whatsapp').value.trim();
+
+          if (!nome || !email || !email.includes('@') || whatsapp.replace(/\D/g, '').length < 10) {
+            showToast('Preencha nome, e-mail válido e WhatsApp com DDD.', 'error');
+            return;
+          }
+
+          const btn = $('#btn-gerar-pix');
+          btn.disabled = true;
+          btn.textContent = '⏳ Gerando QR Code PIX...';
+
+          try {
+            const res = await fetch('/api/checkout', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                nome,
+                email,
+                whatsapp,
+                produto: 'curriculo'
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.erro || data.error || 'Erro ao gerar checkout PIX.');
+            }
+            exibirTelaPix(data);
+            showToast('QR Code PIX gerado com sucesso!', 'success');
+          } catch (err) {
+            showToast(err.message || 'Erro ao conectar com o servidor.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Gerar QR Code PIX (R$ 14,90) →';
+          }
+        });
+      }
+
+      // Inicialização
+      sincronizarCamposFixos();
+      renderFormExperiencias();
+      renderFormFormacoes();
+      bindEvents();
+      renderTudo();
+      validarAcesso();
+    })();
+  </script>
+</body>
+</html>

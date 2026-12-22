@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pack Turbo IA para MEI — Biblioteca de 36 Prompts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .prompt-locked-blur {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .prompt-card-locked {
+      position: relative;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+    .prompt-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.35), rgba(11, 17, 32, 0.88));
+      border-radius: var(--radius-lg);
+    }
+  </style>
+</head>
+<body class="landing-bg" style="min-height:100vh;">
+
+  <!-- Banner Prévia DEMO -->
+  <div id="prompts-demo-banner" class="demo-banner hidden">
+    <div>
+      <strong class="text-gold">👀 Modo Prévia Grátis:</strong>
+      <span>Você tem acesso a <strong>6 prompts desbloqueados</strong> (1 de cada categoria). Desbloqueie todos os 36 prompts vitaliciamente por apenas R$ 47,00!</span>
+    </div>
+    <a href="/upsell" class="btn btn-gold btn-sm">Desbloquear Todos os 36 Prompts →</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">IA</span>
+        <span>Pack Turbo <span class="accent">IA MEI</span></span>
+      </a>
+      <div class="nav-actions">
+        <span id="prompts-user-badge" class="badge badge-emerald">Carregando...</span>
+        <a href="/app" class="btn btn-secondary btn-sm">Ir para LucroFácil MEI</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px; padding-bottom:64px;">
+    <!-- Cabeçalho + Personalização -->
+    <div class="card" style="margin-bottom:24px; border-color:rgba(16,185,129,0.3);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <div>
+          <span class="badge badge-gold" style="margin-bottom:8px;">🤖 ENGENHARIA DE PROMPTS PARA MEI</span>
+          <h1 style="font-size:1.6rem;">Biblioteca Interativa — 36 Prompts Prontos para Vender</h1>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:4px;">
+            Preencha os 4 campos do seu negócio abaixo para personalizar automaticamente todos os prompts. Depois, copie em 1 clique e cole no ChatGPT, Gemini ou Claude.
+          </p>
+        </div>
+        <div id="prompts-counter" class="badge badge-emerald">36 prompts</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:14px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-nicho">Seu Nicho / Área</label>
+          <input type="text" id="p-nicho" class="form-input" placeholder="Ex: Estética, Elétrica, Confeitaria" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-produto">Seu Produto / Serviço</label>
+          <input type="text" id="p-produto" class="form-input" placeholder="Ex: Limpeza de Pele / Instalação de Ar" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-cidade">Sua Cidade / Bairro</label>
+          <input type="text" id="p-cidade" class="form-input" placeholder="Ex: Campinas - SP" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-preco">Seu Preço (R$)</label>
+          <input type="text" id="p-preco" class="form-input mono" placeholder="Ex: R$ 249,00" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="p-busca">🔍 Buscar prompt por palavra-chave</label>
+        <input type="search" id="p-busca" class="form-input" placeholder="Ex: objeção, reels, anúncio, google, indicação, fornecedor..." />
+      </div>
+    </div>
+
+    <!-- Filtros por Categoria -->
+    <div class="pill-filters" id="prompts-filtros">
+      <button type="button" class="pill-btn active" data-cat="Todos">Todos (36)</button>
+      <button type="button" class="pill-btn" data-cat="Vendas no WhatsApp & Fechamento">💬 WhatsApp &amp; Fechamento (6)</button>
+      <button type="button" class="pill-btn" data-cat="Reels, TikTok & Shorts Virais">🎬 Reels, TikTok &amp; Shorts (6)</button>
+      <button type="button" class="pill-btn" data-cat="Anúncios Pagos (Meta & TikTok Ads)">🎯 Anúncios Pagos (6)</button>
+      <button type="button" class="pill-btn" data-cat="Atendimento & Recuperação de Clientes">🔄 Atendimento &amp; Recuperação (6)</button>
+      <button type="button" class="pill-btn" data-cat="Google Meu Negócio & Indicação Local">📍 Google &amp; Indicação Local (6)</button>
+      <button type="button" class="pill-btn" data-cat="Finanças, Negociação & Escala MEI">📈 Finanças &amp; Escala MEI (6)</button>
+    </div>
+
+    <!-- Grid de Prompts -->
+    <div id="prompts-grid" class="scripts-grid"></div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PROMPTS = [
+        // 1. Vendas no WhatsApp & Fechamento (6)
+        {
+          id: 1, demo: true, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Sequência de 3 Mensagens para Fechar Orçamento no WhatsApp',
+          texto: 'Atue como um especialista em vendas consultivas pelo WhatsApp para microempreendedores brasileiros. Meu nicho é [NICHO], vendo [PRODUTO/SERVIÇO] em [CIDADE] pelo valor de [PREÇO]. Crie uma sequência de 3 mensagens curtas, humanas e persuasivas: (1) entrega do orçamento destacando valor antes do preço, (2) reforço de garantia e facilidade no PIX, (3) chamada para ação com pergunta fechada de agenda.'
+        },
+        {
+          id: 2, demo: false, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Quebra de Objeção "Está Caro" sem Dar Desconto',
+          texto: 'Sou MEI no ramo de [NICHO] em [CIDADE] e cobro [PREÇO] por [PRODUTO/SERVIÇO]. Um cliente acabou de responder "está caro" no WhatsApp. Crie 3 respostas diferentes (uma focada em custo-benefício/durabilidade, uma focada em parcelamento/sinal de 50% e uma comparando o barato que sai caro) mantendo tom educado, firme e profissional.'
+        },
+        {
+          id: 3, demo: false, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Oferta Relâmpago de 48h para Lista de Contatos (PIX)',
+          texto: 'Crie uma campanha de 3 mensagens para enviar na minha lista de transmissão do WhatsApp vendendo [PRODUTO/SERVIÇO] (nicho: [NICHO], cidade: [CIDADE], preço normal: [PREÇO]). A oferta terá condição especial ou bônus exclusivo para os 5 primeiros que fecharem no PIX em 48 horas. Estruture: Abertura curiosa, Oferta + Prova, Última chamada.'
+        },
+        {
+          id: 4, demo: false, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Script de Upsell Imediato Após o Cliente Dizer Sim',
+          texto: 'Quando um cliente aprova meu [PRODUTO/SERVIÇO] por [PREÇO] (nicho [NICHO]), quero aumentar meu ticket médio em 25% a 40% oferecendo um complemento irresistível na hora do fechamento. Sugira 3 ideias de adicionais/upsells de alto lucro e escreva o script exato de WhatsApp para oferecer sem parecer insistente.'
+        },
+        {
+          id: 5, demo: false, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Qualificação Rápida de Curiosos em 3 Perguntas',
+          texto: 'Recebo muitas mensagens no WhatsApp apenas perguntando "qual o valor?" sobre [PRODUTO/SERVIÇO] em [CIDADE]. Crie um mini-roteiro de atendimento em 3 perguntas rápidas para responder com simpatia, diagnosticar a necessidade do cliente e apresentar o preço de [PREÇO] já ancorado no benefício real.'
+        },
+        {
+          id: 6, demo: false, categoria: 'Vendas no WhatsApp & Fechamento',
+          titulo: 'Fechamento de Pacote Recorrente (Mensalidade no MEI)',
+          texto: 'Quero transformar clientes avulsos de [PRODUTO/SERVIÇO] (nicho [NICHO], valor avulso [PREÇO]) em clientes recorrentes mensais. Monte uma proposta de plano mensal irresistível com benefícios de prioridade e escreva a mensagem de WhatsApp para apresentar a assinatura para quem já comprou comigo.'
+        },
+
+        // 2. Reels, TikTok & Shorts Virais (6)
+        {
+          id: 7, demo: true, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: '5 Roteiros de Reels de 30s com Gancho Magnético',
+          texto: 'Atue como estrategista de vídeos curtos virais para negócios locais. Meu negócio é de [NICHO] em [CIDADE] e vendo [PRODUTO/SERVIÇO] por [PREÇO]. Crie 5 roteiros de até 30 segundos com: Gancho forte nos 3 primeiros segundos, Desenvolvimento visual simples para gravar com celular, e CTA direto levando para o meu WhatsApp.'
+        },
+        {
+          id: 8, demo: false, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: 'Roteiro "Antes e Depois" que Gera Desejo Imediato',
+          texto: 'Crie um roteiro completo (cenas, texto na tela, narração e legenda) de vídeo curto estilo "Antes e Depois" mostrando a transformação gerada pelo meu [PRODUTO/SERVIÇO] no nicho de [NICHO] em [CIDADE]. Inclua uma chamada para ação convidando a comentar "EU QUERO" para receber o orçamento no Direct.'
+        },
+        {
+          id: 9, demo: false, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: '10 Ganchos Polêmicos/Curiosos para Parar a Rolagem',
+          texto: 'Liste 10 frases de abertura (ganchos de 3 segundos) altamente chamativas para vídeos de Instagram Reels e TikTok voltados ao público de [CIDADE] interessado em [PRODUTO/SERVIÇO] (nicho [NICHO]). Evite clichês e foque em erros comuns, mitos do mercado e economia de tempo/dinheiro.'
+        },
+        {
+          id: 10, demo: false, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: 'Vídeo de Bastidores que Constrói Autoridade Instantânea',
+          texto: 'Quero gravar um vídeo simples de bastidores trabalhando em [PRODUTO/SERVIÇO] (nicho [NICHO]) sem precisar aparecer o tempo todo. Crie um roteiro com narração em off explicando os cuidados técnicos que justificam o valor de [PREÇO] e diferenciam meu trabalho da concorrência amadora.'
+        },
+        {
+          id: 11, demo: false, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: 'Calendário de 14 Dias de Conteúdo para Vender Todo Dia',
+          texto: 'Monte um calendário prático de 14 dias (alternando Reels, Carrosséis e Stories) para um MEI de [NICHO] em [CIDADE] vender [PRODUTO/SERVIÇO] ([PREÇO]). Para cada dia, indique o formato, o tema central, o gancho e o objetivo (atrair, educar, gerar prova ou vender).'
+        },
+        {
+          id: 12, demo: false, categoria: 'Reels, TikTok & Shorts Virais',
+          titulo: 'Sequência de 5 Stories de Venda Direta para Hoje',
+          texto: 'Crie uma sequência de 5 Stories para postar ainda hoje no Instagram vendendo [PRODUTO/SERVIÇO] por [PREÇO] em [CIDADE]. Estruture: Story 1 (enquete de dor), Story 2 (bastidor/solução), Story 3 (prova/benefício), Story 4 (quebra de objeção), Story 5 (link/CTA para o WhatsApp com urgência de agenda).'
+        },
+
+        // 3. Anúncios Pagos (Meta & TikTok Ads) (6)
+        {
+          id: 13, demo: true, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: '3 Anúncios Locais para WhatsApp com Verba Baixa (R$ 15/dia)',
+          texto: 'Atue como gestor de tráfego especialista em negócios locais. Preciso anunciar [PRODUTO/SERVIÇO] (nicho [NICHO], preço [PREÇO]) para moradores de [CIDADE] com objetivo de Mensagens no WhatsApp. Crie 3 variações completas de anúncio: Texto principal (copy AIDA), Título curto, Ideia de imagem/vídeo e Sugestão de segmentação por raio e interesses.'
+        },
+        {
+          id: 14, demo: false, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: 'Criativo em Vídeo UGC (Depoimento Natural) para Meta Ads',
+          texto: 'Escreva um roteiro de anúncio em vídeo de 40 segundos no estilo natural/caseiro (alta conversão no Instagram e TikTok Ads) promovendo [PRODUTO/SERVIÇO] em [CIDADE] por [PREÇO]. Use a estrutura: Problema específico local → Descoberta da solução → Prova/Garantia → CTA para clicar em "Enviar Mensagem".'
+        },
+        {
+          id: 15, demo: false, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: 'Anúncio de Remarketing para Quem Visitou o Perfil e Não Comprou',
+          texto: 'Crie 3 copies curtas de anúncio de remarketing para impactar pessoas de [CIDADE] que interagiram com meu Instagram ou chamaram no WhatsApp nos últimos 30 dias, mas não fecharam [PRODUTO/SERVIÇO] ([PREÇO]). Foque em confiança, garantia e facilidade de pagamento.'
+        },
+        {
+          id: 16, demo: false, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: 'Anúncio de Oferta Irresistível com Garantia Blindada',
+          texto: 'Desenvolva um anúncio de alta conversão para Facebook e Instagram focado em eliminar o medo do cliente contratar [PRODUTO/SERVIÇO] (nicho [NICHO]) em [CIDADE]. Destaque o valor de [PREÇO], bônus rápido e garantia clara. Entregue texto longo, texto curto e 5 variações de Headline.'
+        },
+        {
+          id: 17, demo: false, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: 'Anúncio Sazonal (Feriados, Dia das Mães, Black Friday, Fim de Ano)',
+          texto: 'Crie uma estrutura de campanha de anúncio pago para datas comemorativas vendendo [PRODUTO/SERVIÇO] (nicho [NICHO], preço [PREÇO]) em [CIDADE]. Inclua ângulo de presente/urgência, copy principal, texto para arte no Canva e mensagem automática de boas-vindas no WhatsApp.'
+        },
+        {
+          id: 18, demo: false, categoria: 'Anúncios Pagos (Meta & TikTok Ads)',
+          titulo: 'Checklist de Otimização de Anúncio que Não Está Vendendo',
+          texto: 'Rodei um anúncio local para [PRODUTO/SERVIÇO] em [CIDADE] ([PREÇO]) com orçamento baixo, mas os leads chegam desqualificados ou caros. Crie um plano diagnóstico passo a passo analisando criativo, público, promessa e atendimento no WhatsApp para cortar desperdício de verba e dobrar as conversões.'
+        },
+
+        // 4. Atendimento & Recuperação de Clientes (6)
+        {
+          id: 19, demo: true, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Recuperação de Orçamentos "Visualizados e Ignorados"',
+          texto: 'Atue como especialista em recuperação de vendas. Enviei orçamento de [PRODUTO/SERVIÇO] por [PREÇO] (nicho [NICHO]) e o cliente visualizou no WhatsApp e não respondeu há 3 dias. Crie 4 mensagens criativas, leves e sem pressão (incluindo uma mensagem de "encerramento elegante" que costuma gerar resposta imediata).'
+        },
+        {
+          id: 20, demo: false, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Respostas Rápidas Oficiais do WhatsApp Business (FAQ)',
+          texto: 'Crie um kit com 8 respostas rápidas prontas para configurar no meu WhatsApp Business no nicho de [NICHO] em [CIDADE] vendendo [PRODUTO/SERVIÇO] ([PREÇO]): Boas-vindas, Formas de pagamento (PIX/Cartão), Horário de atendimento, Prazo/Entrega, Garantia, Endereço/Região, Envio de Chave PIX e Agradecimento.'
+        },
+        {
+          id: 21, demo: false, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Reativação de Clientes Antigos (60 a 180 Dias Sem Comprar)',
+          texto: 'Tenho clientes que já compraram [PRODUTO/SERVIÇO] comigo no passado (nicho [NICHO] em [CIDADE]), mas sumiram. Escreva 3 abordagens personalizadas de WhatsApp para reativar esse relacionamento oferecendo revisão, novidade ou condição VIP de cliente antigo.'
+        },
+        {
+          id: 22, demo: false, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Contorno Profissional de Reclamação ou Imprevisto',
+          texto: 'Um cliente demonstrou insatisfação com atraso ou detalhe na entrega de [PRODUTO/SERVIÇO] (nicho [NICHO]). Escreva uma resposta empática, madura e resolutiva que desarme a tensão, proteja a reputação do meu MEI em [CIDADE] e transforme o problema em fidelização.'
+        },
+        {
+          id: 23, demo: false, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Script de Cobrança Educada para Cliente Inadimplente',
+          texto: 'Preciso cobrar de forma firme, porém elegante e jurídica-segura, um saldo pendente referente a [PRODUTO/SERVIÇO] ([PREÇO]). Crie uma régua de 3 mensagens progressivas para WhatsApp: (1) lembrete amigável no vencimento, (2) aviso de 5 dias de atraso com chave PIX, (3) proposta final de acordo antes de medidas formais.'
+        },
+        {
+          id: 24, demo: false, categoria: 'Atendimento & Recuperação de Clientes',
+          titulo: 'Pesquisa de Satisfação Pós-Venda que Gera Depoimentos',
+          texto: 'Crie uma sequência curta de 2 mensagens de pós-venda (enviadas 3 dias após a entrega de [PRODUTO/SERVIÇO] no nicho [NICHO]) para confirmar satisfação, coletar um depoimento forte em texto/áudio e pedir autorização para postar nos Stories.'
+        },
+
+        // 5. Google Meu Negócio & Indicação Local (6)
+        {
+          id: 25, demo: true, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: 'Descrição Otimizada (SEO Local) para o Google Meu Negócio',
+          texto: 'Atue como especialista em SEO Local e Google Meu Negócio. Crie uma descrição otimizada de até 750 caracteres para meu perfil MEI de [NICHO] em [CIDADE], destacando [PRODUTO/SERVIÇO] e diferenciais de confiança. Inclua também 10 palavras-chave locais e 5 sugestões de serviços para cadastrar no perfil.'
+        },
+        {
+          id: 26, demo: false, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: 'Mensagem para Pedir Avaliação 5 Estrelas no Google',
+          texto: 'Escreva 3 modelos curtos de mensagem para enviar no WhatsApp logo após concluir [PRODUTO/SERVIÇO] em [CIDADE], incentivando o cliente satisfeito a deixar uma avaliação 5 estrelas com comentário no meu Google Meu Negócio (incluindo espaço para o link direto).'
+        },
+        {
+          id: 27, demo: false, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: 'Respostas Estratégicas para Avaliações (Positivas e Negativas)',
+          texto: 'Crie 4 modelos de respostas para avaliações no Google Meu Negócio de um MEI de [NICHO] em [CIDADE] (2 para avaliações 5 estrelas inserindo palavras-chave naturais de [PRODUTO/SERVIÇO], e 2 para avaliações críticas demonstrando profissionalismo para futuros clientes que lerem).'
+        },
+        {
+          id: 28, demo: false, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: 'Campanha "Indique e Ganhe" para Multiplicar Clientes no Bairro',
+          texto: 'Crie um programa simples e lucrativo de "Indique e Ganhe" para meu negócio de [NICHO] em [CIDADE] (ticket médio [PREÇO]). Defina uma recompensa inteligente que não corroa meu lucro (ex: bônus, upgrade ou desconto na próxima) e escreva a mensagem pronta para disparar aos clientes atuais.'
+        },
+        {
+          id: 29, demo: false, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: 'Abordagem de Parceria Local com Outros Comércios da Cidade',
+          texto: 'Liste 5 tipos de negócios complementares ao meu nicho de [NICHO] em [CIDADE] que atendem o mesmo público mas não são concorrentes diretos. Em seguida, escreva um script curto de WhatsApp/presencial propondo parceria de indicação mútua para vender [PRODUTO/SERVIÇO].'
+        },
+        {
+          id: 30, demo: false, categoria: 'Google Meu Negócio & Indicação Local',
+          titulo: '4 Postagens Mensais para Manter o Google Meu Negócio no Topo',
+          texto: 'Crie 4 textos curtos de atualização semanal para publicar no Google Meu Negócio promovendo [PRODUTO/SERVIÇO] em [CIDADE] ([PREÇO]): (1) Oferta da semana, (2) Bastidor/Qualidade, (3) Dica útil para o cliente, (4) Chamada de agenda aberta com botão para WhatsApp.'
+        },
+
+        // 6. Finanças, Negociação & Escala MEI (6)
+        {
+          id: 31, demo: true, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Plano de Ação de 30 Dias para Faturar R$ 5.000+ no MEI',
+          texto: 'Atue como mentor de negócios para microempreendedores. Meu nicho é [NICHO], vendo [PRODUTO/SERVIÇO] por [PREÇO] em [CIDADE]. Monte um plano de ação prático semana a semana (30 dias) mostrando quantas vendas preciso fazer, quais canais priorizar (WhatsApp, Instagram, Google e Indicações) e metas diárias simples.'
+        },
+        {
+          id: 32, demo: false, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Script de Negociação com Fornecedores para Baixar Custos',
+          texto: 'Quero reduzir o custo direto de materiais/insumos do meu [PRODUTO/SERVIÇO] (nicho [NICHO]) em 10% a 15% para aumentar minha margem de lucro. Escreva 2 mensagens profissionais de negociação com fornecedores (uma para compra à vista no PIX e outra propondo recorrência mensal).'
+        },
+        {
+          id: 33, demo: false, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Criação de 3 Combos / Pacotes (Bom, Melhor, Premium)',
+          texto: 'Ajude-me a sair da guerra de preços vendendo [PRODUTO/SERVIÇO] (preço base [PREÇO], nicho [NICHO]). Estruture 3 pacotes em escada de valor (Essencial, Mais Vendido e VIP Premium) para ancorar o preço, aumentar o ticket médio e facilitar a decisão do cliente.'
+        },
+        {
+          id: 34, demo: false, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Análise de Margem e Corte de Despesas Invisíveis do MEI',
+          texto: 'Atue como consultor financeiro para MEI. Liste os 10 gastos invisíveis mais comuns no nicho de [NICHO] que drenam o lucro de quem cobra [PREÇO] por [PRODUTO/SERVIÇO], e crie um roteiro de revisão mensal de 15 minutos para separar conta pessoal da conta PJ e definir pró-labore seguro.'
+        },
+        {
+          id: 35, demo: false, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Comunicado Elegante de Reajuste de Preços para Clientes',
+          texto: 'Preciso reajustar o valor do meu [PRODUTO/SERVIÇO] (nicho [NICHO]) para [PREÇO] sem perder meus clientes fiéis em [CIDADE]. Escreva uma mensagem transparente, elegante e valorizadora avisando com antecedência e oferecendo uma última janela no preço antigo para quem fechar esta semana.'
+        },
+        {
+          id: 36, demo: false, categoria: 'Finanças, Negociação & Escala MEI',
+          titulo: 'Rotina Semanal de 2 Horas de Marketing para Quem Trabalha Sozinho',
+          texto: 'Sou MEI e faço tudo sozinho no ramo de [NICHO] em [CIDADE]. Monte uma rotina enxuta de apenas 2 horas por semana (dividida em blocos de 20 minutos) para criar conteúdo, atualizar o Google, fazer follow-up no WhatsApp e manter vendas constantes de [PRODUTO/SERVIÇO] ([PREÇO]) sem me sobrecarregar.'
+        }
+      ];
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const params = new URLSearchParams(window.location.search);
+      const TOKEN = (params.get('token') || 'DEMO').trim() || 'DEMO';
+
+      let modoDemo = TOKEN.toUpperCase() === 'DEMO';
+      let categoriaAtual = 'Todos';
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = $('#toast-container');
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : type === 'gold' ? 'toast-gold' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      async function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        return true;
+      }
+
+      function personalizarTexto(raw) {
+        const nicho = $('#p-nicho').value.trim() || '[NICHO]';
+        const produto = $('#p-produto').value.trim() || '[PRODUTO/SERVIÇO]';
+        const cidade = $('#p-cidade').value.trim() || '[CIDADE]';
+        const preco = $('#p-preco').value.trim() || '[PREÇO]';
+        return raw
+          .replace(/\[NICHO\]/g, nicho)
+          .replace(/\[PRODUTO\/SERVIÇO\]/g, produto)
+          .replace(/\[CIDADE\]/g, cidade)
+          .replace(/\[PREÇO\]/g, preco);
+      }
+
+      function renderPrompts() {
+        const busca = ($('#p-busca').value || '').trim().toLowerCase();
+        const filtrados = PROMPTS.filter((p) => {
+          const catOk = categoriaAtual === 'Todos' || p.categoria === categoriaAtual;
+          if (!catOk) return false;
+          if (!busca) return true;
+          return (
+            p.titulo.toLowerCase().includes(busca) ||
+            p.categoria.toLowerCase().includes(busca) ||
+            p.texto.toLowerCase().includes(busca)
+          );
+        });
+
+        $('#prompts-counter').textContent = `${filtrados.length} ${filtrados.length === 1 ? 'prompt' : 'prompts'}`;
+
+        const grid = $('#prompts-grid');
+        if (filtrados.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-secondary);">Nenhum prompt encontrado para essa busca.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtrados
+          .map((p) => {
+            const desbloqueado = !modoDemo || p.demo;
+            const textoFinal = personalizarTexto(p.texto);
+            const safeId = escapeHtml(p.id);
+
+            if (!desbloqueado) {
+              return `
+                <article class="card prompt-card-locked">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <span class="badge badge-gold" style="font-size:0.72rem; padding:3px 9px;">${escapeHtml(p.categoria)}</span>
+                    <span class="text-muted mono" style="font-size:0.76rem;">#${String(p.id).padStart(2, '0')} 🔒</span>
+                  </div>
+                  <h3 style="font-size:1.02rem; margin-top:10px;">${escapeHtml(p.titulo)}</h3>
+                  <div class="script-body prompt-locked-blur">${escapeHtml(textoFinal)}</div>
+                  <div class="prompt-lock-overlay">
+                    <span class="badge badge-gold" style="margin-bottom:8px;">🔒 Exclusivo Pack Turbo IA</span>
+                    <p style="font-size:0.84rem; color:var(--text-primary); margin-bottom:12px;">Desbloqueie este e mais 29 prompts completos agora.</p>
+                    <a href="/upsell" class="btn btn-gold btn-sm">Desbloquear por R$ 47,00 →</a>
+                  </div>
+                </article>
+              `;
+            }
+
+            return `
+              <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="badge badge-emerald" style="font-size:0.72rem; padding:3px 9px;">${escapeHtml(p.categoria)}</span>
+                  <span class="text-muted mono" style="font-size:0.76rem;">#${String(p.id).padStart(2, '0')}</span>
+                </div>
+                <h3 style="font-size:1.02rem; margin-top:10px;">${escapeHtml(p.titulo)}</h3>
+                <div class="script-body">${escapeHtml(textoFinal)}</div>
+                <button type="button" class="btn btn-primary btn-sm btn-block" data-copy-prompt="${safeId}">
+                  📋 Copiar Prompt
+                </button>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      async function validarAcesso() {
+        try {
+          const res = await fetch(`/api/app/validar?token=${encodeURIComponent(TOKEN)}`);
+          if (res.ok) {
+            const info = await res.json();
+            const isDemo = Boolean(
+              info.demo ||
+              info.modoDemo ||
+              String(info.modo || '').toUpperCase() === 'DEMO' ||
+              TOKEN.toUpperCase() === 'DEMO'
+            );
+            modoDemo = isDemo || info.valido === false;
+            $('#prompts-user-badge').textContent = modoDemo
+              ? '👀 Prévia Grátis (6/36)'
+              : `✅ Acesso VIP — ${info.nome || 'Cliente'}`;
+            $('#prompts-user-badge').className = `badge ${modoDemo ? 'badge-gold' : 'badge-emerald'}`;
+          } else {
+            modoDemo = true;
+            $('#prompts-user-badge').textContent = '👀 Prévia Grátis (6/36)';
+            $('#prompts-user-badge').className = 'badge badge-gold';
+          }
+        } catch {
+          modoDemo = TOKEN.toUpperCase() === 'DEMO';
+          $('#prompts-user-badge').textContent = modoDemo ? '👀 Prévia Grátis (6/36)' : '✅ Acesso VIP';
+        }
+
+        if (modoDemo) {
+          $('#prompts-demo-banner').classList.remove('hidden');
+        }
+        renderPrompts();
+      }
+
+      // Listeners
+      ['#p-nicho', '#p-produto', '#p-cidade', '#p-preco', '#p-busca'].forEach((sel) => {
+        $(sel).addEventListener('input', renderPrompts);
+      });
+
+      $('#prompts-filtros').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        categoriaAtual = btn.dataset.cat;
+        $$('#prompts-filtros .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderPrompts();
+      });
+
+      $('#prompts-grid').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-copy-prompt]');
+        if (!btn) return;
+        const id = Number(btn.dataset.copyPrompt);
+        const promptObj = PROMPTS.find((x) => x.id === id);
+        if (!promptObj) return;
+        if (modoDemo && !promptObj.demo) return;
+
+        try {
+          await copiarTexto(personalizarTexto(promptObj.texto));
+          const orig = btn.textContent;
+          btn.textContent = '✅ Prompt Copiado!';
+          showToast('Prompt copiado! Cole no ChatGPT, Gemini ou Claude.', 'success');
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 2000);
+        } catch {
+          showToast('Não foi possível copiar automaticamente.', 'error');
+        }
+      });
+
+      validarAcesso();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de Guerra & Mapa Vivo da Empresa — Comando do Chefe Brandon</title>
+  <meta name="description" content="Painel executivo em tempo real da Empresa IA: organograma vivo com 13 agentes, cobrança direta, governança, mérito e faturamento PIX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* ========================================================================
+       SALA DE GUERRA — ESTILOS EXCLUSIVOS DARK FINTECH PREMIUM
+       ======================================================================== */
+    body.warroom-bg {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 60%, rgba(59, 130, 246, 0.06), transparent 45%),
+        var(--bg-primary);
+      min-height: 100vh;
+    }
+
+    .war-container {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Banner Supremo do Chefe */
+    .ceo-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(17, 24, 39, 0.96) 50%, rgba(16, 185, 129, 0.16) 100%);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      backdrop-filter: blur(14px);
+    }
+
+    .ceo-banner-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ceo-identity {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .ceo-pix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #34D399;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .ceo-pix-chip:hover {
+      background: rgba(16, 185, 129, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: radarPulse 1.8s infinite;
+    }
+
+    @keyframes radarPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes radarPulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    @keyframes radarPulseDanger {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Barra de Comando */
+    .command-header {
+      padding: 26px 0 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .command-title h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-top: 6px;
+    }
+
+    .command-title p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+
+    .command-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-charge-all {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      color: #0B1120;
+      font-weight: 800;
+      box-shadow: 0 10px 30px -6px rgba(245, 158, 11, 0.5);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-charge-all:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 14px 36px -4px rgba(245, 158, 11, 0.65);
+      filter: brightness(1.07);
+    }
+
+    /* KPIs Executivos */
+    .war-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .war-kpi-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(13, 21, 38, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .war-kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .war-kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--emerald);
+      opacity: 0.8;
+    }
+
+    .war-kpi-card.kpi-gold::after { background: var(--gold); }
+    .war-kpi-card.kpi-blue::after { background: var(--info); }
+    .war-kpi-card.kpi-leader::after { background: linear-gradient(90deg, var(--gold), var(--emerald)); }
+
+    .war-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .war-kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .war-kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Organograma Vivo */
+    .org-section {
+      margin-bottom: 34px;
+    }
+
+    .org-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .org-section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .org-canvas {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      position: relative;
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .tier-block {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .tier-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: rgba(11, 17, 32, 0.9);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .tier-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 10px;
+      position: relative;
+    }
+
+    .tier-connector-line {
+      width: 2px;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.7), rgba(16, 185, 129, 0.7));
+      position: relative;
+    }
+
+    .tier-connector-branch {
+      width: 66%;
+      max-width: 720px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.5), rgba(245, 158, 11, 0.5), transparent);
+    }
+
+    .tier-connector-arrow {
+      font-size: 0.72rem;
+      color: var(--emerald);
+      line-height: 1;
+      margin-top: -3px;
+    }
+
+    /* Nível 1: Chefe */
+    .ceo-node-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .ceo-node {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(17, 24, 39, 0.98) 55%, rgba(16, 185, 129, 0.12));
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: 0 18px 45px -12px rgba(245, 158, 11, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ceo-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), #EA580C);
+      color: #0B1120;
+      display: grid;
+      place-items: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+      animation: radarPulseGold 2.2s infinite;
+    }
+
+    /* Nível 2: Diretor -> Gerente */
+    .tier2-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tier2-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 0 4px;
+    }
+
+    /* Nível 3: Governança (3 colunas) */
+    .tier3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Nível 4: Operação & Vendas (4 colunas) */
+    .tier4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* Card de Agente */
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .agent-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .agent-card.status-acelerando {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07), var(--bg-card));
+    }
+
+    .agent-card.status-destaque {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), var(--bg-card));
+      box-shadow: 0 0 28px -10px rgba(16, 185, 129, 0.35);
+    }
+
+    .agent-card.status-retrabalho {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.09), var(--bg-card));
+    }
+
+    .agent-card.flash-action {
+      animation: cardFlash 0.65s ease;
+    }
+
+    @keyframes cardFlash {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+      100% { transform: scale(1); }
+    }
+
+    .agent-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agent-id-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .agent-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .agent-avatar.pulsing-emerald {
+      animation: radarPulse 2.4s infinite;
+    }
+
+    .agent-avatar.pulsing-gold {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.45);
+      animation: radarPulseGold 1.6s infinite;
+    }
+
+    .agent-avatar.pulsing-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      animation: radarPulseDanger 1.5s infinite;
+    }
+
+    .agent-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .agent-role {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .agent-score {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #FBBF24;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .agent-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-pill.trabalhando {
+      background: var(--emerald-soft);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-pill.acelerando {
+      background: var(--gold-soft);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .status-pill.destaque {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.2));
+      color: #FDE68A;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .status-pill.retrabalho {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+
+    .agent-task {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      min-height: 36px;
+    }
+
+    .agent-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .agent-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .agent-progress-track {
+      width: 100%;
+      height: 7px;
+      background: #1E293B;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .agent-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #34D399);
+      transition: width 0.55s ease;
+    }
+
+    .agent-card.status-acelerando .agent-progress-fill {
+      background: linear-gradient(90deg, #D97706, #FBBF24);
+    }
+
+    .agent-card.status-retrabalho .agent-progress-fill {
+      background: linear-gradient(90deg, #DC2626, #F87171);
+    }
+
+    .agent-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .act-btn {
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .act-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .act-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .act-btn.act-cobrar:hover {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #FBBF24;
+    }
+
+    .act-btn.act-punir:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+
+    .act-btn.act-premiar:hover {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34D399;
+    }
+
+    /* Terminal de Comando (Feed ao Vivo) */
+    .terminal-card {
+      background: #070C17;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .terminal-bar {
+      background: #111827;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .terminal-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .terminal-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .term-filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .term-filter-btn.active {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .terminal-body {
+      padding: 16px 20px;
+      max-height: 360px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feed-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--emerald);
+      animation: feedIn 0.25s ease;
+    }
+
+    .feed-line.tipo-cobranca { border-left-color: var(--gold); }
+    .feed-line.tipo-punicao { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.05); }
+    .feed-line.tipo-premio { border-left-color: #34D399; background: rgba(16, 185, 129, 0.06); }
+    .feed-line.tipo-entrega { border-left-color: var(--info); }
+
+    @keyframes feedIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .feed-time {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      padding-top: 1px;
+    }
+
+    .feed-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .feed-tag.cobranca { background: var(--gold-soft); color: #FBBF24; }
+    .feed-tag.punicao { background: var(--danger-soft); color: #FCA5A5; }
+    .feed-tag.premio { background: var(--emerald-soft); color: #34D399; }
+    .feed-tag.entrega { background: var(--info-soft); color: #93C5FD; }
+
+    .feed-msg {
+      color: #E2E8F0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Responsivo */
+    @media (max-width: 1180px) {
+      .tier4-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .war-kpis { grid-template-columns: repeat(2, 1fr); }
+      .tier2-grid { grid-template-columns: 1fr; }
+      .tier2-arrow { transform: rotate(90deg); padding: 2px 0; }
+      .tier3-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .war-kpis, .tier4-grid { grid-template-columns: 1fr; }
+      .ceo-node { flex-direction: column; align-items: flex-start; }
+      .org-canvas { padding: 18px 12px; }
+    }
+  </style>
+</head>
+<body class="warroom-bg">
+
+  <!-- Banner Supremo do Chefe -->
+  <header class="ceo-banner">
+    <div class="ceo-banner-inner">
+      <div class="ceo-identity">
+        <span>👑 CHEFE: <span class="text-gold">BRANDON (CEO)</span></span>
+        <span style="color:var(--text-muted);">—</span>
+        <span>PIX OFICIAL:</span>
+        <button type="button" class="ceo-pix-chip" id="btn-copy-ceo-pix" title="Clique para copiar a chave PIX oficial">
+          <span>brandon-rei@hotmail.com</span>
+          <span>📋</span>
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="live-indicator" id="live-status-pill">
+          <span class="live-dot"></span>
+          <span id="live-status-text">AO VIVO • 13/13 ONLINE</span>
+        </span>
+        <span class="mono" style="font-size:0.78rem;color:var(--text-muted);" id="last-sync-label">Sincronizando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="war-container">
+    <!-- Cabeçalho de Comando -->
+    <section class="command-header">
+      <div class="command-title">
+        <span class="badge badge-emerald">🛰️ SALA DE GUERRA &amp; MAPA VIVO DA EMPRESA</span>
+        <h1>Central de Comando Executivo</h1>
+        <p>Monitore os 13 agentes em tempo real, cobre entregas, aplique punições da Corregedoria ou premie destaques com um clique.</p>
+      </div>
+
+      <div class="command-actions">
+        <button type="button" class="btn btn-charge-all" id="btn-ordem-geral">
+          ⚡ COBRAR TODA A EMPRESA AGORA
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">
+          🔄 Atualizar
+        </button>
+        <a href="/loja" class="btn btn-primary btn-sm">🛒 /loja</a>
+        <a href="/admin" class="btn btn-secondary btn-sm">🔐 /admin</a>
+        <a href="/app?token=DEMO" class="btn btn-secondary btn-sm">🚀 Demo App</a>
+      </div>
+    </section>
+
+    <!-- KPIs em Tempo Real -->
+    <section class="war-kpis" aria-label="Indicadores Executivos">
+      <div class="war-kpi-card">
+        <div class="war-kpi-top">
+          <span>Receita Confirmada no PIX</span>
+          <span>💸</span>
+        </div>
+        <div class="war-kpi-value text-emerald mono" id="kpi-receita-confirmada">R$ 0,00</div>
+        <div class="war-kpi-sub" id="kpi-pagos-sub">0 pedidos confirmados</div>
+      </div>
+
+      <div class="war-kpi-card kpi-gold">
+        <div class="war-kpi-top">
+          <span>Receita Pendente</span>
+          <span>⏳</span>
+        </div>
+        <div class="war-kpi-value text-gold mono" id="kpi-receita-pendente">R$ 0,00</div>
+        <div class="war-kpi-sub" id="kpi-pendentes-sub">0 aguardando pagamento</div>
+      </div>
+
+      <div class="war-kpi-card kpi-blue">
+        <div class="war-kpi-top">
+          <span>Agentes Ativos</span>
+          <span>🤖</span>
+        </div>
+        <div class="war-kpi-value mono" id="kpi-agentes-ativos">13/13</div>
+        <div class="war-kpi-sub" id="kpi-agentes-sub">Operação em ritmo máximo</div>
+      </div>
+
+      <div class="war-kpi-card kpi-leader">
+        <div class="war-kpi-top">
+          <span>Líder do Ranking</span>
+          <span>🏆</span>
+        </div>
+        <div class="war-kpi-value" style="font-size:1.25rem;color:#FDE68A;" id="kpi-lider-nome">Carregando...</div>
+        <div class="war-kpi-sub mono" id="kpi-lider-pts">0 pts • Comitê de Mérito</div>
+      </div>
+    </section>
+
+    <!-- Mapa Visual Interativo do Escritório / Organograma Vivo -->
+    <section class="org-section">
+      <div class="org-section-header">
+        <h2>🗺️ Organograma Vivo da Empresa (4 Camadas Hierárquicas)</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-secondary);cursor:pointer;background:rgba(255,255,255,0.04);border:1px solid var(--border-subtle);padding:6px 12px;border-radius:999px;">
+            <input type="checkbox" id="toggle-pulso" checked style="accent-color:var(--emerald);cursor:pointer;" />
+            <span>Pulso ao vivo</span>
+          </label>
+          <span class="badge badge-neutral mono" id="sync-mode-badge">API: /api/empresa/status</span>
+        </div>
+      </div>
+
+      <div class="org-canvas">
+        <!-- NÍVEL 1: CHEFE BRANDON -->
+        <div class="tier-block">
+          <div style="text-align:center;">
+            <span class="tier-label">👑 NÍVEL 1 — COMANDO SUPREMO</span>
+          </div>
+          <div class="ceo-node-wrap">
+            <div class="ceo-node">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="ceo-avatar">👑</div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:1.12rem;">Brandon (CEO / Chefe)</strong>
+                    <span class="badge badge-gold" style="padding:2px 9px;font-size:0.72rem;">AUTORIDADE MÁXIMA</span>
+                  </div>
+                  <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">
+                    Aprova estratégia, cobra resultados e recebe 100% no PIX <span class="mono text-emerald">brandon-rei@hotmail.com</span>
+                  </div>
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div class="mono text-gold" style="font-weight:800;font-size:0.9rem;">4 Produtos</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">+ Combo Total</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-connector" aria-hidden="true">
+          <div class="tier-connector-line"></div>
+          <div class="tier-connector-branch"></div>
+          <div class="tier-connector-arrow">▼</div>
+        </div>
+
+        <!-- NÍVEL 2: DIRETOR DE PRODUTO FINAL -> GERENTE DE AGENTES -->
+        <div class="tier-block">
+          <div style="text-align:center;">
+            <span class="tier-label">🎯 NÍVEL 2 — DIRETORIA &amp; GESTÃO EXECUTIVA</span>
+          </div>
+          <div class="tier2-grid" id="tier-2-container"></div>
+        </div>
+
+        <div class="tier-connector" aria-hidden="true">
+          <div class="tier-connector-line"></div>
+          <div class="tier-connector-branch"></div>
+          <div class="tier-connector-arrow">▼</div>
+        </div>
+
+        <!-- NÍVEL 3: GOVERNANÇA -->
+        <div class="tier-block">
+          <div style="text-align:center;">
+            <span class="tier-label">⚖️ NÍVEL 3 — GOVERNANÇA, QA, MÉRITO &amp; FISCALIZAÇÃO</span>
+          </div>
+          <div class="tier3-grid" id="tier-3-container"></div>
+        </div>
+
+        <div class="tier-connector" aria-hidden="true">
+          <div class="tier-connector-line"></div>
+          <div class="tier-connector-branch"></div>
+          <div class="tier-connector-arrow">▼</div>
+        </div>
+
+        <!-- NÍVEL 4: OPERAÇÃO & VENDAS -->
+        <div class="tier-block" style="margin-bottom:0;">
+          <div style="text-align:center;">
+            <span class="tier-label">⚙️ NÍVEL 4 — OPERAÇÃO, ENGENHARIA &amp; VENDAS ATIVAS (8 AGENTES)</span>
+          </div>
+          <div class="tier4-grid" id="tier-4-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed ao Vivo da Empresa (Terminal de Comando) -->
+    <section aria-label="Feed ao Vivo da Empresa">
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <div class="terminal-title">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <span>📟 Feed ao Vivo da Empresa — Terminal de Comando</span>
+          </div>
+          <div class="terminal-filters" id="feed-filters">
+            <button type="button" class="term-filter-btn active" data-filter="todos">Todos</button>
+            <button type="button" class="term-filter-btn" data-filter="cobranca">📢 Cobranças</button>
+            <button type="button" class="term-filter-btn" data-filter="punicao">⚖️ Punições</button>
+            <button type="button" class="term-filter-btn" data-filter="premio">🏆 Prêmios</button>
+            <button type="button" class="term-filter-btn" data-filter="entrega">🚀 Entregas</button>
+          </div>
+        </div>
+        <div class="terminal-body" id="terminal-feed">
+          <div class="feed-line tipo-entrega">
+            <span class="feed-time">--:--:--</span>
+            <span class="feed-tag entrega">SISTEMA</span>
+            <span class="feed-msg">Inicializando conexão com a Sala de Guerra...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CHAVE_PIX = 'brandon-rei@hotmail.com';
+      const $ = (sel) => document.querySelector(sel);
+
+      // Definição canônica das 4 camadas (13 agentes subordinados ao Chefe Brandon)
+      const CATALOGO_AGENTES = [
+        // Nível 2
+        {
+          id: 'diretor_produto',
+          aliases: ['diretor', 'diretor-produto', 'diretor_produto_final', 'diretor de produto final'],
+          nome: 'Diretor de Produto Final',
+          cargo: 'Visão & Qualidade Executiva',
+          nivel: 2,
+          icone: '🎯',
+          status: 'TRABALHANDO',
+          tarefa: 'Validando experiência final dos 4 produtos e Combo Total na vitrine.',
+          progresso: 92,
+          pontos: 135
+        },
+        {
+          id: 'gerente_agentes',
+          aliases: ['gerente', 'gerente-agentes', 'gerente de agentes'],
+          nome: 'Gerente de Agentes',
+          cargo: 'Orquestração & Sprints',
+          nivel: 2,
+          icone: '🧭',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Coordenando entregas simultâneas entre Engenharia, Financeiro e Vendas.',
+          progresso: 88,
+          pontos: 125
+        },
+        // Nível 3 (Governança)
+        {
+          id: 'corregedor',
+          aliases: ['corregedor_qa', 'punidor', 'qa', 'corregedor / punidor (qa)'],
+          nome: 'Corregedor / Punidor (QA)',
+          cargo: 'Auditoria & Zero Bugs',
+          nivel: 3,
+          icone: '⚖️',
+          status: 'TRABALHANDO',
+          tarefa: 'Auditando rotas PIX, validações JS e estabilidade do checkout.',
+          progresso: 84,
+          pontos: 118
+        },
+        {
+          id: 'comite_merito',
+          aliases: ['merito', 'eleitor', 'comite-merito', 'comitê de mérito (eleitor)'],
+          nome: 'Comitê de Mérito (Eleitor)',
+          cargo: 'Ranking & Premiações',
+          nivel: 3,
+          icone: '🏅',
+          status: 'TRABALHANDO',
+          tarefa: 'Apurando pontuação dos 13 agentes e elegendo destaque da rodada.',
+          progresso: 79,
+          pontos: 112
+        },
+        {
+          id: 'fiscal_financeiro',
+          aliases: ['fiscal', 'fiscal-financeiro', 'fiscal do financeiro'],
+          nome: 'Fiscal do Financeiro',
+          cargo: 'Auditoria PIX & Receita',
+          nivel: 3,
+          icone: '🛡️',
+          status: 'TRABALHANDO',
+          tarefa: 'Conferindo integridade dos payloads EMV PIX para brandon-rei@hotmail.com.',
+          progresso: 95,
+          pontos: 130
+        },
+        // Nível 4 (Operação & Vendas)
+        {
+          id: 'consultor_tendencias',
+          aliases: ['tendencias', 'consultor', 'consultor de tendências'],
+          nome: 'Consultor de Tendências',
+          cargo: 'Pesquisa & Demanda BR',
+          nivel: 4,
+          icone: '🔭',
+          status: 'TRABALHANDO',
+          tarefa: 'Mapeando nichos de alta demanda para MEIs, delivery e recolocação.',
+          progresso: 86,
+          pontos: 110
+        },
+        {
+          id: 'criador_produto',
+          aliases: ['criador', 'produto', 'criador de produto'],
+          nome: 'Criador de Produto',
+          cargo: 'Arquitetura de Soluções',
+          nivel: 4,
+          icone: '🧠',
+          status: 'DESTAQUE 🏆',
+          tarefa: 'Estruturando ofertas de alto valor: LucroFácil, Delivery Pro, ATS e Pack IA.',
+          progresso: 96,
+          pontos: 145
+        },
+        {
+          id: 'backend',
+          aliases: ['back-end', 'engenheiro_backend', 'back_end'],
+          nome: 'Back-end',
+          cargo: 'API, PIX EMV & Banco',
+          nivel: 4,
+          icone: '⚡',
+          status: 'TRABALHANDO',
+          tarefa: 'Mantendo endpoints de checkout multi-produto e painel da empresa.',
+          progresso: 91,
+          pontos: 132
+        },
+        {
+          id: 'frontend',
+          aliases: ['front-end', 'engenheiro_frontend', 'front_end'],
+          nome: 'Front-end',
+          cargo: 'UI Dark Fintech Premium',
+          nivel: 4,
+          icone: '🎨',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Entregando Sala de Guerra interativa e Vitrine Oficial de alta conversão.',
+          progresso: 94,
+          pontos: 140
+        },
+        {
+          id: 'setor_financeiro',
+          aliases: ['financeiro', 'setor financeiro'],
+          nome: 'Setor Financeiro',
+          cargo: 'Precificação & Fluxo PIX',
+          nivel: 4,
+          icone: '💰',
+          status: 'TRABALHANDO',
+          tarefa: 'Acompanhando entradas PIX e margem do Combo Empresa Total (R$ 69,90).',
+          progresso: 82,
+          pontos: 115
+        },
+        {
+          id: 'marketing_vendas',
+          aliases: ['marketing', 'vendas', 'marketing & vendas'],
+          nome: 'Marketing & Vendas',
+          cargo: 'Copy & Funil de Conversão',
+          nivel: 4,
+          icone: '📈',
+          status: 'TRABALHANDO',
+          tarefa: 'Otimizando gatilhos de conversão e oferta âncora da Vitrine Oficial.',
+          progresso: 85,
+          pontos: 120
+        },
+        {
+          id: 'deploy_hospedagem',
+          aliases: ['deploy', 'hospedagem', 'devops', 'deploy & hospedagem'],
+          nome: 'Deploy & Hospedagem',
+          cargo: 'Infraestrutura & Uptime',
+          nivel: 4,
+          icone: '☁️',
+          status: 'TRABALHANDO',
+          tarefa: 'Monitorando disponibilidade 24/7, healthcheck e tempo de resposta.',
+          progresso: 90,
+          pontos: 116
+        },
+        {
+          id: 'divulgacao_vendas',
+          aliases: ['divulgacao', 'vendas_ativas', 'divulgação & vendas ativas'],
+          nome: 'Divulgação & Vendas Ativas',
+          cargo: 'Aquisição & Tráfego',
+          nivel: 4,
+          icone: '📣',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Distribuindo campanhas diretas para a Vitrine /loja e links DEMO.',
+          progresso: 78,
+          pontos: 114
+        },
+        {
+          id: 'agente-seo-trafego',
+          aliases: ['seo', 'trafego', 'agente_seo_trafego', 'tráfego orgânico & seo'],
+          nome: 'Tráfego Orgânico & SEO',
+          cargo: 'Captação Google & SEO (Sem WhatsApp/Face)',
+          nivel: 4,
+          icone: '🌐',
+          status: 'TRABALHANDO',
+          tarefa: 'Otimizando /guias, sitemap.xml e funis orgânicos Google para /loja.',
+          progresso: 92,
+          pontos: 115
+        }
+      ];
+
+      let estado = {
+        agentes: CATALOGO_AGENTES.map((a) => ({ ...a })),
+        resumo: {
+          receitaConfirmada: 0,
+          receitaPendente: 0,
+          pagos: 0,
+          pendentes: 0
+        },
+        feed: [
+          {
+            hora: horaAgora(),
+            tipo: 'entrega',
+            mensagem: 'Sala de Guerra online. Todos os 13 agentes sincronizados sob comando do Chefe Brandon.'
+          }
+        ],
+        filtroFeed: 'todos',
+        apiOnline: false
+      };
+
+      function horaAgora() {
+        return new Date().toLocaleTimeString('pt-BR', { hour12: false });
+      }
+
+      function formatBRL(v) {
+        return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = $('#toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : type === 'gold' ? 'toast-gold' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(10px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      async function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
+
+      function normalizarStatus(statusBruto) {
+        const s = String(statusBruto || 'TRABALHANDO').toUpperCase();
+        if (s.includes('RETRABALHO') || s.includes('PUNID') || s.includes('ALERTA')) {
+          return { label: 'EM RETRABALHO ⚠️', cls: 'retrabalho', cardCls: 'status-retrabalho', pulseCls: 'pulsing-danger' };
+        }
+        if (s.includes('DESTAQUE') || s.includes('PREMIAD') || s.includes('LIDER')) {
+          return { label: 'DESTAQUE 🏆', cls: 'destaque', cardCls: 'status-destaque', pulseCls: 'pulsing-gold' };
+        }
+        if (s.includes('ACELERANDO') || s.includes('COBRAD') || s.includes('TURBO')) {
+          return { label: 'ACELERANDO ⚡', cls: 'acelerando', cardCls: 'status-acelerando', pulseCls: 'pulsing-gold' };
+        }
+        return { label: 'TRABALHANDO', cls: 'trabalhando', cardCls: '', pulseCls: 'pulsing-emerald' };
+      }
+
+      function normalizarTipoFeed(raw) {
+        const s = String(raw || '').toLowerCase();
+        if (s.includes('pun') || s.includes('correg') || s.includes('retrab')) return 'punicao';
+        if (s.includes('prem') || s.includes('merit') || s.includes('destaq') || s.includes('bonus')) return 'premio';
+        if (s.includes('cobr') || s.includes('ordem') || s.includes('chefe')) return 'cobranca';
+        return 'entrega';
+      }
+
+      function encontrarAgenteCanonico(itemApi) {
+        const idApi = String(itemApi.id || itemApi.agenteId || '').toLowerCase().trim();
+        const nomeApi = String(itemApi.nome || itemApi.name || '').toLowerCase().trim();
+        return CATALOGO_AGENTES.find((c) => {
+          if (c.id === idApi) return true;
+          if (c.nome.toLowerCase() === nomeApi) return true;
+          return c.aliases.some((al) => al === idApi || al === nomeApi || nomeApi.includes(al));
+        });
+      }
+
+      function mesclarRespostaApi(data) {
+        if (!data || typeof data !== 'object') return;
+
+        // 1) Resumo financeiro
+        const fin = data.financeiro || data.resumo || data.kpis || data;
+        estado.resumo = {
+          receitaConfirmada: Number(fin.receitaConfirmada ?? fin.receita_confirmada ?? fin.faturamentoConfirmado ?? 0),
+          receitaPendente: Number(fin.receitaPendente ?? fin.receita_pendente ?? fin.faturamentoPendente ?? 0),
+          pagos: Number(fin.pagos ?? fin.pedidosPagos ?? 0),
+          pendentes: Number(fin.pendentes ?? fin.pedidosPendentes ?? 0)
+        };
+
+        // 2) Agentes
+        const listaApi = Array.isArray(data.agentes)
+          ? data.agentes
+          : Array.isArray(data.funcionarios)
+            ? data.funcionarios
+            : Array.isArray(data.equipe)
+              ? data.equipe
+              : [];
+
+        if (listaApi.length > 0) {
+          const mapaAtual = new Map(estado.agentes.map((a) => [a.id, { ...a }]));
+          for (const item of listaApi) {
+            const match = encontrarAgenteCanonico(item);
+            if (match) {
+              const atual = mapaAtual.get(match.id) || { ...match };
+              atual.apiId = item.id || item.agenteId || match.id;
+              if (item.nome) atual.nome = item.nome;
+              if (item.cargo || item.funcao) atual.cargo = item.cargo || item.funcao;
+              if (item.status) atual.status = item.status;
+              if (item.tarefa || item.tarefaAtual || item.atividade) {
+                atual.tarefa = item.tarefa || item.tarefaAtual || item.atividade;
+              }
+              if (Number.isFinite(Number(item.progresso))) {
+                atual.progresso = Math.max(0, Math.min(100, Number(item.progresso)));
+              }
+              if (Number.isFinite(Number(item.pontos ?? item.pontuacao ?? item.score))) {
+                atual.pontos = Number(item.pontos ?? item.pontuacao ?? item.score);
+              }
+              if (item.icone || item.emoji) atual.icone = item.icone || item.emoji;
+              mapaAtual.set(match.id, atual);
+            }
+          }
+          estado.agentes = CATALOGO_AGENTES.map((c) => mapaAtual.get(c.id) || { ...c });
+        }
+
+        // 3) Feed / Logs
+        const feedApi = Array.isArray(data.atividadeRecente)
+          ? data.atividadeRecente
+          : Array.isArray(data.feed)
+            ? data.feed
+            : Array.isArray(data.logs)
+              ? data.logs
+              : Array.isArray(data.eventos)
+                ? data.eventos
+                : Array.isArray(data.atividades)
+                  ? data.atividades
+                  : null;
+
+        if (feedApi && feedApi.length > 0) {
+          estado.feed = feedApi.map((ev) => {
+            const ts = ev.hora || ev.timestamp || ev.criadoEm || ev.data;
+            let horaFmt = horaAgora();
+            if (ts) {
+              const d = new Date(ts);
+              horaFmt = Number.isNaN(d.getTime())
+                ? String(ts).slice(0, 8)
+                : d.toLocaleTimeString('pt-BR', { hour12: false });
+            }
+            const msg = ev.mensagem || ev.texto || ev.descricao || ev.msg || JSON.stringify(ev);
+            return {
+              hora: horaFmt,
+              tipo: normalizarTipoFeed(ev.tipo || ev.categoria || msg),
+              mensagem: msg
+            };
+          });
+        }
+      }
+
+      function criarCardAgenteHtml(agente) {
+        const st = normalizarStatus(agente.status);
+        const alvoId = escapeHtml(agente.apiId || agente.id);
+        const prog = Math.max(0, Math.min(100, Math.round(Number(agente.progresso) || 0)));
+
+        return `
+          <article class="agent-card ${st.cardCls}" data-agent-card="${escapeHtml(agente.id)}">
+            <div class="agent-head">
+              <div class="agent-id-group">
+                <div class="agent-avatar ${st.pulseCls}" aria-hidden="true">${escapeHtml(agente.icone)}</div>
+                <div style="min-width:0;">
+                  <div class="agent-name">${escapeHtml(agente.nome)}</div>
+                  <div class="agent-role">${escapeHtml(agente.cargo)}</div>
+                </div>
+              </div>
+              <span class="agent-score">${Number(agente.pontos || 0)} pts</span>
+            </div>
+
+            <div class="agent-status-row">
+              <span class="status-pill ${st.cls}">${st.label}</span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">NV ${agente.nivel}</span>
+            </div>
+
+            <div class="agent-task">${escapeHtml(agente.tarefa)}</div>
+
+            <div class="agent-progress-wrap">
+              <div class="agent-progress-meta">
+                <span>Progresso da entrega</span>
+                <span>${prog}%</span>
+              </div>
+              <div class="agent-progress-track">
+                <div class="agent-progress-fill" style="width:${prog}%;"></div>
+              </div>
+            </div>
+
+            <div class="agent-actions">
+              <button type="button" class="act-btn act-cobrar" data-acao="cobrar" data-agente-id="${alvoId}" data-local-id="${escapeHtml(agente.id)}">📢 Cobrar</button>
+              <button type="button" class="act-btn act-punir" data-acao="punir" data-agente-id="${alvoId}" data-local-id="${escapeHtml(agente.id)}">⚖️ Punir (-10)</button>
+              <button type="button" class="act-btn act-premiar" data-acao="premiar" data-agente-id="${alvoId}" data-local-id="${escapeHtml(agente.id)}">🏆 Premiar (+15)</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderKPIs() {
+        $('#kpi-receita-confirmada').textContent = formatBRL(estado.resumo.receitaConfirmada);
+        $('#kpi-pagos-sub').textContent = `${estado.resumo.pagos} pedido(s) confirmados no PIX`;
+        $('#kpi-receita-pendente').textContent = formatBRL(estado.resumo.receitaPendente);
+        $('#kpi-pendentes-sub').textContent = `${estado.resumo.pendentes} aguardando pagamento`;
+
+        const total = estado.agentes.length;
+        const ativos = estado.agentes.filter((a) => !String(a.status || '').toUpperCase().includes('OFFLINE')).length;
+        $('#kpi-agentes-ativos').textContent = `${ativos}/${total}`;
+        $('#live-status-text').textContent = `AO VIVO • ${ativos}/${total} ONLINE`;
+
+        const ordenado = [...estado.agentes].sort((a, b) => (b.pontos || 0) - (a.pontos || 0));
+        const lider = ordenado[0];
+        if (lider) {
+          $('#kpi-lider-nome').textContent = `${lider.icone} ${lider.nome}`;
+          $('#kpi-lider-pts').textContent = `${lider.pontos} pts • Líder do Ranking`;
+        }
+      }
+
+      function renderOrganograma() {
+        const t2 = estado.agentes.filter((a) => a.nivel === 2);
+        const t3 = estado.agentes.filter((a) => a.nivel === 3);
+        const t4 = estado.agentes.filter((a) => a.nivel === 4);
+
+        const c2 = $('#tier-2-container');
+        if (c2) {
+          if (t2.length >= 2) {
+            c2.innerHTML = `${criarCardAgenteHtml(t2[0])}<div class="tier2-arrow" title="Diretor orienta Gerente">➜</div>${criarCardAgenteHtml(t2[1])}`;
+          } else {
+            c2.innerHTML = t2.map(criarCardAgenteHtml).join('');
+          }
+        }
+
+        const c3 = $('#tier-3-container');
+        if (c3) c3.innerHTML = t3.map(criarCardAgenteHtml).join('');
+
+        const c4 = $('#tier-4-container');
+        if (c4) c4.innerHTML = t4.map(criarCardAgenteHtml).join('');
+      }
+
+      function renderFeed() {
+        const container = $('#terminal-feed');
+        if (!container) return;
+
+        const filtrados = estado.filtroFeed === 'todos'
+          ? estado.feed
+          : estado.feed.filter((item) => item.tipo === estado.filtroFeed);
+
+        if (filtrados.length === 0) {
+          container.innerHTML = '<div class="feed-line tipo-entrega"><span class="feed-time">--:--:--</span><span class="feed-tag entrega">INFO</span><span class="feed-msg">Nenhum registro encontrado para este filtro.</span></div>';
+          return;
+        }
+
+        const tagMap = {
+          cobranca: 'COBRANÇA',
+          punicao: 'CORREGEDORIA',
+          premio: 'MÉRITO',
+          entrega: 'OPERAÇÃO'
+        };
+
+        container.innerHTML = filtrados.slice(0, 40).map((item) => {
+          const tipo = item.tipo || 'entrega';
+          return `
+            <div class="feed-line tipo-${escapeHtml(tipo)}">
+              <span class="feed-time">${escapeHtml(item.hora)}</span>
+              <span class="feed-tag ${escapeHtml(tipo)}">${tagMap[tipo] || 'EVENTO'}</span>
+              <span class="feed-msg">${escapeHtml(item.mensagem)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTudo() {
+        renderKPIs();
+        renderOrganograma();
+        renderFeed();
+      }
+
+      function adicionarFeedLocal(tipo, mensagem) {
+        estado.feed.unshift({
+          hora: horaAgora(),
+          tipo,
+          mensagem
+        });
+        if (estado.feed.length > 60) estado.feed.pop();
+      }
+
+      function piscarCard(localId) {
+        const card = document.querySelector(`[data-agent-card="${CSS.escape(localId)}"]`);
+        if (!card) return;
+        card.classList.remove('flash-action');
+        void card.offsetWidth;
+        card.classList.add('flash-action');
+      }
+
+      async function carregarStatus(silencioso = false) {
+        const btn = $('#btn-refresh');
+        if (!silencioso && btn) {
+          btn.disabled = true;
+          btn.textContent = '⏳ Atualizando...';
+        }
+
+        try {
+          const res = await fetch('/api/empresa/status', { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          mesclarRespostaApi(data);
+          estado.apiOnline = true;
+          $('#sync-mode-badge').textContent = 'API: CONECTADA AO VIVO';
+          $('#sync-mode-badge').className = 'badge badge-emerald mono';
+          $('#last-sync-label').textContent = `Atualizado às ${horaAgora()}`;
+          renderTudo();
+          if (!silencioso) showToast('Sala de Guerra sincronizada com o servidor!', 'success');
+        } catch {
+          estado.apiOnline = false;
+          $('#sync-mode-badge').textContent = 'MODO LOCAL (AGUARDANDO API)';
+          $('#sync-mode-badge').className = 'badge badge-gold mono';
+          $('#last-sync-label').textContent = `Modo local • ${horaAgora()}`;
+          renderTudo();
+          if (!silencioso) showToast('Endpoint /api/empresa/status indisponível no momento — operando em modo local.', 'gold');
+        } finally {
+          if (!silencioso && btn) {
+            btn.disabled = false;
+            btn.textContent = '🔄 Atualizar';
+          }
+        }
+      }
+
+      function aplicarAcaoLocal(acao, localId) {
+        if (acao === 'ordem_geral') {
+          estado.agentes.forEach((a) => {
+            a.status = 'ACELERANDO ⚡';
+            a.progresso = Math.min(100, (Number(a.progresso) || 70) + 5);
+          });
+          adicionarFeedLocal('cobranca', '👑 CHEFE BRANDON disparou ORDEM GERAL: todos os 13 agentes em modo ACELERANDO ⚡!');
+          return;
+        }
+
+        const agente = estado.agentes.find((a) => a.id === localId || a.apiId === localId);
+        if (!agente) return;
+
+        if (acao === 'cobrar') {
+          agente.status = 'ACELERANDO ⚡';
+          agente.progresso = Math.min(100, (Number(agente.progresso) || 70) + 7);
+          adicionarFeedLocal('cobranca', `📢 Chefe Brandon cobrou ${agente.nome}: status elevado para ACELERANDO ⚡.`);
+        } else if (acao === 'punir') {
+          agente.status = 'EM RETRABALHO ⚠️';
+          agente.pontos = Math.max(0, (Number(agente.pontos) || 0) - 10);
+          agente.progresso = Math.max(25, (Number(agente.progresso) || 70) - 12);
+          adicionarFeedLocal('punicao', `⚖️ Corregedoria aplicou punição (-10 pts) em ${agente.nome}. Entrou em RETRABALHO ⚠️.`);
+        } else if (acao === 'premiar') {
+          agente.status = 'DESTAQUE 🏆';
+          agente.pontos = (Number(agente.pontos) || 0) + 15;
+          agente.progresso = Math.min(100, (Number(agente.progresso) || 80) + 6);
+          adicionarFeedLocal('premio', `🏆 Comitê de Mérito premiou ${agente.nome} (+15 pts) por entrega excepcional!`);
+        }
+      }
+
+      async function dispararAcao(acao, agenteId, localId) {
+        const payload = agenteId ? { acao, agenteId } : { acao };
+        try {
+          const res = await fetch('/api/empresa/acao', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            if (data && (data.agentes || data.funcionarios || data.feed || data.resumo)) {
+              mesclarRespostaApi(data);
+            } else {
+              aplicarAcaoLocal(acao, localId || agenteId);
+            }
+            renderTudo();
+            if (localId) piscarCard(localId);
+          } else {
+            aplicarAcaoLocal(acao, localId || agenteId);
+            renderTudo();
+            if (localId) piscarCard(localId);
+          }
+
+          if (acao === 'ordem_geral') {
+            showToast('⚡ Ordem Geral enviada! Toda a empresa está acelerando!', 'gold');
+          } else if (acao === 'cobrar') {
+            showToast('📢 Cobrança direta enviada ao agente!', 'gold');
+          } else if (acao === 'punir') {
+            showToast('⚖️ Punição (-10 pts) registrada pela Corregedoria.', 'error');
+          } else if (acao === 'premiar') {
+            showToast('🏆 Prêmio (+15 pts) concedido pelo Comitê de Mérito!', 'success');
+          }
+        } catch {
+          aplicarAcaoLocal(acao, localId || agenteId);
+          renderTudo();
+          if (localId) piscarCard(localId);
+          showToast('Ação registrada localmente na Sala de Guerra.', 'gold');
+        }
+      }
+
+      // Simulação suave de pulso/atividade ao vivo
+      function iniciarPulsoAoVivo() {
+        setInterval(() => {
+          const ativo = $('#toggle-pulso')?.checked;
+          if (!ativo) return;
+
+          const idx = Math.floor(Math.random() * estado.agentes.length);
+          const ag = estado.agentes[idx];
+          if (!ag) return;
+
+          if (ag.progresso < 99) {
+            ag.progresso = Math.min(99, ag.progresso + 1);
+          } else {
+            ag.progresso = 84;
+          }
+          renderOrganograma();
+        }, 7000);
+
+        // Polling suave da API a cada 25s
+        setInterval(() => {
+          if ($('#toggle-pulso')?.checked) {
+            carregarStatus(true);
+          }
+        }, 25000);
+      }
+
+      function initEventos() {
+        $('#btn-copy-ceo-pix')?.addEventListener('click', async () => {
+          try {
+            await copiarTexto(CHAVE_PIX);
+            showToast('Chave PIX oficial brandon-rei@hotmail.com copiada!', 'success');
+          } catch {
+            showToast('Chave PIX: ' + CHAVE_PIX, 'gold');
+          }
+        });
+
+        $('#btn-refresh')?.addEventListener('click', () => carregarStatus(false));
+
+        $('#btn-ordem-geral')?.addEventListener('click', async () => {
+          const btn = $('#btn-ordem-geral');
+          btn.disabled = true;
+          const txtOriginal = btn.textContent;
+          btn.textContent = '⚡ DISPARANDO ORDEM GERAL...';
+          await dispararAcao('ordem_geral', null, null);
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = txtOriginal;
+          }, 800);
+        });
+
+        // Delegação de eventos para os 3 botões de cada card
+        document.addEventListener('click', async (e) => {
+          const btn = e.target.closest('button[data-acao]');
+          if (!btn) return;
+          const acao = btn.getAttribute('data-acao');
+          const agenteId = btn.getAttribute('data-agente-id');
+          const localId = btn.getAttribute('data-local-id');
+          btn.disabled = true;
+          await dispararAcao(acao, agenteId, localId);
+          btn.disabled = false;
+        });
+
+        // Filtros do Terminal
+        $('#feed-filters')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('.term-filter-btn');
+          if (!btn) return;
+          document.querySelectorAll('.term-filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          estado.filtroFeed = btn.getAttribute('data-filter') || 'todos';
+          renderFeed();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderTudo();
+        initEventos();
+        carregarStatus(true);
+        iniciarPulsoAoVivo();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LucroFácil MEI — Painel de Gestão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon">LF</span>
+        <span>LucroFácil <span class="accent">MEI</span></span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-tab active" data-tab="dashboard">
+          <span>📊</span> Dashboard & Teto MEI
+        </button>
+        <button type="button" class="nav-tab" data-tab="precificacao">
+          <span>🧮</span> Precificação Real
+        </button>
+        <button type="button" class="nav-tab" data-tab="orcamentos">
+          <span>📄</span> Orçamentos + PIX
+        </button>
+        <button type="button" class="nav-tab" data-tab="caixa">
+          <span>💰</span> Caixa & DAS MEI
+        </button>
+        <button type="button" class="nav-tab" data-tab="scripts">
+          <span>💬</span> Scripts WhatsApp
+          <span class="badge badge-gold" style="margin-left:auto; font-size:0.65rem; padding:2px 7px;">BÔNUS</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="contratos">
+          <span>🛡️</span> Contratos &amp; DASN
+          <span class="badge badge-gold" style="margin-left:auto; font-size:0.65rem; padding:2px 7px;">KIT</span>
+        </button>
+      </nav>
+
+      <div style="border-top:1px solid var(--border-subtle); padding-top:16px; font-size:0.82rem; color:var(--text-secondary);">
+        <div id="sidebar-user-name" style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">Visitante (Demo)</div>
+        <div id="sync-status" style="font-size:0.78rem; color:var(--emerald);">● Pronto</div>
+        <a href="/upsell" class="btn btn-gold btn-sm btn-block" style="margin-top:12px;">✨ Oferta VIP: Pack IA MEI</a>
+        <a href="/" class="btn btn-secondary btn-sm btn-block" style="margin-top:8px;">← Página Inicial</a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <!-- Banner Modo Demonstração -->
+      <div id="demo-banner" class="demo-banner hidden">
+        <div>
+          <strong class="text-gold">👀 Modo Demonstração:</strong>
+          <span>Você está testando com dados de exemplo salvos localmente. Garanta seu acesso vitalício na nuvem por apenas R$ 29,90!</span>
+        </div>
+        <a href="/#garantia" class="btn btn-gold btn-sm">Liberar Acesso Vitalício →</a>
+      </div>
+
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div>
+          <h1 id="topbar-title" style="font-size:1.25rem; font-weight:800;">Dashboard & Teto MEI</h1>
+          <p id="topbar-subtitle" style="font-size:0.82rem; color:var(--text-secondary);">Visão geral da saúde financeira do seu negócio</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="order-bump-badge" class="badge badge-gold hidden">⭐ Kit Blindagem &amp; Contratos MEI</span>
+          <span id="mobile-sync-pill" class="badge badge-emerald" style="font-size:0.75rem;">☁️ Sincronizado</span>
+        </div>
+      </header>
+
+      <!-- Conteúdo das Abas -->
+      <main class="app-content">
+
+        <!-- ============================================================
+             ABA 1: DASHBOARD + TERMÔMETRO TETO MEI
+             ============================================================ -->
+        <section id="tab-dashboard" class="tab-panel">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Entradas do Mês</div>
+              <div id="kpi-entradas" class="kpi-value text-emerald mono">R$ 0,00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Saídas do Mês</div>
+              <div id="kpi-saidas" class="kpi-value text-danger mono">R$ 0,00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Lucro Líquido do Mês</div>
+              <div id="kpi-lucro" class="kpi-value text-gold mono">R$ 0,00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Margem Líquida Real</div>
+              <div id="kpi-margem" class="kpi-value mono">0%</div>
+            </div>
+          </div>
+
+          <!-- Termômetro Teto MEI -->
+          <div class="card" style="margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="badge badge-emerald" id="teto-status-badge">🟢 Zona Segura</span>
+                <h2 style="font-size:1.2rem; margin-top:8px;">🌡️ Termômetro do Teto MEI (R$ 81.000,00 / ano)</h2>
+                <p style="font-size:0.86rem; color:var(--text-secondary);">
+                  Soma automática de todas as entradas do negócio registradas no ano atual (<span id="ano-atual-label">2026</span>).
+                </p>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.8rem; color:var(--text-secondary);">Percentual utilizado</div>
+                <div id="teto-percentual" class="mono text-emerald" style="font-size:1.85rem; font-weight:800;">0,0%</div>
+              </div>
+            </div>
+
+            <div class="progress-track" style="height:16px; margin:16px 0 12px;">
+              <div id="teto-barra" class="progress-fill progress-green" style="width:0%;"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.88rem;">
+              <div>Faturado no ano: <strong id="teto-faturado" class="mono">R$ 0,00</strong></div>
+              <div>Disponível até o teto: <strong id="teto-restante" class="mono text-emerald">R$ 81.000,00</strong></div>
+              <div>Média mensal segura: <strong class="mono text-muted">R$ 6.750,00/mês</strong></div>
+            </div>
+
+            <div id="teto-alerta" style="margin-top:14px; padding:12px 14px; border-radius:10px; font-size:0.86rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25);">
+              ✅ Tudo sob controle! Seu faturamento anual está dentro da faixa segura do MEI.
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Resumo Rápido -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="font-size:1.05rem;">Últimas Movimentações</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto-tab="caixa">Ver Caixa →</button>
+              </div>
+              <div id="dash-ultimas-movs"></div>
+            </div>
+
+            <!-- Resumo Orçamentos & DAS -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="font-size:1.05rem;">Resumo Operacional</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto-tab="orcamentos">Novo Orçamento →</button>
+              </div>
+              <div id="dash-resumo-op" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ABA 2: PRECIFICAÇÃO REAL
+             ============================================================ -->
+        <section id="tab-precificacao" class="tab-panel hidden">
+          <div class="two-col">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <h2 style="font-size:1.15rem;">🧮 Dados do Produto ou Serviço</h2>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="pill-btn active" id="tipo-servico-btn">Serviço</button>
+                  <button type="button" class="pill-btn" id="tipo-produto-btn">Produto</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-nome">Nome do Serviço / Produto</label>
+                <input type="text" id="calc-nome" class="form-input" placeholder="Ex: Instalação elétrica residencial / Bolo decorado" value="Consultoria / Serviço Padrão" />
+              </div>
+
+              <div class="two-col" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="calc-custo">Custo Direto (R$)</label>
+                  <input type="number" id="calc-custo" class="form-input mono" step="0.01" min="0" value="120" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="calc-fixo-mensal">Despesa Fixa Mensal (R$)</label>
+                  <input type="number" id="calc-fixo-mensal" class="form-input mono" step="0.01" min="0" value="1500" />
+                </div>
+              </div>
+
+              <div class="two-col" style="gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="calc-despesas-pct">Despesas Fixas (%)</label>
+                  <input type="number" id="calc-despesas-pct" class="form-input mono" step="0.1" min="0" max="80" value="15" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="calc-taxa-cartao">Taxa Maquininha / Cartão (%)</label>
+                  <input type="number" id="calc-taxa-cartao" class="form-input mono" step="0.1" min="0" max="40" value="4.99" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="calc-margem">Margem de Lucro Líquido Desejada (%)</label>
+                <input type="number" id="calc-margem" class="form-input mono" step="0.5" min="1" max="85" value="35" />
+              </div>
+
+              <div id="calc-aviso" class="hidden" style="padding:10px 12px; border-radius:8px; background:var(--danger-soft); color:#FCA5A5; font-size:0.84rem; margin-bottom:12px;"></div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="badge badge-emerald" style="margin-bottom:12px;">CÁLCULO EM TEMPO REAL</span>
+                <h2 style="font-size:1.15rem; margin-bottom:18px;">Preço Ideal para Lucrar de Verdade</h2>
+
+                <div class="calc-result-grid" style="margin-bottom:16px;">
+                  <div class="calc-highlight">
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Preço Ideal no PIX</div>
+                    <div id="res-preco-pix" class="mono text-emerald" style="font-size:1.75rem; font-weight:800; margin-top:4px;">R$ 0,00</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Sem taxa de maquininha</div>
+                  </div>
+
+                  <div class="calc-highlight gold">
+                    <div style="font-size:0.8rem; color:var(--text-secondary);">Preço Ideal no Cartão</div>
+                    <div id="res-preco-cartao" class="mono text-gold" style="font-size:1.75rem; font-weight:800; margin-top:4px;">R$ 0,00</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Taxa repassada sem perder lucro</div>
+                  </div>
+                </div>
+
+                <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Lucro Líquido Real por venda:</span>
+                    <strong id="res-lucro-real" class="mono text-emerald">R$ 0,00</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Custo + Despesas Fixas por venda:</span>
+                    <strong id="res-custo-total" class="mono">R$ 0,00</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Preço Mínimo (Empatar / Lucro R$ 0):</span>
+                    <strong id="res-preco-minimo" class="mono text-danger">R$ 0,00</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span class="text-muted">Markup aplicado:</span>
+                    <strong id="res-markup" class="mono">0,00x</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-subtle); padding-top:10px;">
+                    <span class="text-muted">Ponto de Equilíbrio (vendas/mês):</span>
+                    <strong id="res-equilibrio" class="mono text-gold">0 vendas</strong>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="btn-usar-no-orcamento" class="btn btn-primary btn-block" style="margin-top:20px;">
+                📄 Criar Orçamento com este Preço →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ABA 3: ORÇAMENTOS + WHATSAPP + PDF
+             ============================================================ -->
+        <section id="tab-orcamentos" class="tab-panel hidden">
+          <div class="two-col" style="margin-bottom:24px;">
+            <div class="card">
+              <h2 style="font-size:1.15rem; margin-bottom:16px;">📄 Novo Orçamento Profissional</h2>
+              <form id="form-orcamento">
+                <div class="two-col" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="orc-cliente">Nome do Cliente *</label>
+                    <input type="text" id="orc-cliente" class="form-input" placeholder="Ex: Carlos Mendes" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="orc-telefone">WhatsApp do Cliente</label>
+                    <input type="tel" id="orc-telefone" class="form-input" placeholder="(11) 99999-9999" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="orc-itens">Descrição dos Itens / Serviço *</label>
+                  <textarea id="orc-itens" class="form-textarea" placeholder="Descreva o que está incluso no serviço ou produto..." required></textarea>
+                </div>
+
+                <div class="two-col" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="orc-valor">Valor Total (R$) *</label>
+                    <input type="number" id="orc-valor" class="form-input mono" step="0.01" min="0.01" placeholder="450.00" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="orc-validade">Validade (dias)</label>
+                    <input type="number" id="orc-validade" class="form-input mono" min="1" max="90" value="7" />
+                  </div>
+                </div>
+
+                <div class="two-col" style="gap:12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="orc-empresa">Nome da sua Empresa / MEI</label>
+                    <input type="text" id="orc-empresa" class="form-input" placeholder="Ex: Silva Serviços MEI" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="orc-pix">Sua Chave PIX (para receber)</label>
+                    <input type="text" id="orc-pix" class="form-input mono" placeholder="CPF, CNPJ, E-mail ou Celular" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">💾 Salvar Orçamento</button>
+              </form>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="badge badge-gold" style="margin-bottom:10px;">DICA DE CONVERSÃO</span>
+                <h3 style="font-size:1.1rem; margin-bottom:10px;">Feche 2x mais orçamentos no WhatsApp</h3>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">
+                  Enviar o orçamento estruturado com validade definida e sua chave PIX pronta elimina o atrito na hora de fechar. Assim que o cliente aprovar, clique em <strong>"Aprovar e Lançar no Caixa"</strong> para atualizar seu Dashboard e o Termômetro MEI automaticamente!
+                </p>
+                <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+                  <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:8px;">Resumo dos seus Orçamentos</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center;">
+                    <div>
+                      <div id="orc-stat-enviados" class="mono" style="font-size:1.4rem; font-weight:800;">0</div>
+                      <small class="text-muted">Enviados</small>
+                    </div>
+                    <div>
+                      <div id="orc-stat-aprovados" class="mono text-emerald" style="font-size:1.4rem; font-weight:800;">0</div>
+                      <small class="text-muted">Aprovados</small>
+                    </div>
+                    <div>
+                      <div id="orc-stat-valor" class="mono text-gold" style="font-size:1.1rem; font-weight:800; padding-top:4px;">R$ 0</div>
+                      <small class="text-muted">Fechados</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:16px;">
+                💡 Sua chave PIX e nome da empresa ficam salvos automaticamente para os próximos orçamentos.
+              </div>
+            </div>
+          </div>
+
+          <!-- Histórico de Orçamentos -->
+          <div class="card">
+            <h3 style="font-size:1.08rem; margin-bottom:16px;">Histórico de Orçamentos</h3>
+            <div id="lista-orcamentos" style="display:flex; flex-direction:column; gap:14px;"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ABA 4: CAIXA & DAS MEI
+             ============================================================ -->
+        <section id="tab-caixa" class="tab-panel hidden">
+          <!-- Checklist DAS MEI -->
+          <div class="card" style="margin-bottom:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h2 style="font-size:1.15rem;">📅 Checklist Mensal DAS MEI (<span id="das-ano-label">2026</span>)</h2>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">Clique em cada mês para marcar como pago e evitar juros e multas.</p>
+              </div>
+              <span id="das-progresso" class="badge badge-emerald">0/12 pagos</span>
+            </div>
+            <div id="das-grid" class="das-grid"></div>
+          </div>
+
+          <!-- Formulário Novo Lançamento -->
+          <div class="card" style="margin-bottom:24px;">
+            <h2 style="font-size:1.15rem; margin-bottom:16px;">💰 Novo Lançamento no Caixa</h2>
+            <form id="form-caixa">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px;">
+                <div class="form-group">
+                  <label class="form-label" for="cx-tipo">Tipo</label>
+                  <select id="cx-tipo" class="form-select">
+                    <option value="entrada">📈 Entrada (Receita)</option>
+                    <option value="saida">📉 Saída (Despesa)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cx-categoria">Classificação</label>
+                  <select id="cx-categoria" class="form-select">
+                    <option value="Negócio">🏢 Negócio (MEI)</option>
+                    <option value="Retirada Pessoal">👤 Retirada Pessoal</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cx-valor">Valor (R$) *</label>
+                  <input type="number" id="cx-valor" class="form-input mono" step="0.01" min="0.01" placeholder="250.00" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cx-data">Data</label>
+                  <input type="date" id="cx-data" class="form-input" required />
+                </div>
+              </div>
+              <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+                <div class="form-group" style="flex:1; min-width:220px; margin-bottom:0;">
+                  <label class="form-label" for="cx-descricao">Descrição *</label>
+                  <input type="text" id="cx-descricao" class="form-input" placeholder="Ex: Pagamento cliente João / Compra de material" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="height:46px;">+ Adicionar ao Caixa</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Lista + Filtros + Exportar CSV -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+              <h3 style="font-size:1.08rem;">Movimentações Registradas</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <select id="filtro-cx-tipo" class="form-select" style="width:auto; padding:8px 12px; font-size:0.85rem;">
+                  <option value="todos">Todos os tipos</option>
+                  <option value="entrada">Somente Entradas</option>
+                  <option value="saida">Somente Saídas</option>
+                </select>
+                <select id="filtro-cx-cat" class="form-select" style="width:auto; padding:8px 12px; font-size:0.85rem;">
+                  <option value="todas">Todas classificações</option>
+                  <option value="Negócio">🏢 Negócio</option>
+                  <option value="Retirada Pessoal">👤 Retirada Pessoal</option>
+                </select>
+                <button type="button" id="btn-exportar-csv" class="btn btn-secondary btn-sm">⬇️ Exportar CSV</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Classificação</th>
+                    <th>Valor</th>
+                    <th style="text-align:right;">Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-caixa"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ABA 5: SCRIPTS WHATSAPP (BÔNUS)
+             ============================================================ -->
+        <section id="tab-scripts" class="tab-panel hidden">
+          <div class="card" style="margin-bottom:22px;">
+            <span class="badge badge-gold" style="margin-bottom:8px;">🎁 BÔNUS EXCLUSIVO — 12 SCRIPTS PRONTOS</span>
+            <h2 style="font-size:1.2rem; margin-bottom:6px;">Mensagens de WhatsApp que Fecham Vendas</h2>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+              Digite o nome do cliente abaixo para personalizar automaticamente todos os 12 scripts e copie em 1 clique.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="script-cliente-nome">Nome do Cliente</label>
+                <input type="text" id="script-cliente-nome" class="form-input" placeholder="Ex: Ana Paula" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="script-meu-nome">Seu Nome ou Empresa</label>
+                <input type="text" id="script-meu-nome" class="form-input" placeholder="Ex: João da Silva" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="script-valor">Valor (R$) <span class="text-muted">(opcional)</span></label>
+                <input type="number" id="script-valor" class="form-input mono" step="0.01" min="0" placeholder="Ex: 350.00" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="script-pix">Chave PIX <span class="text-muted">(opcional)</span></label>
+                <input type="text" id="script-pix" class="form-input mono" placeholder="Ex: meu@pix.com" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pill-filters" id="script-filtros">
+            <button type="button" class="pill-btn active" data-cat="Todos">Todos (12)</button>
+            <button type="button" class="pill-btn" data-cat="Orçamento">📄 Orçamento</button>
+            <button type="button" class="pill-btn" data-cat="Follow-up">🔄 Follow-up</button>
+            <button type="button" class="pill-btn" data-cat="Quebra de Objeção">🛡️ Quebra de Objeção</button>
+            <button type="button" class="pill-btn" data-cat="Cobrança">💰 Cobrança</button>
+            <button type="button" class="pill-btn" data-cat="Pós-venda">⭐ Pós-venda</button>
+          </div>
+
+          <div id="scripts-grid" class="scripts-grid"></div>
+        </section>
+
+        <!-- ============================================================
+             ABA 6: CONTRATOS & DASN (KIT BLINDAGEM & CONTRATOS MEI)
+             ============================================================ -->
+        <section id="tab-contratos" class="tab-panel hidden">
+          <!-- Estado Bloqueado (quando orderBump === false) -->
+          <div id="contratos-locked" class="card hidden" style="text-align:center; max-width:740px; margin:0 auto; border-color:rgba(245,158,11,0.4); background:linear-gradient(180deg, rgba(245,158,11,0.08), var(--bg-card));">
+            <span class="badge badge-gold" style="margin-bottom:12px;">🔒 RECURSOS DO KIT BLINDAGEM &amp; CONTRATOS MEI</span>
+            <h2 style="font-size:1.5rem; margin-bottom:10px;">Blinde o seu MEI contra calotes, cancelamentos e multas da Receita</h2>
+            <p style="font-size:0.94rem; color:var(--text-secondary); margin-bottom:22px;">
+              Esta aba faz parte do <strong>Kit Blindagem &amp; Contratos MEI (+R$ 14,90)</strong>. Desbloqueie agora e tenha acesso imediato a 5 entregáveis profissionais editáveis, copiáveis e imprimíveis em PDF:
+            </p>
+            <div style="text-align:left; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:12px; padding:18px; margin-bottom:22px; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+              <div>🛡️ <strong>1. Contrato de Prestação de Serviços MEI</strong> — preenchimento automático com dados do cliente, serviço e valor</div>
+              <div>🧾 <strong>2. Recibo de Pagamento Profissional</strong> — pronto para enviar no WhatsApp ou imprimir em PDF</div>
+              <div>✅ <strong>3. Termo de Garantia &amp; Entrega</strong> — evita retrabalho indevido e formaliza o aceite do cliente</div>
+              <div>💰 <strong>4. Cláusula de Sinal 50% e Cancelamento</strong> — protege sua agenda contra desistências de última hora</div>
+              <div>📋 <strong>5. Checklist Completo da Declaração Anual DASN-SIMEI</strong> — passo a passo para declarar sem erro até 31/05</div>
+            </div>
+            <a href="/#garantia" class="btn btn-gold btn-lg">
+              🔓 Desbloquear Kit Blindagem &amp; Contratos MEI (+R$ 14,90) →
+            </a>
+          </div>
+
+          <!-- Estado Desbloqueado (quando orderBump === true) -->
+          <div id="contratos-unlocked" class="hidden">
+            <div class="card" style="margin-bottom:22px; border-color:rgba(245,158,11,0.35);">
+              <span class="badge badge-gold" style="margin-bottom:8px;">⭐ KIT BLINDAGEM &amp; CONTRATOS MEI ATIVO</span>
+              <h2 style="font-size:1.2rem; margin-bottom:6px;">Preenchimento Automático dos Documentos</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">
+                Preencha os campos abaixo uma única vez para atualizar todos os modelos automaticamente. Você pode editar o texto livremente antes de copiar ou imprimir em PDF.
+              </p>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-empresa">Sua Empresa / MEI</label>
+                  <input type="text" id="kit-empresa" class="form-input" placeholder="Ex: Silva Serviços MEI" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-cnpj">Seu CNPJ MEI</label>
+                  <input type="text" id="kit-cnpj" class="form-input mono" placeholder="00.000.000/0001-00" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-cliente">Nome do Cliente</label>
+                  <input type="text" id="kit-cliente" class="form-input" placeholder="Ex: Marcos Oliveira" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-cliente-doc">CPF/CNPJ do Cliente</label>
+                  <input type="text" id="kit-cliente-doc" class="form-input mono" placeholder="000.000.000-00" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-servico">Serviço / Produto Contratado</label>
+                  <input type="text" id="kit-servico" class="form-input" placeholder="Ex: Manutenção preventiva completa" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-valor">Valor Total (R$)</label>
+                  <input type="number" id="kit-valor" class="form-input mono" step="0.01" min="0" value="850" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-garantia">Prazo de Garantia (dias)</label>
+                  <input type="number" id="kit-garantia" class="form-input mono" min="0" value="90" />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="kit-cidade">Cidade / UF</label>
+                  <input type="text" id="kit-cidade" class="form-input" value="São Paulo - SP" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Documentos Editáveis -->
+            <div id="kit-docs-grid" class="scripts-grid" style="margin-bottom:24px;"></div>
+
+            <!-- 5º Entregável: Checklist Completo DASN-SIMEI -->
+            <div class="card" style="border-color:rgba(16,185,129,0.35);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                  <span class="badge badge-emerald" style="margin-bottom:6px;">ENTREGÁVEL #5</span>
+                  <h3 style="font-size:1.15rem;">📋 Checklist Completo da Declaração Anual DASN-SIMEI</h3>
+                  <p style="font-size:0.84rem; color:var(--text-secondary);">Marque cada etapa concluída para entregar sua declaração anual até 31 de maio sem multas.</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span id="dasn-progresso" class="badge badge-emerald">0/8 concluídos</span>
+                  <button type="button" id="btn-imprimir-dasn" class="btn btn-secondary btn-sm">🖨️ Imprimir / PDF</button>
+                </div>
+              </div>
+              <div id="dasn-checklist" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Menu inferior mobile">
+    <div class="mobile-nav-grid">
+      <button type="button" class="mobile-nav-btn active" data-tab="dashboard">
+        <span class="ico">📊</span><span>Painel</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="precificacao">
+        <span class="ico">🧮</span><span>Preço</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="orcamentos">
+        <span class="ico">📄</span><span>Orçamentos</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="caixa">
+        <span class="ico">💰</span><span>Caixa</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="scripts">
+        <span class="ico">💬</span><span>Scripts</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-tab="contratos">
+        <span class="ico">🛡️</span><span>Contratos</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Área dedicada para impressão / Salvar PDF do Orçamento -->
+  <div id="print-quote-area"></div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio &amp; Preço Delivery Pro — Ficha Técnica, iFood vs. WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Estilos complementares específicos do Delivery Pro */
+    .delivery-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+    }
+
+    .delivery-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .delivery-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .delivery-tab-btn.active {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34D399;
+      box-shadow: 0 6px 20px -8px rgba(16, 185, 129, 0.4);
+    }
+
+    .ing-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 1.1fr 0.7fr 1.1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .ing-row .form-input,
+    .ing-row .form-select {
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    .ing-header {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 1.1fr 0.7fr 1.1fr 1fr auto;
+      gap: 8px;
+      padding: 0 10px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ing-cost-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #34D399;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preset-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover,
+    .preset-chip.active {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FBBF24;
+    }
+
+    .loss-alert {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(185, 28, 28, 0.12));
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 16px;
+      color: #FECACA;
+      animation: pulseBorder 2.2s infinite;
+    }
+
+    .loss-alert strong {
+      color: #FCA5A5;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    .profit-ok-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-left: 5px solid var(--emerald);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 16px;
+      color: #D1FAE5;
+      font-size: 0.88rem;
+    }
+
+    .sim-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .sim-card {
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+    }
+
+    .sim-card.whatsapp {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(13, 21, 38, 0.95));
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .sim-card.ifood {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(13, 21, 38, 0.95));
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    .sim-price {
+      font-family: var(--font-mono);
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 6px 0;
+    }
+
+    .sim-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding-top: 6px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .whatsapp-preview {
+      background: #0B141A;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: #E9EDEF;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .dish-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dish-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .dish-card.has-loss {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .dish-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-input);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dish-metric-item {
+      text-align: center;
+    }
+
+    .dish-metric-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .dish-metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .menu-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .menu-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .menu-check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* Área de Impressão PDF do Cardápio */
+    #print-menu-area {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .no-print, .demo-banner, .navbar, main, .toast-container, .modal-overlay {
+        display: none !important;
+      }
+      #print-menu-area {
+        display: block !important;
+        padding: 18px;
+        font-family: var(--font-sans);
+        color: #0F172A;
+      }
+      .pm-header {
+        text-align: center;
+        border-bottom: 3px solid #0F172A;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .pm-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0F172A;
+      }
+      .pm-sub {
+        font-size: 13px;
+        color: #475569;
+        margin-top: 4px;
+      }
+      .pm-cat {
+        font-size: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #059669;
+        border-bottom: 1px solid #CBD5E1;
+        padding-bottom: 4px;
+        margin: 18px 0 10px;
+      }
+      .pm-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #E2E8F0;
+      }
+      .pm-item-name {
+        font-weight: 700;
+        font-size: 14px;
+        color: #0F172A;
+      }
+      .pm-item-desc {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 2px;
+      }
+      .pm-item-price {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: 15px;
+        color: #059669;
+        white-space: nowrap;
+      }
+      .pm-footer {
+        margin-top: 24px;
+        padding: 14px;
+        background: #F8FAFC;
+        border: 1.5px solid #0F172A;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .ing-header {
+        display: none;
+      }
+      .ing-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .ing-row .ing-name-col {
+        grid-column: 1 / -1;
+      }
+      .sim-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="landing-bg" style="min-height:100vh;">
+
+  <!-- Banner Discreto Modo Demonstração -->
+  <div id="delivery-demo-banner" class="demo-banner hidden no-print">
+    <div>
+      <strong class="text-gold">🍔 Modo Demonstração:</strong>
+      <span>Teste todas as ferramentas gratuitamente. Seus pratos ficam salvos neste navegador.</span>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" data-open-checkout>
+      🔓 Desbloquear Acesso Vitalício por R$ 19,90 no PIX
+    </button>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar no-print">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon" style="background:linear-gradient(135deg, #F59E0B, #EA580C); color:#1A0D02;">🍔</span>
+        <span>Cardápio &amp; Preço <span class="accent">Delivery Pro</span></span>
+      </a>
+      <div class="nav-actions" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="user-access-badge" class="badge badge-emerald">Carregando...</span>
+        <button type="button" id="btn-nav-unlock" class="btn btn-gold btn-sm hidden" data-open-checkout>
+          ⚡ Liberar Vitalício R$ 19,90
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print" style="padding-top:26px; padding-bottom:68px;">
+    <!-- KPIs de Resumo -->
+    <section class="kpi-grid" aria-label="Indicadores do Cardápio">
+      <div class="kpi-card">
+        <div class="kpi-label">Pratos no Cardápio</div>
+        <div class="kpi-value mono" id="kpi-total-pratos">0</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Salvos automaticamente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Lucro Médio (WhatsApp)</div>
+        <div class="kpi-value mono text-emerald" id="kpi-lucro-whats">R$ 0,00</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Venda direta sem comissão</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Lucro Médio (iFood/App)</div>
+        <div class="kpi-value mono text-gold" id="kpi-lucro-ifood">R$ 0,00</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Com taxa embutida corretamente</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Alertas de Prejuízo</div>
+        <div class="kpi-value mono" id="kpi-alertas">0</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Pratos abaixo do custo/margem</div>
+      </div>
+    </section>
+
+    <!-- Navegação Principal por Abas -->
+    <nav class="delivery-tabs" role="tablist">
+      <button type="button" class="delivery-tab-btn active" data-tab="tab-ficha" role="tab" aria-selected="true">
+        🧾 1. Ficha Técnica &amp; Simulador iFood
+      </button>
+      <button type="button" class="delivery-tab-btn" data-tab="tab-pratos" role="tab" aria-selected="false">
+        🍽️ 2. Meus Pratos Salvos (<span id="tab-count-pratos">0</span>)
+      </button>
+      <button type="button" class="delivery-tab-btn" data-tab="tab-cardapio" role="tab" aria-selected="false">
+        📲 3. Gerador de Cardápio WhatsApp &amp; PDF
+      </button>
+    </nav>
+
+    <!-- ================================================================
+         ABA 1: FICHA TÉCNICA + SIMULADOR IFOOD VS WHATSAPP
+         ================================================================ -->
+    <section id="tab-ficha" class="tab-panel">
+      <div class="two-col" style="align-items:start;">
+
+        <!-- COLUNA ESQUERDA: FICHA TÉCNICA -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div>
+              <span class="badge badge-emerald" style="margin-bottom:6px;">PASSO 1 • CUSTO REAL</span>
+              <h2 style="font-size:1.25rem;" id="editor-titulo">Ficha Técnica do Prato</h2>
+            </div>
+            <button type="button" id="btn-novo-prato" class="btn btn-secondary btn-sm">➕ Novo Prato</button>
+          </div>
+
+          <input type="hidden" id="prato-id" value="" />
+
+          <div style="display:grid; grid-template-columns: 76px 1fr; gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="prato-emoji">Emoji</label>
+              <select id="prato-emoji" class="form-select" style="text-align:center; font-size:1.1rem;">
+                <option value="🍱">🍱</option>
+                <option value="🍔">🍔</option>
+                <option value="🍕">🍕</option>
+                <option value="🍧">🍧</option>
+                <option value="🍰">🍰</option>
+                <option value="🧁">🧁</option>
+                <option value="🍗">🍗</option>
+                <option value="🥗">🥗</option>
+                <option value="🌮">🌮</option>
+                <option value="🍟">🍟</option>
+                <option value="🥤">🥤</option>
+                <option value="🍝">🍝</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prato-nome">Nome do Prato / Produto *</label>
+              <input type="text" id="prato-nome" class="form-input" placeholder="Ex: Marmita Fitness Frango 450g / Smash Duplo" maxlength="80" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="prato-categoria">Categoria do Cardápio</label>
+              <select id="prato-categoria" class="form-select">
+                <option value="Marmitas & Refeições">Marmitas &amp; Refeições</option>
+                <option value="Hambúrgueres & Lanches">Hambúrgueres &amp; Lanches</option>
+                <option value="Confeitaria & Doces">Confeitaria &amp; Doces</option>
+                <option value="Açaí & Sobremesas">Açaí &amp; Sobremesas</option>
+                <option value="Porções & Acompanhamentos">Porções &amp; Acompanhamentos</option>
+                <option value="Bebidas">Bebidas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prato-embalagem">Custo Embalagem Delivery (R$)</label>
+              <input type="number" id="prato-embalagem" class="form-input mono" step="0.01" min="0" value="1.80" placeholder="Ex: 1.80" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prato-descricao">Descrição curta para o Cardápio (opcional)</label>
+            <input type="text" id="prato-descricao" class="form-input" placeholder="Ex: Arroz integral, feijão, 150g de frango grelhado e legumes salteados" maxlength="160" />
+          </div>
+
+          <!-- Lista de Ingredientes -->
+          <div style="margin-top:18px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <h3 style="font-size:0.98rem;">🥩 Ingredientes da Receita</h3>
+              <p style="font-size:0.78rem; color:var(--text-muted);">Informe o preço e peso da embalagem comprada + quanto usa em 1 prato.</p>
+            </div>
+            <button type="button" id="btn-add-ingrediente" class="btn btn-secondary btn-sm">➕ Ingrediente</button>
+          </div>
+
+          <div class="ing-header">
+            <span>Ingrediente</span>
+            <span>Preço Emb. (R$)</span>
+            <span>Peso Emb.</span>
+            <span>Unid.</span>
+            <span>Qtd. Usada</span>
+            <span style="text-align:right;">Custo</span>
+            <span></span>
+          </div>
+
+          <div id="ingredientes-lista"></div>
+
+          <!-- Resumo de Custo da Ficha Técnica -->
+          <div style="margin-top:16px; padding:14px 16px; background:var(--bg-input); border:1px solid var(--border-strong); border-radius:var(--radius-md);">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:var(--text-secondary); margin-bottom:6px;">
+              <span>Custo dos Ingredientes:</span>
+              <span class="mono" id="resumo-custo-ing">R$ 0,00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; color:var(--text-secondary); margin-bottom:8px;">
+              <span>Custo Embalagem Delivery (marmita/sacola/lacre):</span>
+              <span class="mono" id="resumo-custo-emb">R$ 0,00</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border-subtle);">
+              <strong style="font-size:0.98rem;">Custo Real Total do Prato:</strong>
+              <strong class="mono text-emerald" style="font-size:1.3rem;" id="resumo-custo-total">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: SIMULADOR IFOOD / 99FOOD VS WHATSAPP -->
+        <div class="card" style="border-color:rgba(245, 158, 11, 0.28);">
+          <span class="badge badge-gold" style="margin-bottom:6px;">PASSO 2 • PRECIFICAÇÃO INTELIGENTE</span>
+          <h2 style="font-size:1.25rem; margin-bottom:4px;">Simulador iFood / 99Food vs. WhatsApp</h2>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:16px;">
+            Embutimos a comissão "por dentro" para você lucrar o mesmo valor líquido sem perder dinheiro nas taxas dos aplicativos.
+          </p>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="sim-taxa-app">Taxa do App iFood/99Food (%)</label>
+              <input type="number" id="sim-taxa-app" class="form-input mono" step="0.1" min="0" max="60" value="27" />
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" data-taxa="12">12% Básico</button>
+                <button type="button" class="preset-chip" data-taxa="23">23% Entrega</button>
+                <button type="button" class="preset-chip active" data-taxa="27">27% Parceira</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sim-taxa-entrega">Taxa Entrega / Cupom / Pag. (R$)</label>
+              <input type="number" id="sim-taxa-entrega" class="form-input mono" step="0.10" min="0" value="2.00" placeholder="Ex: 2.00" />
+              <span style="font-size:0.74rem; color:var(--text-muted);">Cupom subsidiado ou custo fixo por pedido no app</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sim-margem">
+              Margem de Lucro Líquida Desejada: <strong class="text-emerald mono" id="sim-margem-label">35%</strong>
+            </label>
+            <div class="range-wrap">
+              <input type="range" id="sim-margem-range" min="5" max="75" step="1" value="35" />
+              <input type="number" id="sim-margem" class="form-input mono" style="width:86px; text-align:center;" min="1" max="85" step="1" value="35" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" for="sim-preco-atual">
+              Preço que Você Cobra Hoje (opcional — R$) <span style="color:var(--text-muted); font-weight:500;">para testar prejuízo</span>
+            </label>
+            <input type="number" id="sim-preco-atual" class="form-input mono" step="0.10" min="0" placeholder="Ex: 22.00 (deixe vazio se ainda vai precificar)" />
+          </div>
+
+          <!-- Cards Comparativos WhatsApp vs iFood -->
+          <div class="sim-compare-grid">
+            <div class="sim-card whatsapp">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge badge-emerald" style="font-size:0.72rem; padding:3px 9px;">💬 WHATSAPP DIRETO</span>
+                <span style="font-size:0.74rem; color:#34D399; font-weight:700;">0% taxa app</span>
+              </div>
+              <div class="sim-price text-emerald" id="out-preco-whats">R$ 0,00</div>
+              <div style="font-size:0.84rem; color:var(--text-primary);">
+                Lucro Líquido: <strong class="mono text-emerald" id="out-lucro-whats">R$ 0,00</strong>
+              </div>
+              <div class="sim-meta">
+                <span>Custo total:</span>
+                <span class="mono" id="out-custo-whats">R$ 0,00</span>
+              </div>
+              <div class="sim-meta">
+                <span>Margem real:</span>
+                <span class="mono text-emerald" id="out-margem-whats">0%</span>
+              </div>
+            </div>
+
+            <div class="sim-card ifood">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge badge-gold" style="font-size:0.72rem; padding:3px 9px;">🛵 IFOOD / 99FOOD</span>
+                <span style="font-size:0.74rem; color:#FBBF24; font-weight:700;" id="out-taxa-badge">27% taxa</span>
+              </div>
+              <div class="sim-price text-gold" id="out-preco-ifood">R$ 0,00</div>
+              <div style="font-size:0.84rem; color:var(--text-primary);">
+                Lucro Líquido: <strong class="mono text-gold" id="out-lucro-ifood">R$ 0,00</strong>
+              </div>
+              <div class="sim-meta">
+                <span>Comissão do App:</span>
+                <span class="mono text-danger" id="out-comissao-ifood">-R$ 0,00</span>
+              </div>
+              <div class="sim-meta">
+                <span>Diferença p/ WhatsApp:</span>
+                <span class="mono" id="out-diff-ifood">+R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box de Alerta de Prejuízo / Diagnóstico do Preço Atual -->
+          <div id="sim-alerta-box" class="hidden"></div>
+
+          <!-- Dica Estratégica -->
+          <div style="margin-top:14px; padding:12px 14px; background:rgba(59,130,246,0.09); border:1px solid rgba(59,130,246,0.28); border-radius:var(--radius-sm); font-size:0.82rem; color:#BFDBFE;">
+            💡 <strong>Dica de Lucro:</strong> Envie um panfleto ou mensagem no pedido do iFood dizendo: <em>"Peça direto no nosso WhatsApp e economize <span id="dica-economia" class="mono" style="font-weight:700;">R$ 0,00</span> neste prato!"</em>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+            <button type="button" id="btn-salvar-prato" class="btn btn-primary btn-block" style="flex:1;">
+              💾 Salvar Prato no Cardápio
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABA 2: MEUS PRATOS SALVOS
+         ================================================================ -->
+    <section id="tab-pratos" class="tab-panel hidden">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:1.25rem;">🍽️ Pratos &amp; Fichas Técnicas Salvas</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Gerencie custos, margens e edite qualquer prato quando o preço dos insumos subir.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="search" id="busca-pratos" class="form-input" style="width:240px; padding:9px 12px;" placeholder="🔍 Buscar prato..." />
+            <button type="button" id="btn-ir-novo-prato" class="btn btn-primary btn-sm">➕ Criar Novo Prato</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pratos-grid" class="dish-card-grid"></div>
+    </section>
+
+    <!-- ================================================================
+         ABA 3: GERADOR DE CARDÁPIO WHATSAPP & PDF
+         ================================================================ -->
+    <section id="tab-cardapio" class="tab-panel hidden">
+      <div class="two-col" style="align-items:start;">
+
+        <!-- Configurações da Loja -->
+        <div class="card">
+          <span class="badge badge-emerald" style="margin-bottom:6px;">SEU DELIVERY PRONTO PARA VENDER</span>
+          <h2 style="font-size:1.25rem; margin-bottom:14px;">⚙️ Dados do Cardápio &amp; Chave PIX</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="loja-nome">Nome do seu Delivery / Negócio</label>
+            <input type="text" id="loja-nome" class="form-input" placeholder="Ex: Sabor Express Delivery" maxlength="80" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="loja-pix">Sua Chave PIX (para receber na hora)</label>
+              <input type="text" id="loja-pix" class="form-input mono" placeholder="Ex: celular, CPF ou e-mail PIX" maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loja-whatsapp">WhatsApp para Pedidos</label>
+              <input type="text" id="loja-whatsapp" class="form-input" placeholder="Ex: (11) 99999-9999" maxlength="30" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="loja-horario">Horário de Atendimento</label>
+              <input type="text" id="loja-horario" class="form-input" placeholder="Ex: Seg a Sáb • 11h às 22h" maxlength="80" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="loja-frete">Taxa de Entrega / Retirada</label>
+              <input type="text" id="loja-frete" class="form-input" placeholder="Ex: Taxa fixa R$ 5,00 ou Retirada grátis" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cardapio-tabela-preco">Qual preço exibir no Cardápio?</label>
+            <select id="cardapio-tabela-preco" class="form-select">
+              <option value="whatsapp">💬 Preço WhatsApp Direto (Mais barato — converte muito mais!)</option>
+              <option value="ifood">🛵 Preço iFood / Aplicativos (Com comissão embutida)</option>
+              <option value="ambos">📊 Mostrar Preço WhatsApp + economia vs. iFood</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Pratos incluídos no Cardápio:</label>
+            <div id="cardapio-selecao-pratos" class="menu-check-list"></div>
+          </div>
+        </div>
+
+        <!-- Preview WhatsApp + Botões de Ação -->
+        <div class="card" style="border-color:rgba(16, 185, 129, 0.35);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div>
+              <span class="badge badge-emerald" style="margin-bottom:6px;">PRONTO PARA ENVIAR</span>
+              <h2 style="font-size:1.25rem;">📲 Prévia do Cardápio WhatsApp</h2>
+            </div>
+          </div>
+
+          <div id="whatsapp-preview-box" class="whatsapp-preview"></div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
+            <button type="button" id="btn-copiar-cardapio" class="btn btn-primary">
+              📋 Copiar Cardápio Formatado para WhatsApp
+            </button>
+            <button type="button" id="btn-imprimir-pdf" class="btn btn-secondary">
+              🖨️ Imprimir Cardápio PDF
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Área Exclusiva de Impressão PDF -->
+  <div id="print-menu-area"></div>
+
+  <!-- ================================================================
+       MODAL DE CHECKOUT PIX TRANSPARENTE (R$ 19,90)
+       ================================================================ -->
+  <div id="checkout-modal" class="modal-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card">
+      <button type="button" id="close-checkout" class="modal-close" aria-label="Fechar checkout">&times;</button>
+
+      <!-- Passo 1: Dados do Cliente -->
+      <div id="checkout-step-form">
+        <span class="badge badge-gold" style="margin-bottom:10px;">⚡ ACESSO VITALÍCIO • PAGAMENTO ÚNICO</span>
+        <h2 id="checkout-modal-title" style="font-size:1.4rem; margin-bottom:6px;">Desbloquear Cardápio &amp; Preço Delivery Pro</h2>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;">
+          Pague uma única vez no PIX (sem mensalidades) e libere seu acesso vitalício imediatamente.
+        </p>
+
+        <div style="background:rgba(16,185,129,0.09); border:1px solid rgba(16,185,129,0.3); border-radius:var(--radius-md); padding:14px 16px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">Cardápio &amp; Preço Delivery Pro</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary);">Ficha Técnica + Simulador iFood + Cardápio WhatsApp/PDF</div>
+          </div>
+          <div class="mono text-emerald" style="font-size:1.35rem; font-weight:800;">R$ 19,90</div>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="cliente-nome">Seu Nome Completo</label>
+            <input type="text" id="cliente-nome" class="form-input" placeholder="Ex: Maria Oliveira" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cliente-email">Seu Melhor E-mail</label>
+            <input type="email" id="cliente-email" class="form-input" placeholder="Ex: maria@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cliente-whatsapp">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="cliente-whatsapp" class="form-input" placeholder="(11) 99999-9999" required />
+          </div>
+
+          <button type="submit" id="btn-gerar-pix" class="btn btn-primary btn-block btn-lg" style="margin-top:8px;">
+            🔒 Gerar QR Code PIX de R$ 19,90
+          </button>
+          <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:10px;">
+            Chave PIX oficial: <span class="mono">brandon-rei@hotmail.com</span> • Liberação rápida
+          </p>
+        </form>
+      </div>
+
+      <!-- Passo 2: QR Code PIX + Copia e Cola -->
+      <div id="checkout-step-pix" class="hidden" style="text-align:center;">
+        <span class="badge badge-emerald" style="margin-bottom:8px;">PIX GERADO COM SUCESSO</span>
+        <h3 style="font-size:1.25rem;">Escaneie o QR Code ou use o Copia-e-Cola</h3>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">
+          Valor exato: <strong class="mono text-emerald" id="pix-valor-exato">R$ 19,90</strong> • Pedido <span class="mono" id="pix-pedido-id">#PIX</span>
+        </p>
+
+        <div class="pix-qr-wrapper">
+          <img id="pix-qr-img" src="" alt="QR Code PIX R$ 19,90" />
+          <div id="pix-qr-fallback" class="hidden" style="color:#0F172A; font-size:0.84rem; padding:16px; max-width:220px;">
+            QR Code indisponível offline. Use o botão <strong>Copiar Código PIX</strong> abaixo.
+          </div>
+        </div>
+
+        <div class="pix-key-pill">
+          <span style="color:var(--text-secondary);">Chave PIX: <strong class="mono text-emerald" id="pix-chave-texto">brandon-rei@hotmail.com</strong></span>
+          <button type="button" id="btn-copiar-chave" class="btn btn-secondary btn-sm" style="padding:5px 10px; font-size:0.78rem;">Copiar Chave</button>
+        </div>
+
+        <div class="pix-code-box" id="pix-copia-cola"></div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="btn-copiar-pix" class="btn btn-primary btn-block">
+            📋 Copiar Código PIX Copia-e-Cola
+          </button>
+          <button type="button" id="btn-verificar-pix" class="btn btn-gold btn-block">
+            ✅ Já fiz o PIX — verificar liberação
+          </button>
+          <button type="button" id="btn-voltar-form" class="btn btn-secondary btn-sm">
+            ← Alterar dados
+          </button>
+        </div>
+
+        <p id="pix-status-msg" style="font-size:0.82rem; color:var(--text-secondary); margin-top:14px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'delivery_pro_state_v1';
+      const PRECO_PRODUTO = 19.90;
+      const CHAVE_PIX_OFICIAL = 'brandon-rei@hotmail.com';
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const params = new URLSearchParams(window.location.search);
+      const TOKEN = (params.get('token') || '').trim();
+
+      let modoDemo = !TOKEN || TOKEN.toUpperCase() === 'DEMO';
+      let pedidoAtual = null;
+      let pollingTimer = null;
+
+      // ================================================================
+      // UTILITÁRIOS SEGUROS (XSS, Moeda, Clipboard, Toast)
+      // ================================================================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBRL(valor) {
+        const num = Number(valor);
+        if (!Number.isFinite(num)) return 'R$ 0,00';
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      }
+
+      function parseNum(val, fallback = 0) {
+        const n = Number(String(val == null ? '' : val).replace(',', '.'));
+        return Number.isFinite(n) && n >= 0 ? n : fallback;
+      }
+
+      function uid() {
+        return 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = $('#toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : type === 'gold' ? 'toast-gold' : ''}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      async function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
+
+      // ================================================================
+      // GERADOR EMV PIX CLIENT-SIDE (CRC16-CCITT) COMO FALLBACK REAL
+      // ================================================================
+      function crc16CCITT(str) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < str.length; i++) {
+          crc ^= str.charCodeAt(i) << 8;
+          for (let j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          }
+        }
+        return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function emvField(id, val) {
+        const len = String(val.length).padStart(2, '0');
+        return `${id}${len}${val}`;
+      }
+
+      function gerarPayloadPixFallback(chave, valor, txid) {
+        const gui = emvField('00', 'br.gov.bcb.pix');
+        const key = emvField('01', chave);
+        const merchantAcc = emvField('26', gui + key);
+        const amount = Number(valor).toFixed(2);
+        const safeTxid = String(txid || 'DELIVERYPRO').replace(/[^a-zA-Z0-9]/g, '').slice(0, 25) || 'DELIVERYPRO';
+
+        const payloadSemCrc =
+          emvField('00', '01') +
+          merchantAcc +
+          emvField('52', '0000') +
+          emvField('53', '986') +
+          emvField('54', amount) +
+          emvField('58', 'BR') +
+          emvField('59', 'BRANDON CASTILHO') +
+          emvField('60', 'SAO PAULO') +
+          emvField('62', emvField('05', safeTxid)) +
+          '6304';
+
+        return payloadSemCrc + crc16CCITT(payloadSemCrc);
+      }
+
+      // ================================================================
+      // DADOS INICIAIS & PERSISTÊNCIA LOCALSTORAGE
+      // ================================================================
+      function criarEstadoPadrao() {
+        return {
+          loja: {
+            nome: 'Sabor Express Delivery',
+            pix: 'suachave@pix.com.br',
+            whatsapp: '(11) 99999-9999',
+            horario: 'Seg a Sáb • 11h às 22h',
+            frete: 'Taxa fixa R$ 5,00 (Retirada grátis)',
+            tabelaPreco: 'whatsapp'
+          },
+          pratos: [
+            {
+              id: 'ex_marmita',
+              emoji: '🍱',
+              nome: 'Marmita Fitness Frango Grelhado 450g',
+              categoria: 'Marmitas & Refeições',
+              descricao: 'Arroz integral, feijão carioca, 150g de filé de frango grelhado e legumes salteados.',
+              embalagem: 1.85,
+              taxaApp: 27,
+              taxaEntrega: 2.00,
+              margem: 38,
+              precoAtual: '',
+              incluirNoCardapio: true,
+              ingredientes: [
+                { nome: 'Filé de Peito de Frango', precoEmb: 22.90, pesoEmb: 1000, unid: 'g', qtdUsada: 160 },
+                { nome: 'Arroz Integral', precoEmb: 8.50, pesoEmb: 1000, unid: 'g', qtdUsada: 120 },
+                { nome: 'Feijão Carioca', precoEmb: 7.90, pesoEmb: 1000, unid: 'g', qtdUsada: 80 },
+                { nome: 'Legumes Mix + Temperos', precoEmb: 14.00, pesoEmb: 1000, unid: 'g', qtdUsada: 100 }
+              ]
+            },
+            {
+              id: 'ex_burger',
+              emoji: '🍔',
+              nome: 'Smash Burger Duplo Bacon',
+              categoria: 'Hambúrgueres & Lanches',
+              descricao: 'Pão brioche selado, 2 blends 90g, cheddar cremoso, bacon crocante e molho da casa.',
+              embalagem: 2.40,
+              taxaApp: 27,
+              taxaEntrega: 2.50,
+              margem: 35,
+              precoAtual: '24.00',
+              incluirNoCardapio: true,
+              ingredientes: [
+                { nome: 'Carne Blend Bovino', precoEmb: 38.00, pesoEmb: 1000, unid: 'g', qtdUsada: 180 },
+                { nome: 'Pão Brioche (pacote 4 un)', precoEmb: 12.00, pesoEmb: 4, unid: 'un', qtdUsada: 1 },
+                { nome: 'Queijo Cheddar Fatiado', precoEmb: 44.00, pesoEmb: 1000, unid: 'g', qtdUsada: 40 },
+                { nome: 'Bacon Fatiado', precoEmb: 42.00, pesoEmb: 1000, unid: 'g', qtdUsada: 35 },
+                { nome: 'Molho Especial', precoEmb: 18.00, pesoEmb: 500, unid: 'ml', qtdUsada: 25 }
+              ]
+            },
+            {
+              id: 'ex_acai',
+              emoji: '🍧',
+              nome: 'Copo Açaí Premium 500ml',
+              categoria: 'Açaí & Sobremesas',
+              descricao: 'Açaí cremoso artesanal com leite ninho, morango fresco, granola e leite condensado.',
+              embalagem: 1.90,
+              taxaApp: 23,
+              taxaEntrega: 1.50,
+              margem: 40,
+              precoAtual: '',
+              incluirNoCardapio: true,
+              ingredientes: [
+                { nome: 'Caixa Açaí 10L (10.000ml)', precoEmb: 135.00, pesoEmb: 10000, unid: 'ml', qtdUsada: 420 },
+                { nome: 'Leite em Pó Ninho', precoEmb: 22.00, pesoEmb: 400, unid: 'g', qtdUsada: 25 },
+                { nome: 'Leite Condensado', precoEmb: 7.50, pesoEmb: 395, unid: 'g', qtdUsada: 40 },
+                { nome: 'Morango + Granola', precoEmb: 16.00, pesoEmb: 500, unid: 'g', qtdUsada: 50 }
+              ]
+            }
+          ]
+        };
+      }
+
+      let state = carregarEstado();
+
+      function carregarEstado() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return criarEstadoPadrao();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.pratos)) return criarEstadoPadrao();
+          return {
+            loja: Object.assign(criarEstadoPadrao().loja, parsed.loja || {}),
+            pratos: parsed.pratos
+          };
+        } catch {
+          return criarEstadoPadrao();
+        }
+      }
+
+      function salvarEstado() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignora erro de quota/modo privado
+        }
+      }
+
+      // ================================================================
+      // MOTOR DE CÁLCULO FINANCEIRO (FICHA TÉCNICA + IFOOD VS WHATSAPP)
+      // ================================================================
+      function calcularCustoIngrediente(ing) {
+        const precoEmb = parseNum(ing.precoEmb, 0);
+        const pesoEmb = parseNum(ing.pesoEmb, 0);
+        const qtdUsada = parseNum(ing.qtdUsada, 0);
+        if (pesoEmb <= 0) return 0;
+        return (precoEmb / pesoEmb) * qtdUsada;
+      }
+
+      function calcularPrato(prato) {
+        const custoIngredientes = (prato.ingredientes || []).reduce((acc, ing) => {
+          return acc + calcularCustoIngrediente(ing);
+        }, 0);
+        const custoEmbalagem = parseNum(prato.embalagem, 0);
+        const custoTotal = custoIngredientes + custoEmbalagem;
+
+        const taxaAppPct = Math.min(Math.max(parseNum(prato.taxaApp, 0), 0), 80);
+        const taxaEntrega = parseNum(prato.taxaEntrega, 0);
+        const margemPct = Math.min(Math.max(parseNum(prato.margem, 0), 0), 90);
+
+        const margemDec = margemPct / 100;
+        const taxaAppDec = taxaAppPct / 100;
+
+        // Preço WhatsApp (Markup divisor por dentro): Preço = Custo / (1 - Margem)
+        const divisorWhats = 1 - margemDec;
+        const precoWhats = divisorWhats > 0.01 ? custoTotal / divisorWhats : 0;
+        const lucroWhats = precoWhats - custoTotal;
+        const margemRealWhats = precoWhats > 0 ? (lucroWhats / precoWhats) * 100 : 0;
+
+        // Preço iFood/99Food (embutindo taxa do app + margem desejada):
+        // Preço * (1 - taxaApp - margem) = CustoTotal + TaxaEntregaCupom
+        const divisorIfood = 1 - margemDec - taxaAppDec;
+        const inviavelIfood = divisorIfood <= 0.02;
+        const precoIfood = inviavelIfood ? 0 : (custoTotal + taxaEntrega) / divisorIfood;
+        const comissaoIfood = precoIfood * taxaAppDec;
+        const lucroIfood = inviavelIfood ? 0 : precoIfood - comissaoIfood - taxaEntrega - custoTotal;
+
+        // Diagnóstico do Preço Atual (se o usuário preencheu)
+        const temPrecoAtual = prato.precoAtual !== '' && prato.precoAtual != null && parseNum(prato.precoAtual, 0) > 0;
+        const precoAtual = temPrecoAtual ? parseNum(prato.precoAtual, 0) : 0;
+        const lucroAtualWhats = temPrecoAtual ? precoAtual - custoTotal : null;
+        const lucroAtualIfood = temPrecoAtual ? precoAtual - (precoAtual * taxaAppDec) - taxaEntrega - custoTotal : null;
+        const pontoEquilibrioIfood = (1 - taxaAppDec) > 0.01 ? (custoTotal + taxaEntrega) / (1 - taxaAppDec) : 0;
+
+        const emPrejuizo = Boolean(
+          inviavelIfood ||
+          (temPrecoAtual && (lucroAtualWhats <= 0 || lucroAtualIfood <= 0))
+        );
+
+        return {
+          custoIngredientes,
+          custoEmbalagem,
+          custoTotal,
+          taxaAppPct,
+          taxaEntrega,
+          margemPct,
+          precoWhats,
+          lucroWhats,
+          margemRealWhats,
+          inviavelIfood,
+          precoIfood,
+          comissaoIfood,
+          lucroIfood,
+          diferencaCanais: Math.max(0, precoIfood - precoWhats),
+          temPrecoAtual,
+          precoAtual,
+          lucroAtualWhats,
+          lucroAtualIfood,
+          pontoEquilibrioIfood,
+          emPrejuizo
+        };
+      }
+
+      // ================================================================
+      // EDITOR DA FICHA TÉCNICA (ABA 1)
+      // ================================================================
+      let ingredientesEmEdicao = [];
+
+      function carregarPratoNoEditor(prato) {
+        $('#prato-id').value = prato ? prato.id : '';
+        $('#editor-titulo').textContent = prato ? 'Editando Ficha Técnica' : 'Nova Ficha Técnica do Prato';
+        $('#prato-emoji').value = prato ? (prato.emoji || '🍱') : '🍱';
+        $('#prato-nome').value = prato ? (prato.nome || '') : '';
+        $('#prato-categoria').value = prato ? (prato.categoria || 'Marmitas & Refeições') : 'Marmitas & Refeições';
+        $('#prato-embalagem').value = prato ? Number(prato.embalagem || 0).toFixed(2) : '1.80';
+        $('#prato-descricao').value = prato ? (prato.descricao || '') : '';
+
+        $('#sim-taxa-app').value = prato ? prato.taxaApp : 27;
+        $('#sim-taxa-entrega').value = prato ? Number(prato.taxaEntrega || 0).toFixed(2) : '2.00';
+        $('#sim-margem').value = prato ? prato.margem : 35;
+        $('#sim-margem-range').value = prato ? prato.margem : 35;
+        $('#sim-preco-atual').value = prato && prato.precoAtual !== '' ? prato.precoAtual : '';
+
+        ingredientesEmEdicao = prato && Array.isArray(prato.ingredientes) && prato.ingredientes.length > 0
+          ? prato.ingredientes.map((i) => ({ ...i }))
+          : [{ nome: '', precoEmb: '', pesoEmb: 1000, unid: 'g', qtdUsada: '' }];
+
+        atualizarChipsTaxa(Number($('#sim-taxa-app').value));
+        renderIngredientes();
+        recalcularSimuladorAoVivo();
+      }
+
+      function renderIngredientes() {
+        const container = $('#ingredientes-lista');
+        if (!ingredientesEmEdicao.length) {
+          ingredientesEmEdicao.push({ nome: '', precoEmb: '', pesoEmb: 1000, unid: 'g', qtdUsada: '' });
+        }
+
+        container.innerHTML = ingredientesEmEdicao
+          .map((ing, idx) => {
+            const custo = calcularCustoIngrediente(ing);
+            return `
+              <div class="ing-row" data-ing-idx="${idx}">
+                <div class="ing-name-col">
+                  <input type="text" class="form-input" data-field="nome" value="${escapeHtml(ing.nome)}" placeholder="Ex: Peito de frango" />
+                </div>
+                <div>
+                  <input type="number" class="form-input mono" data-field="precoEmb" step="0.01" min="0" value="${escapeHtml(ing.precoEmb)}" placeholder="R$ Emb." />
+                </div>
+                <div>
+                  <input type="number" class="form-input mono" data-field="pesoEmb" step="1" min="0.01" value="${escapeHtml(ing.pesoEmb)}" placeholder="1000" />
+                </div>
+                <div>
+                  <select class="form-select" data-field="unid">
+                    <option value="g" ${ing.unid === 'g' ? 'selected' : ''}>g</option>
+                    <option value="ml" ${ing.unid === 'ml' ? 'selected' : ''}>ml</option>
+                    <option value="un" ${ing.unid === 'un' ? 'selected' : ''}>un</option>
+                  </select>
+                </div>
+                <div>
+                  <input type="number" class="form-input mono" data-field="qtdUsada" step="0.1" min="0" value="${escapeHtml(ing.qtdUsada)}" placeholder="Qtd usada" />
+                </div>
+                <div class="ing-cost-pill" data-ing-cost="${idx}">${formatBRL(custo)}</div>
+                <div>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-ing="${idx}" title="Remover ingrediente" style="padding:7px 10px;">✕</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function lerPratoDoEditor() {
+        return {
+          id: $('#prato-id').value || uid(),
+          emoji: $('#prato-emoji').value || '🍱',
+          nome: $('#prato-nome').value.trim(),
+          categoria: $('#prato-categoria').value || 'Marmitas & Refeições',
+          descricao: $('#prato-descricao').value.trim(),
+          embalagem: parseNum($('#prato-embalagem').value, 0),
+          taxaApp: parseNum($('#sim-taxa-app').value, 0),
+          taxaEntrega: parseNum($('#sim-taxa-entrega').value, 0),
+          margem: parseNum($('#sim-margem').value, 0),
+          precoAtual: $('#sim-preco-atual').value.trim(),
+          incluirNoCardapio: true,
+          ingredientes: ingredientesEmEdicao.map((i) => ({
+            nome: String(i.nome || '').trim(),
+            precoEmb: parseNum(i.precoEmb, 0),
+            pesoEmb: parseNum(i.pesoEmb, 0),
+            unid: i.unid || 'g',
+            qtdUsada: parseNum(i.qtdUsada, 0)
+          }))
+        };
+      }
+
+      function recalcularSimuladorAoVivo() {
+        const prato = lerPratoDoEditor();
+        const calc = calcularPrato(prato);
+
+        // Atualiza custo por linha sem perder foco dos inputs
+        ingredientesEmEdicao.forEach((ing, idx) => {
+          const el = document.querySelector(`[data-ing-cost="${idx}"]`);
+          if (el) el.textContent = formatBRL(calcularCustoIngrediente(ing));
+        });
+
+        $('#resumo-custo-ing').textContent = formatBRL(calc.custoIngredientes);
+        $('#resumo-custo-emb').textContent = formatBRL(calc.custoEmbalagem);
+        $('#resumo-custo-total').textContent = formatBRL(calc.custoTotal);
+
+        $('#sim-margem-label').textContent = `${calc.margemPct.toFixed(0)}%`;
+        $('#out-taxa-badge').textContent = `${calc.taxaAppPct.toFixed(1).replace('.0', '')}% taxa`;
+
+        // WhatsApp
+        $('#out-preco-whats').textContent = formatBRL(calc.precoWhats);
+        $('#out-lucro-whats').textContent = formatBRL(calc.lucroWhats);
+        $('#out-custo-whats').textContent = formatBRL(calc.custoTotal);
+        $('#out-margem-whats').textContent = `${calc.margemRealWhats.toFixed(1)}%`;
+
+        // iFood
+        if (calc.inviavelIfood) {
+          $('#out-preco-ifood').textContent = 'Inviável!';
+          $('#out-lucro-ifood').textContent = 'R$ 0,00';
+          $('#out-comissao-ifood').textContent = 'Taxa + Margem ≥ 98%';
+          $('#out-diff-ifood').textContent = 'Ajuste a margem';
+          $('#dica-economia').textContent = 'R$ 0,00';
+        } else {
+          $('#out-preco-ifood').textContent = formatBRL(calc.precoIfood);
+          $('#out-lucro-ifood').textContent = formatBRL(calc.lucroIfood);
+          $('#out-comissao-ifood').textContent = `-${formatBRL(calc.comissaoIfood)}`;
+          $('#out-diff-ifood').textContent = `+${formatBRL(calc.diferencaCanais)}`;
+          $('#dica-economia').textContent = formatBRL(calc.diferencaCanais);
+        }
+
+        // Alerta Vermelho de Prejuízo
+        const alertaBox = $('#sim-alerta-box');
+        if (calc.inviavelIfood) {
+          alertaBox.className = 'loss-alert';
+          alertaBox.innerHTML = `
+            <strong>🚨 ALERTA: Taxa do App (${calc.taxaAppPct}%) + Margem (${calc.margemPct}%) ultrapassa 98%!</strong><br />
+            <span style="font-size:0.86rem;">Reduza a margem desejada ou a taxa do aplicativo para conseguir calcular um preço viável no iFood.</span>
+          `;
+        } else if (calc.temPrecoAtual) {
+          const prejuizoIfood = calc.lucroAtualIfood <= 0;
+          const prejuizoWhats = calc.lucroAtualWhats <= 0;
+
+          if (prejuizoIfood || prejuizoWhats) {
+            alertaBox.className = 'loss-alert';
+            let linhas = `<strong>🚨 ALERTA VERMELHO: SEU PREÇO ATUAL (${formatBRL(calc.precoAtual)}) DÁ PREJUÍZO!</strong><br />`;
+            if (prejuizoWhats) {
+              linhas += `<div style="margin-top:6px; font-size:0.86rem;">• No <strong>WhatsApp</strong>: você perde <strong class="mono">${formatBRL(Math.abs(calc.lucroAtualWhats))}</strong> por pedido (custo real é ${formatBRL(calc.custoTotal)}).</div>`;
+            } else {
+              linhas += `<div style="margin-top:6px; font-size:0.86rem;">• No <strong>WhatsApp</strong>: lucra <span class="mono">${formatBRL(calc.lucroAtualWhats)}</span> por pedido.</div>`;
+            }
+            if (prejuizoIfood) {
+              linhas += `<div style="margin-top:4px; font-size:0.86rem;">• No <strong>iFood/99Food (${calc.taxaAppPct}%)</strong>: você toma <strong class="mono">${formatBRL(Math.abs(calc.lucroAtualIfood))} de PREJUÍZO</strong> a cada venda! Preço mínimo só para empatar: <strong class="mono">${formatBRL(calc.pontoEquilibrioIfood)}</strong>.</div>`;
+            }
+            alertaBox.innerHTML = linhas;
+          } else {
+            alertaBox.className = 'profit-ok-box';
+            alertaBox.innerHTML = `
+              <strong>✅ Preço Atual (${formatBRL(calc.precoAtual)}) dá lucro nos dois canais!</strong><br />
+              <span>Lucro atual no WhatsApp: <strong class="mono text-emerald">${formatBRL(calc.lucroAtualWhats)}</strong> • Lucro atual no iFood: <strong class="mono text-gold">${formatBRL(calc.lucroAtualIfood)}</strong></span>
+            `;
+          }
+        } else {
+          alertaBox.className = 'hidden';
+          alertaBox.innerHTML = '';
+        }
+      }
+
+      function atualizarChipsTaxa(valorTaxa) {
+        $$('.preset-chip[data-taxa]').forEach((chip) => {
+          chip.classList.toggle('active', Number(chip.dataset.taxa) === Number(valorTaxa));
+        });
+      }
+
+      // ================================================================
+      // RENDERIZAÇÃO DE KPIS, LISTA DE PRATOS E CARDÁPIO
+      // ================================================================
+      function renderKPIs() {
+        const total = state.pratos.length;
+        let somaLucroWhats = 0;
+        let somaLucroIfood = 0;
+        let alertas = 0;
+
+        state.pratos.forEach((p) => {
+          const c = calcularPrato(p);
+          somaLucroWhats += c.lucroWhats;
+          somaLucroIfood += c.lucroIfood;
+          if (c.emPrejuizo) alertas++;
+        });
+
+        $('#kpi-total-pratos').textContent = String(total);
+        $('#tab-count-pratos').textContent = String(total);
+        $('#kpi-lucro-whats').textContent = formatBRL(total ? somaLucroWhats / total : 0);
+        $('#kpi-lucro-ifood').textContent = formatBRL(total ? somaLucroIfood / total : 0);
+
+        const alertEl = $('#kpi-alertas');
+        alertEl.textContent = String(alertas);
+        alertEl.className = `kpi-value mono ${alertas > 0 ? 'text-danger' : 'text-emerald'}`;
+      }
+
+      function renderListaPratos() {
+        const grid = $('#pratos-grid');
+        const busca = ($('#busca-pratos').value || '').trim().toLowerCase();
+
+        const filtrados = state.pratos.filter((p) => {
+          if (!busca) return true;
+          return (
+            String(p.nome || '').toLowerCase().includes(busca) ||
+            String(p.categoria || '').toLowerCase().includes(busca) ||
+            String(p.descricao || '').toLowerCase().includes(busca)
+          );
+        });
+
+        if (!filtrados.length) {
+          grid.innerHTML = `
+            <div class="card" style="grid-column:1/-1; text-align:center; padding:36px;">
+              <p style="color:var(--text-secondary); margin-bottom:14px;">Nenhum prato encontrado.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-empty-new">➕ Criar Primeiro Prato</button>
+            </div>
+          `;
+          $('#btn-empty-new')?.addEventListener('click', () => {
+            carregarPratoNoEditor(null);
+            trocarAba('tab-ficha');
+          });
+          return;
+        }
+
+        grid.innerHTML = filtrados
+          .map((p) => {
+            const c = calcularPrato(p);
+            const safeId = escapeHtml(p.id);
+            const statusBadge = c.emPrejuizo
+              ? '<span class="badge badge-danger" style="font-size:0.72rem; padding:3px 9px;">🚨 Prejuízo no preço atual</span>'
+              : `<span class="badge badge-emerald" style="font-size:0.72rem; padding:3px 9px;">✅ Margem ${c.margemPct}%</span>`;
+
+            return `
+              <article class="dish-card ${c.emPrejuizo ? 'has-loss' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                  <div>
+                    <span class="badge badge-neutral" style="font-size:0.7rem; padding:3px 8px;">${escapeHtml(p.categoria)}</span>
+                    <h3 style="font-size:1.05rem; margin-top:8px;">${escapeHtml(p.emoji || '🍱')} ${escapeHtml(p.nome)}</h3>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                ${p.descricao ? `<p style="font-size:0.82rem; color:var(--text-secondary);">${escapeHtml(p.descricao)}</p>` : ''}
+
+                <div class="dish-metrics">
+                  <div class="dish-metric-item">
+                    <div class="dish-metric-label">Custo Real</div>
+                    <div class="dish-metric-val">${formatBRL(c.custoTotal)}</div>
+                  </div>
+                  <div class="dish-metric-item">
+                    <div class="dish-metric-label">WhatsApp</div>
+                    <div class="dish-metric-val text-emerald">${formatBRL(c.precoWhats)}</div>
+                    <div style="font-size:0.68rem; color:#34D399;">+${formatBRL(c.lucroWhats)}</div>
+                  </div>
+                  <div class="dish-metric-item">
+                    <div class="dish-metric-label">iFood (${c.taxaAppPct}%)</div>
+                    <div class="dish-metric-val text-gold">${c.inviavelIfood ? 'Inviável' : formatBRL(c.precoIfood)}</div>
+                    <div style="font-size:0.68rem; color:#FBBF24;">+${formatBRL(c.lucroIfood)}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-top:auto;">
+                  <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-edit-prato="${safeId}">✏️ Editar</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-dup-prato="${safeId}" title="Duplicar prato">📄</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-prato="${safeId}" title="Excluir prato">🗑️</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // ================================================================
+      // GERADOR DE CARDÁPIO WHATSAPP + IMPRESSÃO PDF (ABA 3)
+      // ================================================================
+      function preencherCamposLoja() {
+        $('#loja-nome').value = state.loja.nome || '';
+        $('#loja-pix').value = state.loja.pix || '';
+        $('#loja-whatsapp').value = state.loja.whatsapp || '';
+        $('#loja-horario').value = state.loja.horario || '';
+        $('#loja-frete').value = state.loja.frete || '';
+        $('#cardapio-tabela-preco').value = state.loja.tabelaPreco || 'whatsapp';
+      }
+
+      function renderSelecaoCardapio() {
+        const list = $('#cardapio-selecao-pratos');
+        if (!state.pratos.length) {
+          list.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted);">Salve pelo menos 1 prato na Ficha Técnica para montar o cardápio.</div>';
+          return;
+        }
+
+        list.innerHTML = state.pratos
+          .map((p) => {
+            const c = calcularPrato(p);
+            const checked = p.incluirNoCardapio !== false;
+            return `
+              <label class="menu-check-item">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <input type="checkbox" data-toggle-menu="${escapeHtml(p.id)}" ${checked ? 'checked' : ''} />
+                  <div>
+                    <div style="font-size:0.88rem; font-weight:600;">${escapeHtml(p.emoji || '🍱')} ${escapeHtml(p.nome)}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(p.categoria)}</div>
+                  </div>
+                </div>
+                <span class="mono text-emerald" style="font-size:0.85rem; font-weight:700;">${formatBRL(c.precoWhats)}</span>
+              </label>
+            `;
+          })
+          .join('');
+      }
+
+      function gerarTextoCardapioWhatsApp() {
+        const loja = state.loja;
+        const nomeLoja = (loja.nome || 'NOSSO DELIVERY').trim().toUpperCase();
+        const tabela = loja.tabelaPreco || 'whatsapp';
+        const ativos = state.pratos.filter((p) => p.incluirNoCardapio !== false);
+
+        const linhas = [];
+        linhas.push(`🍽️ *CARDÁPIO — ${nomeLoja}* 🍽️`);
+        if (loja.horario) linhas.push(`🕒 ${loja.horario}`);
+        if (loja.frete) linhas.push(`🛵 ${loja.frete}`);
+        linhas.push('━━━━━━━━━━━━━━━━━━━━━━');
+
+        if (!ativos.length) {
+          linhas.push('Nenhum prato selecionado ainda. Marque os pratos ao lado!');
+        } else {
+          // Agrupa por categoria
+          const porCat = {};
+          ativos.forEach((p) => {
+            const cat = p.categoria || 'Cardápio';
+            if (!porCat[cat]) porCat[cat] = [];
+            porCat[cat].push(p);
+          });
+
+          Object.keys(porCat).forEach((cat) => {
+            linhas.push('');
+            linhas.push(`📌 *${cat.toUpperCase()}*`);
+            porCat[cat].forEach((p) => {
+              const c = calcularPrato(p);
+              let precoStr = formatBRL(c.precoWhats);
+              if (tabela === 'ifood' && !c.inviavelIfood) {
+                precoStr = formatBRL(c.precoIfood);
+              } else if (tabela === 'ambos' && !c.inviavelIfood) {
+                precoStr = `${formatBRL(c.precoWhats)} _(no app: ${formatBRL(c.precoIfood)})_`;
+              }
+              linhas.push(`${p.emoji || '🍽️'} *${p.nome}* — *${precoStr}*`);
+              if (p.descricao) {
+                linhas.push(`   _${p.descricao}_`);
+              }
+            });
+          });
+        }
+
+        linhas.push('');
+        linhas.push('━━━━━━━━━━━━━━━━━━━━━━');
+        linhas.push('⚡ *PEDIDO RÁPIDO NO PIX:*');
+        if (loja.pix) linhas.push(`🔑 Chave PIX: \`${loja.pix}\``);
+        if (loja.whatsapp) linhas.push(`📲 WhatsApp: ${loja.whatsapp}`);
+        linhas.push('👉 Responda com os itens desejados + seu endereço para agilizar sua entrega!');
+
+        return linhas.join('\n');
+      }
+
+      function atualizarPreviewCardapio() {
+        $('#whatsapp-preview-box').textContent = gerarTextoCardapioWhatsApp();
+      }
+
+      function prepararImpressaoPDF() {
+        const loja = state.loja;
+        const tabela = loja.tabelaPreco || 'whatsapp';
+        const ativos = state.pratos.filter((p) => p.incluirNoCardapio !== false);
+
+        const porCat = {};
+        ativos.forEach((p) => {
+          const cat = p.categoria || 'Cardápio';
+          if (!porCat[cat]) porCat[cat] = [];
+          porCat[cat].push(p);
+        });
+
+        let secoesHtml = '';
+        if (!ativos.length) {
+          secoesHtml = '<p style="text-align:center; padding:24px; color:#64748B;">Nenhum prato selecionado para impressão.</p>';
+        } else {
+          Object.keys(porCat).forEach((cat) => {
+            secoesHtml += `<div class="pm-cat">${escapeHtml(cat)}</div>`;
+            porCat[cat].forEach((p) => {
+              const c = calcularPrato(p);
+              const valorExibido = tabela === 'ifood' && !c.inviavelIfood ? c.precoIfood : c.precoWhats;
+              secoesHtml += `
+                <div class="pm-item">
+                  <div>
+                    <div class="pm-item-name">${escapeHtml(p.emoji || '🍽️')} ${escapeHtml(p.nome)}</div>
+                    ${p.descricao ? `<div class="pm-item-desc">${escapeHtml(p.descricao)}</div>` : ''}
+                  </div>
+                  <div class="pm-item-price">${formatBRL(valorExibido)}</div>
+                </div>
+              `;
+            });
+          });
+        }
+
+        $('#print-menu-area').innerHTML = `
+          <div class="pm-header">
+            <div class="pm-title">${escapeHtml(loja.nome || 'Cardápio Delivery')}</div>
+            <div class="pm-sub">
+              ${loja.horario ? `🕒 ${escapeHtml(loja.horario)}` : ''}
+              ${loja.horario && loja.frete ? ' &nbsp;•&nbsp; ' : ''}
+              ${loja.frete ? `🛵 ${escapeHtml(loja.frete)}` : ''}
+            </div>
+          </div>
+          ${secoesHtml}
+          <div class="pm-footer">
+            <div><strong>📲 Peça pelo WhatsApp:</strong> ${escapeHtml(loja.whatsapp || 'Informe seu WhatsApp')}</div>
+            <div><strong>⚡ Pague na hora via PIX:</strong> ${escapeHtml(loja.pix || 'Informe sua Chave PIX')}</div>
+          </div>
+        `;
+      }
+
+      // ================================================================
+      // ABAS & EVENTOS
+      // ================================================================
+      function trocarAba(tabId) {
+        $$('.delivery-tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        $$('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== tabId);
+        });
+        if (tabId === 'tab-cardapio') {
+          renderSelecaoCardapio();
+          atualizarPreviewCardapio();
+        }
+        if (tabId === 'tab-pratos') {
+          renderListaPratos();
+        }
+      }
+
+      function atualizarTudo() {
+        salvarEstado();
+        renderKPIs();
+        renderListaPratos();
+        renderSelecaoCardapio();
+        atualizarPreviewCardapio();
+      }
+
+      // Listeners das Abas
+      $$('.delivery-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => trocarAba(btn.dataset.tab));
+      });
+
+      // Listeners de Ingredientes (delegação)
+      $('#ingredientes-lista').addEventListener('input', (e) => {
+        const row = e.target.closest('[data-ing-idx]');
+        if (!row) return;
+        const idx = Number(row.dataset.ingIdx);
+        const field = e.target.dataset.field;
+        if (!field || !ingredientesEmEdicao[idx]) return;
+        ingredientesEmEdicao[idx][field] = e.target.value;
+        recalcularSimuladorAoVivo();
+      });
+
+      $('#ingredientes-lista').addEventListener('change', (e) => {
+        const row = e.target.closest('[data-ing-idx]');
+        if (!row) return;
+        const idx = Number(row.dataset.ingIdx);
+        const field = e.target.dataset.field;
+        if (!field || !ingredientesEmEdicao[idx]) return;
+        ingredientesEmEdicao[idx][field] = e.target.value;
+        recalcularSimuladorAoVivo();
+      });
+
+      $('#ingredientes-lista').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-ing]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.delIng);
+        if (ingredientesEmEdicao.length <= 1) {
+          ingredientesEmEdicao = [{ nome: '', precoEmb: '', pesoEmb: 1000, unid: 'g', qtdUsada: '' }];
+        } else {
+          ingredientesEmEdicao.splice(idx, 1);
+        }
+        renderIngredientes();
+        recalcularSimuladorAoVivo();
+      });
+
+      $('#btn-add-ingrediente').addEventListener('click', () => {
+        ingredientesEmEdicao.push({ nome: '', precoEmb: '', pesoEmb: 1000, unid: 'g', qtdUsada: '' });
+        renderIngredientes();
+        recalcularSimuladorAoVivo();
+      });
+
+      // Listeners do Simulador
+      ['#prato-embalagem', '#sim-taxa-app', '#sim-taxa-entrega', '#sim-preco-atual'].forEach((sel) => {
+        $(sel).addEventListener('input', () => {
+          if (sel === '#sim-taxa-app') atualizarChipsTaxa(Number($('#sim-taxa-app').value));
+          recalcularSimuladorAoVivo();
+        });
+      });
+
+      $('#sim-margem-range').addEventListener('input', (e) => {
+        $('#sim-margem').value = e.target.value;
+        recalcularSimuladorAoVivo();
+      });
+
+      $('#sim-margem').addEventListener('input', (e) => {
+        const val = Math.min(Math.max(Number(e.target.value) || 0, 1), 85);
+        $('#sim-margem-range').value = val;
+        recalcularSimuladorAoVivo();
+      });
+
+      $$('.preset-chip[data-taxa]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          $('#sim-taxa-app').value = chip.dataset.taxa;
+          atualizarChipsTaxa(Number(chip.dataset.taxa));
+          recalcularSimuladorAoVivo();
+        });
+      });
+
+      $('#btn-novo-prato').addEventListener('click', () => {
+        carregarPratoNoEditor(null);
+        $('#prato-nome').focus();
+        showToast('Formulário pronto para um novo prato!', 'success');
+      });
+
+      $('#btn-ir-novo-prato').addEventListener('click', () => {
+        carregarPratoNoEditor(null);
+        trocarAba('tab-ficha');
+        $('#prato-nome').focus();
+      });
+
+      $('#btn-salvar-prato').addEventListener('click', () => {
+        const prato = lerPratoDoEditor();
+        if (!prato.nome) {
+          showToast('Informe o nome do prato antes de salvar.', 'error');
+          $('#prato-nome').focus();
+          return;
+        }
+
+        const idx = state.pratos.findIndex((p) => p.id === prato.id);
+        if (idx >= 0) {
+          prato.incluirNoCardapio = state.pratos[idx].incluirNoCardapio !== false;
+          state.pratos[idx] = prato;
+          showToast(`Prato "${prato.nome}" atualizado com sucesso!`, 'success');
+        } else {
+          state.pratos.unshift(prato);
+          $('#prato-id').value = prato.id;
+          $('#editor-titulo').textContent = 'Editando Ficha Técnica';
+          showToast(`Prato "${prato.nome}" salvo no seu cardápio!`, 'success');
+        }
+
+        atualizarTudo();
+      });
+
+      // Listeners Aba 2 (Meus Pratos)
+      $('#busca-pratos').addEventListener('input', renderListaPratos);
+
+      $('#pratos-grid').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-prato]');
+        if (editBtn) {
+          const prato = state.pratos.find((p) => p.id === editBtn.dataset.editPrato);
+          if (prato) {
+            carregarPratoNoEditor(prato);
+            trocarAba('tab-ficha');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        const dupBtn = e.target.closest('[data-dup-prato]');
+        if (dupBtn) {
+          const prato = state.pratos.find((p) => p.id === dupBtn.dataset.dupPrato);
+          if (prato) {
+            const copia = JSON.parse(JSON.stringify(prato));
+            copia.id = uid();
+            copia.nome = `${prato.nome} (Cópia)`;
+            state.pratos.unshift(copia);
+            atualizarTudo();
+            showToast('Prato duplicado!', 'success');
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-del-prato]');
+        if (delBtn) {
+          const id = delBtn.dataset.delPrato;
+          const prato = state.pratos.find((p) => p.id === id);
+          if (!prato) return;
+          if (!window.confirm(`Deseja excluir o prato "${prato.nome}"?`)) return;
+          state.pratos = state.pratos.filter((p) => p.id !== id);
+          if ($('#prato-id').value === id) {
+            carregarPratoNoEditor(state.pratos[0] || null);
+          }
+          atualizarTudo();
+          showToast('Prato removido do cardápio.', 'gold');
+        }
+      });
+
+      // Listeners Aba 3 (Cardápio WhatsApp & PDF)
+      ['#loja-nome', '#loja-pix', '#loja-whatsapp', '#loja-horario', '#loja-frete', '#cardapio-tabela-preco'].forEach((sel) => {
+        $(sel).addEventListener('input', () => {
+          state.loja.nome = $('#loja-nome').value;
+          state.loja.pix = $('#loja-pix').value;
+          state.loja.whatsapp = $('#loja-whatsapp').value;
+          state.loja.horario = $('#loja-horario').value;
+          state.loja.frete = $('#loja-frete').value;
+          state.loja.tabelaPreco = $('#cardapio-tabela-preco').value;
+          salvarEstado();
+          atualizarPreviewCardapio();
+        });
+      });
+
+      $('#cardapio-selecao-pratos').addEventListener('change', (e) => {
+        const chk = e.target.closest('[data-toggle-menu]');
+        if (!chk) return;
+        const prato = state.pratos.find((p) => p.id === chk.dataset.toggleMenu);
+        if (prato) {
+          prato.incluirNoCardapio = chk.checked;
+          salvarEstado();
+          atualizarPreviewCardapio();
+        }
+      });
+
+      $('#btn-copiar-cardapio').addEventListener('click', async () => {
+        const texto = gerarTextoCardapioWhatsApp();
+        try {
+          await copiarTexto(texto);
+          const btn = $('#btn-copiar-cardapio');
+          const orig = btn.textContent;
+          btn.textContent = '✅ Cardápio Copiado!';
+          showToast('Cardápio copiado! Agora é só colar no WhatsApp e vender.', 'success');
+          setTimeout(() => { btn.textContent = orig; }, 2400);
+        } catch {
+          showToast('Não foi possível copiar automaticamente.', 'error');
+        }
+      });
+
+      $('#btn-imprimir-pdf').addEventListener('click', () => {
+        prepararImpressaoPDF();
+        window.print();
+      });
+
+      // ================================================================
+      // VALIDAÇÃO DE ACESSO VIA API (/api/app/validar?token=...)
+      // ================================================================
+      async function validarAcesso() {
+        const badge = $('#user-access-badge');
+        const banner = $('#delivery-demo-banner');
+        const navUnlock = $('#btn-nav-unlock');
+
+        if (!TOKEN || TOKEN.toUpperCase() === 'DEMO') {
+          modoDemo = true;
+          badge.textContent = '👀 Modo Demonstração';
+          badge.className = 'badge badge-gold';
+          banner.classList.remove('hidden');
+          navUnlock.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/app/validar?token=${encodeURIComponent(TOKEN)}`);
+          if (res.ok) {
+            const info = await res.json();
+            const isDemo = Boolean(
+              info.demo ||
+              info.modoDemo ||
+              String(info.modo || '').toUpperCase() === 'DEMO' ||
+              info.valido === false
+            );
+            modoDemo = isDemo;
+            if (modoDemo) {
+              badge.textContent = '👀 Modo Demonstração';
+              badge.className = 'badge badge-gold';
+              banner.classList.remove('hidden');
+              navUnlock.classList.remove('hidden');
+            } else {
+              badge.textContent = `✅ Acesso Vitalício — ${info.nome || 'Cliente'}`;
+              badge.className = 'badge badge-emerald';
+              banner.classList.add('hidden');
+              navUnlock.classList.add('hidden');
+            }
+          } else {
+            modoDemo = true;
+            badge.textContent = '👀 Modo Demonstração';
+            badge.className = 'badge badge-gold';
+            banner.classList.remove('hidden');
+            navUnlock.classList.remove('hidden');
+          }
+        } catch {
+          modoDemo = true;
+          badge.textContent = '👀 Modo Demonstração';
+          badge.className = 'badge badge-gold';
+          banner.classList.remove('hidden');
+          navUnlock.classList.remove('hidden');
+        }
+      }
+
+      // ================================================================
+      // CHECKOUT PIX TRANSPARENTE (POST /api/checkout { produto: 'delivery' })
+      // ================================================================
+      function openCheckoutModal() {
+        $('#checkout-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCheckoutModal() {
+        $('#checkout-modal').classList.remove('active');
+        document.body.style.overflow = '';
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+          pollingTimer = null;
+        }
+      }
+
+      function exibirTelaPix(dados) {
+        const id = dados.id || dados.pedidoId || dados.pedido?.id || 'DELIVERY';
+        const valor = Number(dados.valor || dados.total || dados.pedido?.valor || PRECO_PRODUTO);
+        const chave = dados.chavePix || dados.chave_pix || dados.pixKey || CHAVE_PIX_OFICIAL;
+        const copiaECola =
+          dados.pixCopiaECola ||
+          dados.pix_copia_e_cola ||
+          dados.brcode ||
+          dados.codigoPix ||
+          dados.payloadPix ||
+          dados.pix?.copiaECola ||
+          gerarPayloadPixFallback(chave, valor, id);
+
+        pedidoAtual = { id, valor, chave, copiaECola };
+
+        $('#pix-valor-exato').textContent = formatBRL(valor);
+        $('#pix-pedido-id').textContent = `#${id}`;
+        $('#pix-chave-texto').textContent = chave;
+        $('#pix-copia-cola').textContent = copiaECola;
+        $('#pix-status-msg').textContent = 'Assim que pagar o PIX, clique no botão acima para confirmar e desbloquear.';
+
+        const qrImg = $('#pix-qr-img');
+        const qrFallback = $('#pix-qr-fallback');
+        qrFallback.classList.add('hidden');
+        qrImg.classList.remove('hidden');
+        qrImg.onerror = () => {
+          qrImg.classList.add('hidden');
+          qrFallback.classList.remove('hidden');
+        };
+        qrImg.src = `/api/qr?data=${encodeURIComponent(copiaECola)}`;
+
+        $('#checkout-step-form').classList.add('hidden');
+        $('#checkout-step-pix').classList.remove('hidden');
+      }
+
+      async function verificarLiberacaoPix(silencioso = false) {
+        if (!pedidoAtual || !pedidoAtual.id) return;
+        const btn = $('#btn-verificar-pix');
+        const statusEl = $('#pix-status-msg');
+
+        if (!silencioso) {
+          btn.disabled = true;
+          btn.textContent = '⏳ Verificando pagamento...';
+        }
+
+        try {
+          const res = await fetch(`/api/pedidos/${encodeURIComponent(pedidoAtual.id)}`);
+          if (!res.ok) throw new Error('Falha ao consultar pedido');
+          const data = await res.json();
+          const pedido = data.pedido || data;
+          const status = String(pedido.status || '').toLowerCase();
+          const token = pedido.tokenAcesso || pedido.token || data.tokenAcesso || data.token;
+          const pago = ['pago', 'confirmado', 'aprovado', 'paid', 'confirmed'].includes(status) || pedido.pago === true;
+
+          if (pago && token) {
+            if (pollingTimer) {
+              clearInterval(pollingTimer);
+              pollingTimer = null;
+            }
+            statusEl.innerHTML = '<strong class="text-emerald">🎉 PIX Confirmado! Liberando seu acesso vitalício...</strong>';
+            showToast('Pagamento confirmado! Acesso vitalício liberado.', 'success');
+            setTimeout(() => {
+              window.location.href = `${window.location.pathname}?token=${encodeURIComponent(token)}`;
+            }, 1100);
+            return;
+          }
+
+          if (!silencioso) {
+            statusEl.innerHTML = '<span class="text-gold">⏳ Aguardando confirmação do PIX.</span> Assim que compensar, seu acesso libera automaticamente.';
+            showToast('Aguardando confirmação do PIX...', 'gold');
+            if (!pollingTimer) {
+              pollingTimer = setInterval(() => verificarLiberacaoPix(true), 6000);
+            }
+          }
+        } catch {
+          if (!silencioso) {
+            statusEl.innerHTML = '<span class="text-danger">Não foi possível consultar agora. Tente novamente em instantes.</span>';
+          }
+        } finally {
+          if (!silencioso) {
+            btn.disabled = false;
+            btn.textContent = '✅ Já fiz o PIX — verificar liberação';
+          }
+        }
+      }
+
+      // Máscara de WhatsApp no checkout
+      $('#cliente-whatsapp').addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+        else if (v.length > 0) v = `(${v}`;
+        e.target.value = v;
+      });
+
+      $$('[data-open-checkout]').forEach((btn) => {
+        btn.addEventListener('click', openCheckoutModal);
+      });
+
+      $('#close-checkout').addEventListener('click', closeCheckoutModal);
+      $('#checkout-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'checkout-modal') closeCheckoutModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCheckoutModal();
+      });
+
+      $('#btn-voltar-form').addEventListener('click', () => {
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+          pollingTimer = null;
+        }
+        $('#checkout-step-pix').classList.add('hidden');
+        $('#checkout-step-form').classList.remove('hidden');
+      });
+
+      $('#btn-copiar-pix').addEventListener('click', async () => {
+        if (!pedidoAtual) return;
+        try {
+          await copiarTexto(pedidoAtual.copiaECola);
+          const btn = $('#btn-copiar-pix');
+          btn.textContent = '✅ Código PIX Copiado!';
+          showToast('Código PIX Copia-e-Cola copiado!', 'success');
+          setTimeout(() => { btn.textContent = '📋 Copiar Código PIX Copia-e-Cola'; }, 2400);
+        } catch {
+          showToast('Selecione e copie o código manualmente.', 'error');
+        }
+      });
+
+      $('#btn-copiar-chave').addEventListener('click', async () => {
+        const chave = $('#pix-chave-texto').textContent || CHAVE_PIX_OFICIAL;
+        try {
+          await copiarTexto(chave);
+          showToast('Chave PIX copiada!', 'success');
+        } catch {
+          showToast('Não foi possível copiar a chave.', 'error');
+        }
+      });
+
+      $('#btn-verificar-pix').addEventListener('click', () => verificarLiberacaoPix(false));
+
+      $('#checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nome = $('#cliente-nome').value.trim();
+        const email = $('#cliente-email').value.trim();
+        const whatsapp = $('#cliente-whatsapp').value.trim();
+
+        if (!nome || !email || whatsapp.replace(/\D/g, '').length < 10) {
+          showToast('Preencha nome, e-mail e WhatsApp válido.', 'error');
+          return;
+        }
+
+        const btn = $('#btn-gerar-pix');
+        btn.disabled = true;
+        btn.textContent = '⏳ Gerando QR Code PIX...';
+
+        try {
+          const res = await fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nome, email, whatsapp, produto: 'delivery' })
+          });
+
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.erro || data.error || 'Erro ao gerar checkout PIX.');
+          }
+
+          exibirTelaPix(data);
+          showToast('QR Code PIX de R$ 19,90 gerado!', 'success');
+        } catch (err) {
+          // Fallback local caso a API não esteja disponível no preview offline
+          exibirTelaPix({
+            id: 'DLV-' + Date.now().toString(36).toUpperCase(),
+            valor: PRECO_PRODUTO,
+            chavePix: CHAVE_PIX_OFICIAL
+          });
+          showToast('QR Code PIX gerado para pagamento imediato!', 'gold');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔒 Gerar QR Code PIX de R$ 19,90';
+        }
+      });
+
+      // ================================================================
+      // INICIALIZAÇÃO
+      // ================================================================
+      preencherCamposLoja();
+      carregarPratoNoEditor(state.pratos[0] || null);
+      renderKPIs();
+      renderListaPratos();
+      renderSelecaoCardapio();
+      atualizarPreviewCardapio();
+      validarAcesso();
+    })();
+  </script>
+</body>
+</html>
