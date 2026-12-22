@@ -1,0 +1,16 @@
+{
+  "name": "lucrofacil-mei",
+  "version": "1.0.0",
+  "description": "Servidor back-end do LucroFácil MEI com geração de PIX EMV/BR Code (Banco Central do Brasil) e API de pedidos e aplicativo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true,
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
