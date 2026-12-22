@@ -1481,11 +1481,25 @@ async function tratarApi(req, res, urlObj) {
         agenteId: 'TODOS',
         mensagem:
           mensagemCustom ||
-          'ORDEM GERAL DO CHEFE: Todos os 13 agentes em ritmo máximo de execução e vendas!',
+          `ORDEM GERAL DO CHEFE: Todos os ${db.empresa.agentes.length} agentes em ritmo máximo de execução e vendas!`,
         criadoEm: agora,
       };
     } else {
-      agenteAlvo = db.empresa.agentes.find((a) => a.id === agenteId);
+      const normId = (s) =>
+        String(s || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/^agente[-_]?/, '')
+          .replace(/^dev[-_]?/, '')
+          .replace(/[^a-z0-9]/g, '');
+      const alvoNorm = normId(agenteId);
+      agenteAlvo =
+        db.empresa.agentes.find((a) => a.id === agenteId) ||
+        db.empresa.agentes.find((a) => normId(a.id) === alvoNorm) ||
+        db.empresa.agentes.find(
+          (a) => normId(a.id).includes(alvoNorm) || alvoNorm.includes(normId(a.id))
+        );
       if (!agenteAlvo) {
         enviarJson(res, 404, { erro: 'Agente não encontrado.' });
         return;
