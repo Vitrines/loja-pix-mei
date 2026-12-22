@@ -8,30 +8,110 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sec-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .qr-wrapper {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .qr-wrapper img {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+    .copy-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .copy-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .totp-input {
+      letter-spacing: 0.35em;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .sec-steps {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .sec-steps code {
+      background: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+  </style>
 </head>
 <body class="landing-bg" style="min-height:100vh;">
 
   <!-- Tela de Login Admin -->
   <div id="admin-login-screen" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:420px;">
+    <div class="card" style="width:100%; max-width:440px;">
       <div class="brand" style="justify-content:center; margin-bottom:18px;">
         <span class="brand-icon">LF</span>
         <span>LucroFácil <span class="accent">ADMIN</span></span>
       </div>
-      <div style="text-align:center; margin-bottom:22px;">
+      <div style="text-align:center; margin-bottom:20px;">
         <span class="badge badge-gold">👑 Painel do Chefe (Brandon)</span>
+        <div id="login-sec-badge-wrap" style="margin-top:10px;">
+          <span id="login-sec-badge" class="badge badge-neutral" style="font-size:0.76rem;">🛡️ Verificando proteção 2FA...</span>
+        </div>
         <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:10px;">
-          Digite a chave de administrador para gerenciar pedidos e liberar acessos PIX.
+          Acesso blindado com sessão HMAC-SHA256 e proteção anti-força bruta.
         </p>
       </div>
 
       <form id="admin-login-form">
         <div class="form-group">
-          <label class="form-label" for="admin-key-input">Senha de Acesso (x-admin-key)</label>
-          <input type="password" id="admin-key-input" class="form-input mono" placeholder="Digite a senha do Chefe" required />
+          <label class="form-label" for="admin-key-input">🔑 Senha do Chefe</label>
+          <input type="password" id="admin-key-input" class="form-input mono" placeholder="Digite a senha do Chefe" autocomplete="current-password" required />
         </div>
+
+        <div class="form-group hidden" id="admin-totp-group">
+          <label class="form-label" for="admin-totp-input" id="admin-totp-label">📱 Código 2FA (6 dígitos do Authenticator)</label>
+          <input
+            type="text"
+            id="admin-totp-input"
+            class="form-input mono totp-input"
+            placeholder="000000"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            autocomplete="one-time-code"
+          />
+          <small style="display:block; margin-top:5px; font-size:0.76rem; color:var(--text-muted);">
+            Abra o Google Authenticator ou Authy e digite o código de 6 dígitos.
+          </small>
+        </div>
+
         <button type="submit" id="btn-admin-entrar" class="btn btn-primary btn-block">
-          🔓 Acessar Painel Financeiro
+          🔓 Autenticar &amp; Acessar Painel
         </button>
       </form>
       <div id="login-error" class="text-danger hidden" style="margin-top:12px; font-size:0.85rem; text-align:center;"></div>
@@ -47,7 +127,9 @@
           <span>Painel do <span class="accent">Chefe</span></span>
         </div>
         <div class="nav-actions">
+          <button type="button" id="btn-toggle-seguranca" class="btn btn-secondary btn-sm">🔐 Segurança &amp; 2FA</button>
           <button type="button" id="btn-refresh" class="btn btn-secondary btn-sm">🔄 Atualizar</button>
+          <a href="/empresa" class="btn btn-secondary btn-sm">🛰️ Sala de Guerra</a>
           <a href="/" class="btn btn-secondary btn-sm">Ver Página de Vendas</a>
           <button type="button" id="btn-logout" class="btn btn-danger btn-sm">Sair</button>
         </div>
@@ -58,7 +140,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
         <div>
           <span class="badge badge-emerald">🔑 Chave PIX Recebedora: brandon-rei@hotmail.com</span>
-          <h1 style="font-size:1.7rem; margin-top:8px;">Controle de Vendas & Liberação PIX</h1>
+          <h1 style="font-size:1.7rem; margin-top:8px;">Controle de Vendas &amp; Liberação PIX</h1>
         </div>
         <div class="pill-filters" style="margin-bottom:0;" id="admin-filtros">
           <button type="button" class="pill-btn active" data-filter="todos">Todos</button>
@@ -86,6 +168,101 @@
         </div>
       </div>
 
+      <!-- Central de Segurança & 2FA (Google Authenticator) -->
+      <section class="card" id="sec-center-card" style="margin-bottom:24px; border-color: rgba(16,185,129,0.32);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 style="font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+              🔐 Central de Segurança &amp; 2FA (Google Authenticator)
+            </h2>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">
+              Blindagem de nível bancário: TOTP RFC 6238, sessões assinadas HMAC-SHA256, Rate Limit anti-força bruta e HSTS.
+            </p>
+          </div>
+          <button type="button" id="btn-gerar-2fa" class="btn btn-primary btn-sm">
+            🛡️ Gerar Chave 2FA + QR Code + Senha Forte
+          </button>
+        </div>
+
+        <!-- Status Atual de Segurança -->
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <span id="status-senha-badge" class="badge badge-neutral">Verificando senha...</span>
+          <span id="status-2fa-badge" class="badge badge-neutral">Verificando 2FA...</span>
+          <span class="badge badge-emerald">✅ Anti-BruteForce (5 tentativas / 15min) + HSTS</span>
+        </div>
+
+        <!-- Área de Configuração 2FA Gerada -->
+        <div id="sec-setup-area" class="hidden" style="margin-top:18px; border-top:1px solid var(--border-subtle); padding-top:18px;">
+          <div class="sec-grid">
+            <!-- Coluna 1: QR Code -->
+            <div class="sec-box" style="text-align:center;">
+              <div style="font-weight:700; font-size:0.9rem; margin-bottom:10px;">
+                1. Escaneie no Google Authenticator / Authy
+              </div>
+              <div class="qr-wrapper">
+                <img id="sec-qr-img" src="" alt="QR Code 2FA TOTP" />
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:10px;">
+                Conta: <span class="mono">LucroFacil MEI Admin</span> • 6 dígitos / 30s
+              </div>
+            </div>
+
+            <!-- Coluna 2: Chaves para copiar + Teste -->
+            <div class="sec-box">
+              <div style="font-weight:700; font-size:0.9rem; margin-bottom:10px;">
+                2. Copie as Variáveis para o Render
+              </div>
+
+              <div class="form-group" style="margin-bottom:12px;">
+                <label class="form-label" for="sec-senha-forte" style="font-size:0.8rem;">ADMIN_KEY (Senha Forte Sugerida)</label>
+                <div class="copy-row">
+                  <input type="text" id="sec-senha-forte" class="form-input mono" readonly />
+                  <button type="button" id="btn-copy-senha-forte" class="btn btn-secondary btn-sm">📋 Copiar</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label" for="sec-base32" style="font-size:0.8rem;">ADMIN_TOTP_SECRET (Segredo Base32 2FA)</label>
+                <div class="copy-row">
+                  <input type="text" id="sec-base32" class="form-input mono" readonly />
+                  <button type="button" id="btn-copy-base32" class="btn btn-secondary btn-sm">📋 Copiar</button>
+                </div>
+              </div>
+
+              <div style="border-top:1px solid var(--border-subtle); padding-top:12px;">
+                <label class="form-label" for="sec-test-code" style="font-size:0.82rem;">
+                  3. Teste seu Authenticator agora (antes de salvar no Render)
+                </label>
+                <div class="copy-row">
+                  <input
+                    type="text"
+                    id="sec-test-code"
+                    class="form-input mono totp-input"
+                    placeholder="000000"
+                    inputmode="numeric"
+                    maxlength="6"
+                    style="font-size:1rem; letter-spacing:0.25em;"
+                  />
+                  <button type="button" id="btn-testar-2fa" class="btn btn-primary btn-sm">✅ Testar Código</button>
+                </div>
+                <div id="sec-test-result" style="margin-top:8px; font-size:0.82rem; font-weight:600;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passo a passo Render -->
+          <div class="sec-box" style="margin-top:14px; border-color: rgba(245,158,11,0.35);">
+            <div style="font-weight:700; font-size:0.9rem; color:#FBBF24;">
+              🚀 Como ativar em 2 cliques no Render (Produção):
+            </div>
+            <ol class="sec-steps">
+              <li>Acesse seu serviço no painel do <strong>Render</strong> e clique na aba <strong>Environment</strong>.</li>
+              <li>Adicione ou atualize <code>ADMIN_KEY</code> (com a Senha Forte acima) e <code>ADMIN_TOTP_SECRET</code> (com o Segredo Base32 acima) e clique em <strong>Save Changes</strong>. O Render reinicia automaticamente exigindo Senha + 2FA!</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <!-- Lista de Pedidos -->
       <div class="card">
         <h2 style="font-size:1.15rem; margin-bottom:16px;">Pedidos Registrados</h2>
@@ -105,7 +282,9 @@
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-      let adminKey = sessionStorage.getItem('lucrofacil_admin_key') || '';
+      let adminSession = sessionStorage.getItem('lucrofacil_admin_session') || '';
+      let authInfo = { twoFactorAtivo: false, senhaPadraoEmUso: true };
+      let secretGeradoAtual = '';
       let pedidosCache = [];
       let filtroAtual = 'todos';
 
@@ -162,6 +341,79 @@
           return new Date(iso).toLocaleString('pt-BR');
         } catch {
           return iso;
+        }
+      }
+
+      function headersAdmin(extra = {}) {
+        return {
+          'x-admin-session': adminSession,
+          ...extra,
+        };
+      }
+
+      function atualizarBadgesSeguranca() {
+        const loginBadge = $('#login-sec-badge');
+        const totpGroup = $('#admin-totp-group');
+        const totpInput = $('#admin-totp-input');
+        const statusSenha = $('#status-senha-badge');
+        const status2fa = $('#status-2fa-badge');
+
+        if (authInfo.twoFactorAtivo) {
+          if (loginBadge) {
+            loginBadge.className = 'badge badge-emerald';
+            loginBadge.textContent = '🛡️ 2FA TOTP Obrigatório Ativo';
+          }
+          if (totpGroup) totpGroup.classList.remove('hidden');
+          if (totpInput) totpInput.required = true;
+          if (status2fa) {
+            status2fa.className = 'badge badge-emerald';
+            status2fa.textContent = '🛡️ 2FA Google Authenticator: ATIVO';
+          }
+        } else {
+          if (loginBadge) {
+            loginBadge.className = 'badge badge-gold';
+            loginBadge.textContent = '⚠️ 2FA Desativado — Ative no Painel';
+          }
+          if (totpGroup) totpGroup.classList.add('hidden');
+          if (totpInput) totpInput.required = false;
+          if (status2fa) {
+            status2fa.className = 'badge badge-gold';
+            status2fa.textContent = '⚠️ 2FA Google Authenticator: DESATIVADO';
+          }
+        }
+
+        if (statusSenha) {
+          if (authInfo.senhaPadraoEmUso) {
+            statusSenha.className = 'badge badge-gold';
+            statusSenha.textContent = '⚠️ Senha Padrão em Uso — Configure ADMIN_KEY no Render';
+          } else {
+            statusSenha.className = 'badge badge-emerald';
+            statusSenha.textContent = '✅ Senha Forte Personalizada Ativa no Render';
+          }
+        }
+      }
+
+      async function carregarAuthInfo() {
+        try {
+          const res = await fetch('/api/admin/auth-info', { cache: 'no-store' });
+          if (res.ok) {
+            authInfo = await res.json();
+          }
+        } catch {
+          // Mantém padrão seguro
+        }
+        atualizarBadgesSeguranca();
+      }
+
+      function encerrarSessaoLocal(mensagemErro) {
+        sessionStorage.removeItem('lucrofacil_admin_session');
+        sessionStorage.removeItem('lucrofacil_admin_key');
+        adminSession = '';
+        $('#admin-panel').classList.add('hidden');
+        $('#admin-login-screen').classList.remove('hidden');
+        if (mensagemErro) {
+          $('#login-error').textContent = mensagemErro;
+          $('#login-error').classList.remove('hidden');
         }
       }
 
@@ -265,16 +517,17 @@
       async function carregarPedidos() {
         try {
           const res = await fetch('/api/admin/pedidos', {
-            headers: { 'x-admin-key': adminKey }
+            headers: headersAdmin()
           });
 
           if (res.status === 401 || res.status === 403) {
-            sessionStorage.removeItem('lucrofacil_admin_key');
-            adminKey = '';
-            $('#admin-panel').classList.add('hidden');
-            $('#admin-login-screen').classList.remove('hidden');
-            $('#login-error').textContent = 'Senha de administrador inválida.';
-            $('#login-error').classList.remove('hidden');
+            encerrarSessaoLocal('Sessão expirada ou inválida. Faça login novamente.');
+            return false;
+          }
+
+          if (res.status === 429) {
+            const errData = await res.json().catch(() => ({}));
+            encerrarSessaoLocal(errData.erro || 'Muitas tentativas. Aguarde antes de tentar novamente.');
             return false;
           }
 
@@ -287,6 +540,7 @@
 
           $('#admin-login-screen').classList.add('hidden');
           $('#admin-panel').classList.remove('hidden');
+          atualizarBadgesSeguranca();
           renderPedidos();
           return true;
         } catch (err) {
@@ -303,11 +557,12 @@
         try {
           const res = await fetch(`/api/admin/pedidos/${encodeURIComponent(pedidoId)}/confirmar`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-admin-key': adminKey
-            }
+            headers: headersAdmin({ 'Content-Type': 'application/json' })
           });
+          if (res.status === 401 || res.status === 403) {
+            encerrarSessaoLocal('Sessão expirada. Faça login novamente.');
+            return;
+          }
           const data = await res.json();
           if (!res.ok) {
             throw new Error(data.erro || data.error || 'Erro ao confirmar PIX.');
@@ -320,6 +575,76 @@
             btnEl.disabled = false;
             btnEl.textContent = '✅ Confirmar PIX Recebido';
           }
+        }
+      }
+
+      async function gerarSetup2FA() {
+        const btn = $('#btn-gerar-2fa');
+        btn.disabled = true;
+        btn.textContent = '⏳ Gerando chaves criptográficas...';
+        try {
+          const res = await fetch('/api/admin/seguranca/setup-2fa', {
+            headers: headersAdmin()
+          });
+          if (res.status === 401 || res.status === 403) {
+            encerrarSessaoLocal('Sessão expirada. Faça login novamente.');
+            return;
+          }
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.erro || 'Falha ao gerar chave 2FA.');
+
+          secretGeradoAtual = data.secretBase32;
+          $('#sec-qr-img').src = data.qrUrl;
+          $('#sec-senha-forte').value = data.senhaForteSugerida;
+          $('#sec-base32').value = data.secretBase32;
+          $('#sec-test-code').value = '';
+          $('#sec-test-result').textContent = '';
+          $('#sec-setup-area').classList.remove('hidden');
+
+          authInfo.twoFactorAtivo = Boolean(data.twoFactorAtivo);
+          authInfo.senhaPadraoEmUso = Boolean(data.senhaPadraoEmUso);
+          atualizarBadgesSeguranca();
+
+          showToast('QR Code 2FA e Senha Forte gerados com sucesso!', 'success');
+        } catch (err) {
+          showToast(err.message || 'Erro ao gerar setup 2FA.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🛡️ Gerar Chave 2FA + QR Code + Senha Forte';
+        }
+      }
+
+      async function testarCodigo2FA() {
+        const codigo = $('#sec-test-code').value.replace(/\D/g, '').trim();
+        const resultEl = $('#sec-test-result');
+        if (!secretGeradoAtual) {
+          showToast('Gere a chave 2FA primeiro.', 'error');
+          return;
+        }
+        if (codigo.length !== 6) {
+          resultEl.className = 'text-danger';
+          resultEl.textContent = '❌ Digite os 6 dígitos exibidos no seu Google Authenticator.';
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/admin/seguranca/testar-2fa', {
+            method: 'POST',
+            headers: headersAdmin({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ secret: secretGeradoAtual, codigo })
+          });
+          const data = await res.json();
+          if (data.valido) {
+            resultEl.className = 'text-emerald';
+            resultEl.textContent = '✅ Sincronizado! Código 2FA validado com sucesso. Pode salvar no Render!';
+            showToast('Authenticator sincronizado perfeitamente!', 'success');
+          } else {
+            resultEl.className = 'text-danger';
+            resultEl.textContent = '❌ Código incorreto ou expirado. Tente o próximo código de 6 dígitos.';
+          }
+        } catch {
+          resultEl.className = 'text-danger';
+          resultEl.textContent = '❌ Erro ao validar código no servidor.';
         }
       }
 
@@ -345,14 +670,80 @@
       // Event Listeners
       $('#admin-login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        $('#login-error').classList.add('hidden');
-        adminKey = $('#admin-key-input').value.trim();
-        if (!adminKey) return;
-        const ok = await carregarPedidos();
-        if (ok) {
-          sessionStorage.setItem('lucrofacil_admin_key', adminKey);
-          showToast('Bem-vindo ao Painel do Chefe!', 'success');
+        const errBox = $('#login-error');
+        const btn = $('#btn-admin-entrar');
+        errBox.classList.add('hidden');
+
+        const senha = $('#admin-key-input').value;
+        const totp = $('#admin-totp-input').value.replace(/\D/g, '').trim();
+        if (!senha) return;
+
+        btn.disabled = true;
+        btn.textContent = '🔐 Verificando credenciais...';
+
+        try {
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ senha, totp })
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            if (data.requer2fa) {
+              authInfo.twoFactorAtivo = true;
+              atualizarBadgesSeguranca();
+              $('#admin-totp-input').focus();
+            }
+            const extraTent =
+              typeof data.tentativasRestantes === 'number' && res.status === 401
+                ? ` (${data.tentativasRestantes} tentativa(s) restante(s))`
+                : '';
+            errBox.textContent = `${data.erro || 'Credenciais inválidas.'}${extraTent}`;
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          adminSession = data.sessionToken;
+          sessionStorage.setItem('lucrofacil_admin_session', adminSession);
+          $('#admin-key-input').value = '';
+          $('#admin-totp-input').value = '';
+
+          const ok = await carregarPedidos();
+          if (ok) {
+            showToast('Autenticação concluída! Bem-vindo ao Painel do Chefe.', 'success');
+          }
+        } catch {
+          errBox.textContent = 'Erro de conexão com o servidor.';
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔓 Autenticar & Acessar Painel';
         }
+      });
+
+      $('#btn-toggle-seguranca').addEventListener('click', () => {
+        const card = $('#sec-center-card');
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      $('#btn-gerar-2fa').addEventListener('click', gerarSetup2FA);
+      $('#btn-testar-2fa').addEventListener('click', testarCodigo2FA);
+
+      $('#btn-copy-senha-forte').addEventListener('click', async () => {
+        const val = $('#sec-senha-forte').value;
+        if (!val) return;
+        await copiarTexto(val);
+        showToast('Senha forte (ADMIN_KEY) copiada!', 'success');
+      });
+
+      $('#btn-copy-base32').addEventListener('click', async () => {
+        const val = $('#sec-base32').value;
+        if (!val) return;
+        await copiarTexto(val);
+        showToast('Segredo 2FA (ADMIN_TOTP_SECRET) copiado!', 'success');
       });
 
       $('#btn-refresh').addEventListener('click', async () => {
@@ -361,11 +752,11 @@
       });
 
       $('#btn-logout').addEventListener('click', () => {
-        sessionStorage.removeItem('lucrofacil_admin_key');
-        adminKey = '';
+        encerrarSessaoLocal();
         $('#admin-key-input').value = '';
-        $('#admin-panel').classList.add('hidden');
-        $('#admin-login-screen').classList.remove('hidden');
+        $('#admin-totp-input').value = '';
+        $('#sec-setup-area').classList.add('hidden');
+        showToast('Sessão encerrada com segurança.', 'success');
       });
 
       $('#admin-filtros').addEventListener('click', (e) => {
@@ -390,10 +781,12 @@
         if (btnWpp) return enviarWhatsAppCliente(btnWpp.dataset.sendWpp);
       });
 
-      // Auto-login se já tiver chave na sessão
-      if (adminKey) {
-        carregarPedidos();
-      }
+      // Inicialização
+      carregarAuthInfo().then(() => {
+        if (adminSession) {
+          carregarPedidos();
+        }
+      });
     })();
   </script>
 </body>

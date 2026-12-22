@@ -169,6 +169,22 @@
       filter: brightness(1.07);
     }
 
+    .btn-cobrador-ativo {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(245, 158, 11, 0.25));
+      color: #FDE68A;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-weight: 800;
+      box-shadow: 0 0 18px -4px rgba(239, 68, 68, 0.45);
+      animation: radarPulseGold 2.4s infinite;
+    }
+
+    .btn-cobrador-pausado {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      font-weight: 700;
+    }
+
     /* KPIs Executivos */
     .war-kpis {
       display: grid;
@@ -349,13 +365,13 @@
       animation: radarPulseGold 2.2s infinite;
     }
 
-    /* Nível 2: Diretor -> Gerente */
+    /* Nível 2: Diretor -> Gerente -> Cobrador 24/7 */
     .tier2-grid {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
       gap: 14px;
       align-items: stretch;
-      max-width: 960px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
@@ -369,10 +385,10 @@
       padding: 0 4px;
     }
 
-    /* Nível 3: Governança (3 colunas) */
+    /* Nível 3: Governança & Segurança (4 colunas) */
     .tier3-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
@@ -749,7 +765,7 @@
 
     /* Responsivo */
     @media (max-width: 1180px) {
-      .tier4-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier3-grid, .tier4-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 960px) {
@@ -800,6 +816,9 @@
       </div>
 
       <div class="command-actions">
+        <button type="button" class="btn btn-cobrador-ativo btn-sm" id="btn-toggle-cobrador" aria-pressed="true" title="Ativar ou pausar o Motor de Cobrança Contínua 24/7">
+          🔥 Cobrador 24/7: ATIVO
+        </button>
         <button type="button" class="btn btn-charge-all" id="btn-ordem-geral">
           ⚡ COBRAR TODA A EMPRESA AGORA
         </button>
@@ -912,10 +931,10 @@
           <div class="tier-connector-arrow">▼</div>
         </div>
 
-        <!-- NÍVEL 3: GOVERNANÇA -->
+        <!-- NÍVEL 3: GOVERNANÇA & SEGURANÇA -->
         <div class="tier-block">
           <div style="text-align:center;">
-            <span class="tier-label">⚖️ NÍVEL 3 — GOVERNANÇA, QA, MÉRITO &amp; FISCALIZAÇÃO</span>
+            <span class="tier-label">⚖️ NÍVEL 3 — GOVERNANÇA, QA, MÉRITO, FISCALIZAÇÃO &amp; SEGURANÇA (CISO)</span>
           </div>
           <div class="tier3-grid" id="tier-3-container"></div>
         </div>
@@ -999,6 +1018,18 @@
           progresso: 88,
           pontos: 125
         },
+        {
+          id: 'cobrador-implacavel',
+          aliases: ['cobrador', 'cobrador_implacavel', 'cobrador implacável 24/7', 'cobrador 24/7'],
+          nome: 'Cobrador Implacável 24/7',
+          cargo: 'Cobrança Contínua & Pressão por Vendas PIX',
+          nivel: 2,
+          icone: '🔥',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Cobrando todos os 15 funcionários sem parar até bater a meta PIX!',
+          progresso: 100,
+          pontos: 130
+        },
         // Nível 3 (Governança)
         {
           id: 'corregedor',
@@ -1030,11 +1061,23 @@
           nome: 'Fiscal do Financeiro',
           cargo: 'Auditoria PIX & Receita',
           nivel: 3,
-          icone: '🛡️',
+          icone: '🏦',
           status: 'TRABALHANDO',
           tarefa: 'Conferindo integridade dos payloads EMV PIX para brandon-rei@hotmail.com.',
           progresso: 95,
           pontos: 130
+        },
+        {
+          id: 'agente-seguranca',
+          aliases: ['seguranca', 'ciso', 'agente_seguranca', 'agente de segurança (ciso)'],
+          nome: 'Agente de Segurança (CISO)',
+          cargo: '2FA TOTP, Anti-BruteForce & Blindagem',
+          nivel: 3,
+          icone: '🛡️',
+          status: 'DESTAQUE 🏆',
+          tarefa: 'Blindagem 2FA TOTP + Rate Limit + HSTS ativos em produção',
+          progresso: 100,
+          pontos: 135
         },
         // Nível 4 (Operação & Vendas)
         {
@@ -1163,7 +1206,11 @@
           }
         ],
         filtroFeed: 'todos',
-        apiOnline: false
+        apiOnline: false,
+        cobradorAtivo: true,
+        cobradorIndice: 0,
+        ultimoCobradoId: null,
+        cobradorEmAndamento: false
       };
 
       function horaAgora() {
@@ -1398,7 +1445,9 @@
         const c2 = $('#tier-2-container');
         if (c2) {
           if (t2.length >= 2) {
-            c2.innerHTML = `${criarCardAgenteHtml(t2[0])}<div class="tier2-arrow" title="Diretor orienta Gerente">➜</div>${criarCardAgenteHtml(t2[1])}`;
+            c2.innerHTML = t2
+              .map(criarCardAgenteHtml)
+              .join('<div class="tier2-arrow" title="Fluxo de Comando">➜</div>');
           } else {
             c2.innerHTML = t2.map(criarCardAgenteHtml).join('');
           }
@@ -1499,13 +1548,13 @@
         }
       }
 
-      function aplicarAcaoLocal(acao, localId) {
+      function aplicarAcaoLocal(acao, localId, mensagemCustom = '') {
         if (acao === 'ordem_geral') {
           estado.agentes.forEach((a) => {
             a.status = 'ACELERANDO ⚡';
             a.progresso = Math.min(100, (Number(a.progresso) || 70) + 5);
           });
-          adicionarFeedLocal('cobranca', '👑 CHEFE BRANDON disparou ORDEM GERAL: todos os 13 agentes em modo ACELERANDO ⚡!');
+          adicionarFeedLocal('cobranca', mensagemCustom || `👑 CHEFE BRANDON disparou ORDEM GERAL: todos os ${estado.agentes.length} agentes em modo ACELERANDO ⚡!`);
           return;
         }
 
@@ -1515,22 +1564,25 @@
         if (acao === 'cobrar') {
           agente.status = 'ACELERANDO ⚡';
           agente.progresso = Math.min(100, (Number(agente.progresso) || 70) + 7);
-          adicionarFeedLocal('cobranca', `📢 Chefe Brandon cobrou ${agente.nome}: status elevado para ACELERANDO ⚡.`);
+          adicionarFeedLocal('cobranca', mensagemCustom || `📢 Chefe Brandon cobrou ${agente.nome}: status elevado para ACELERANDO ⚡.`);
         } else if (acao === 'punir') {
           agente.status = 'EM RETRABALHO ⚠️';
           agente.pontos = Math.max(0, (Number(agente.pontos) || 0) - 10);
           agente.progresso = Math.max(25, (Number(agente.progresso) || 70) - 12);
-          adicionarFeedLocal('punicao', `⚖️ Corregedoria aplicou punição (-10 pts) em ${agente.nome}. Entrou em RETRABALHO ⚠️.`);
+          adicionarFeedLocal('punicao', mensagemCustom || `⚖️ Corregedoria aplicou punição (-10 pts) em ${agente.nome}. Entrou em RETRABALHO ⚠️.`);
         } else if (acao === 'premiar') {
           agente.status = 'DESTAQUE 🏆';
           agente.pontos = (Number(agente.pontos) || 0) + 15;
           agente.progresso = Math.min(100, (Number(agente.progresso) || 80) + 6);
-          adicionarFeedLocal('premio', `🏆 Comitê de Mérito premiou ${agente.nome} (+15 pts) por entrega excepcional!`);
+          adicionarFeedLocal('premio', mensagemCustom || `🏆 Comitê de Mérito premiou ${agente.nome} (+15 pts) por entrega excepcional!`);
         }
       }
 
-      async function dispararAcao(acao, agenteId, localId) {
+      async function dispararAcao(acao, agenteId, localId, opcoes = {}) {
+        const { mensagem = '', silencioso = false } = opcoes || {};
         const payload = agenteId ? { acao, agenteId } : { acao };
+        if (mensagem) payload.mensagem = mensagem;
+
         try {
           const res = await fetch('/api/empresa/acao', {
             method: 'POST',
@@ -1540,34 +1592,87 @@
 
           if (res.ok) {
             const data = await res.json();
-            if (data && (data.agentes || data.funcionarios || data.feed || data.resumo)) {
+            if (data && (data.agentes || data.funcionarios || data.feed || data.atividadeRecente || data.resumo)) {
               mesclarRespostaApi(data);
             } else {
-              aplicarAcaoLocal(acao, localId || agenteId);
+              aplicarAcaoLocal(acao, localId || agenteId, mensagem);
             }
             renderTudo();
             if (localId) piscarCard(localId);
           } else {
-            aplicarAcaoLocal(acao, localId || agenteId);
+            aplicarAcaoLocal(acao, localId || agenteId, mensagem);
             renderTudo();
             if (localId) piscarCard(localId);
           }
 
-          if (acao === 'ordem_geral') {
-            showToast('⚡ Ordem Geral enviada! Toda a empresa está acelerando!', 'gold');
-          } else if (acao === 'cobrar') {
-            showToast('📢 Cobrança direta enviada ao agente!', 'gold');
-          } else if (acao === 'punir') {
-            showToast('⚖️ Punição (-10 pts) registrada pela Corregedoria.', 'error');
-          } else if (acao === 'premiar') {
-            showToast('🏆 Prêmio (+15 pts) concedido pelo Comitê de Mérito!', 'success');
+          if (!silencioso) {
+            if (acao === 'ordem_geral') {
+              showToast('⚡ Ordem Geral enviada! Toda a empresa está acelerando!', 'gold');
+            } else if (acao === 'cobrar') {
+              showToast('📢 Cobrança direta enviada ao agente!', 'gold');
+            } else if (acao === 'punir') {
+              showToast('⚖️ Punição (-10 pts) registrada pela Corregedoria.', 'error');
+            } else if (acao === 'premiar') {
+              showToast('🏆 Prêmio (+15 pts) concedido pelo Comitê de Mérito!', 'success');
+            }
           }
         } catch {
-          aplicarAcaoLocal(acao, localId || agenteId);
+          aplicarAcaoLocal(acao, localId || agenteId, mensagem);
           renderTudo();
           if (localId) piscarCard(localId);
-          showToast('Ação registrada localmente na Sala de Guerra.', 'gold');
+          if (!silencioso) showToast('Ação registrada localmente na Sala de Guerra.', 'gold');
         }
+      }
+
+      // Motor de Cobrança Contínua 24/7 (a cada 12 segundos)
+      function escolherProximoAlvoCobrador() {
+        const elegiveis = estado.agentes.filter(
+          (a) => a.id !== 'cobrador-implacavel' && Number(a.nivel) >= 3
+        );
+        const lista = elegiveis.length > 0
+          ? elegiveis
+          : estado.agentes.filter((a) => a.id !== 'cobrador-implacavel');
+        if (lista.length === 0) return null;
+
+        // Prioriza o agente de menor progresso (evitando repetir o último cobrado) ou segue rotação
+        const candidatos = lista.filter((a) => a.id !== estado.ultimoCobradoId);
+        const base = candidatos.length > 0 ? candidatos : lista;
+        const ordenados = [...base].sort((a, b) => (Number(a.progresso) || 0) - (Number(b.progresso) || 0));
+        const menorProg = Number(ordenados[0].progresso) || 0;
+
+        if (menorProg < 95) {
+          return ordenados[0];
+        }
+
+        const alvo = lista[estado.cobradorIndice % lista.length];
+        estado.cobradorIndice = (estado.cobradorIndice + 1) % lista.length;
+        return alvo;
+      }
+
+      async function executarCicloCobrador247() {
+        if (!estado.cobradorAtivo || estado.cobradorEmAndamento) return;
+        const alvo = escolherProximoAlvoCobrador();
+        if (!alvo) return;
+
+        estado.cobradorEmAndamento = true;
+        estado.ultimoCobradoId = alvo.id;
+
+        const mensagem = `🔥 [Cobrador 24/7] Cobrando ${alvo.nome}: sem descanso! Foco total em vendas PIX (brandon-rei@hotmail.com)!`;
+        try {
+          await dispararAcao('cobrar', alvo.apiId || alvo.id, alvo.id, {
+            mensagem,
+            silencioso: true
+          });
+          piscarCard('cobrador-implacavel');
+        } finally {
+          estado.cobradorEmAndamento = false;
+        }
+      }
+
+      function iniciarMotorCobrador247() {
+        setInterval(() => {
+          executarCicloCobrador247();
+        }, 12000);
       }
 
       // Simulação suave de pulso/atividade ao vivo
@@ -1607,6 +1712,27 @@
         });
 
         $('#btn-refresh')?.addEventListener('click', () => carregarStatus(false));
+
+        $('#btn-toggle-cobrador')?.addEventListener('click', () => {
+          estado.cobradorAtivo = !estado.cobradorAtivo;
+          const btn = $('#btn-toggle-cobrador');
+          if (btn) {
+            btn.setAttribute('aria-pressed', String(estado.cobradorAtivo));
+            if (estado.cobradorAtivo) {
+              btn.textContent = '🔥 Cobrador 24/7: ATIVO';
+              btn.className = 'btn btn-cobrador-ativo btn-sm';
+            } else {
+              btn.textContent = '⏸️ Cobrador 24/7: PAUSADO';
+              btn.className = 'btn btn-cobrador-pausado btn-sm';
+            }
+          }
+          showToast(
+            estado.cobradorAtivo
+              ? '🔥 Cobrador Implacável 24/7 ATIVADO! Pressão total por vendas PIX a cada 12s!'
+              : '⏸️ Cobrador Implacável 24/7 pausado.',
+            estado.cobradorAtivo ? 'gold' : 'success'
+          );
+        });
 
         $('#btn-ordem-geral')?.addEventListener('click', async () => {
           const btn = $('#btn-ordem-geral');
@@ -1648,6 +1774,7 @@
         initEventos();
         carregarStatus(true);
         iniciarPulsoAoVivo();
+        iniciarMotorCobrador247();
       });
     })();
   </script>
