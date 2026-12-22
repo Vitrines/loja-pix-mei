@@ -7,9 +7,40 @@ const crypto = require('crypto');
 const { URL } = require('url');
 const QRCode = require('qrcode');
 const { gerarPixCopiaECola, PIX_DEFAULTS } = require('./pix-emv');
+const {
+  gerarSegredoBase32,
+  validarCodigoTotp,
+  gerarUriOtpAuth,
+  compararSeguro,
+  criarSessaoAdmin,
+  validarSessaoAdmin,
+  gerarSenhaForte,
+  criarRateLimiter,
+  aplicarHeadersSeguranca,
+} = require('./security');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'chefe2026';
+const ADMIN_TOTP_SECRET = (process.env.ADMIN_TOTP_SECRET || '').trim();
+const SESSION_SECRET =
+  (process.env.ADMIN_SESSION_SECRET || '').trim() ||
+  crypto
+    .createHash('sha256')
+    .update(`${ADMIN_KEY}|${ADMIN_TOTP_SECRET}|lucrofacil-mei-session-v1`)
+    .digest('hex');
+const ADMIN_SESSION_TTL_MS = 4 * 60 * 60 * 1000; // 4 horas
+
+// Rate Limiters anti-força bruta e anti-spam (por IP)
+const adminLoginLimiter = criarRateLimiter({
+  maxTentativas: 5,
+  janelaMs: 15 * 60 * 1000, // 15 minutos
+  bloqueioMs: 15 * 60 * 1000, // 15 minutos
+});
+const checkoutLimiter = criarRateLimiter({
+  maxTentativas: 25,
+  janelaMs: 60 * 60 * 1000, // 1 hora
+  bloqueioMs: 60 * 60 * 1000, // 1 hora
+});
 const CHAVE_PIX = PIX_DEFAULTS.chave;
 const PRECO_BASE = 29.90;
 const PRECO_ORDER_BUMP = 44.80;
@@ -235,6 +266,32 @@ function criarEstadoInicialEmpresa() {
         advertencias: 0,
         premios: 1,
       },
+      {
+        id: 'agente-seguranca',
+        nome: 'Agente de Segurança (CISO)',
+        cargo: '2FA TOTP, Anti-BruteForce & Blindagem',
+        nivel: 3,
+        superior: 'gerente-agentes',
+        status: 'DESTAQUE 🏆',
+        tarefaAtual: 'Blindagem 2FA TOTP + Rate Limit + HSTS ativos em produção',
+        progresso: 100,
+        pontos: 135,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'cobrador-implacavel',
+        nome: 'Cobrador Implacável 24/7',
+        cargo: 'Cobrança Contínua & Pressão por Vendas PIX',
+        nivel: 2,
+        superior: 'gerente-agentes',
+        status: 'ACELERANDO ⚡',
+        tarefaAtual: 'Cobrando todos os 15 funcionários sem parar até bater a meta PIX!',
+        progresso: 100,
+        pontos: 130,
+        advertencias: 0,
+        premios: 1,
+      },
     ],
     atividadeRecente: [
       {
@@ -285,13 +342,14 @@ function lerDb() {
     let empresa;
     if (empresaValida) {
       const agentes = [...parsed.empresa.agentes];
-      const temAgenteSeo = agentes.some((a) => a && a.id === 'agente-seo-trafego');
-      if (!temAgenteSeo) {
-        const padraoSeo = criarEstadoInicialEmpresa().agentes.find(
-          (a) => a.id === 'agente-seo-trafego'
-        );
-        if (padraoSeo) {
-          agentes.push(padraoSeo);
+      const padraoInicial = criarEstadoInicialEmpresa().agentes;
+      const idsObrigatorios = ['agente-seo-trafego', 'agente-seguranca', 'cobrador-implacavel'];
+      for (const idObrig of idsObrigatorios) {
+        if (!agentes.some((a) => a && a.id === idObrig)) {
+          const padraoAgente = padraoInicial.find((a) => a.id === idObrig);
+          if (padraoAgente) {
+            agentes.push(padraoAgente);
+          }
         }
       }
       empresa = {
@@ -413,12 +471,55 @@ function gerarTokenAcesso(db) {
 }
 
 function validarAdmin(req) {
-  const chaveRecebida = req.headers['x-admin-key'];
-  if (typeof chaveRecebida !== 'string') return false;
-  const a = Buffer.from(chaveRecebida);
-  const b = Buffer.from(ADMIN_KEY);
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
+  const sessionToken = req.headers['x-admin-session'];
+  if (typeof sessionToken === 'string' && sessionToken.trim()) {
+    const sessao = validarSessaoAdmin(sessionToken.trim(), SESSION_SECRET);
+    if (sessao) return true;
+  }
+
+  // Modo legado x-admin-key permitido SOMENTE quando 2FA (ADMIN_TOTP_SECRET) não estiver ativo
+  if (!ADMIN_TOTP_SECRET) {
+    const chaveRecebida = req.headers['x-admin-key'];
+    if (typeof chaveRecebida === 'string' && compararSeguro(chaveRecebida, ADMIN_KEY)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+function exigirAdmin(req, res) {
+  const statusLimite = adminLoginLimiter.verificar(req);
+  if (!statusLimite.permitido) {
+    res.setHeader('Retry-After', String(statusLimite.tentarNovamenteEmSeg));
+    enviarJson(res, 429, {
+      erro: `Muitas tentativas inválidas. Aguarde ${statusLimite.tentarNovamenteEmSeg} segundos para tentar novamente.`,
+      tentarNovamenteEmSeg: statusLimite.tentarNovamenteEmSeg,
+    });
+    return false;
+  }
+
+  if (!validarAdmin(req)) {
+    const falha = adminLoginLimiter.consumir(req, { bloquearAoAtingir: true });
+    if (!falha.permitido) {
+      res.setHeader('Retry-After', String(falha.tentarNovamenteEmSeg));
+      enviarJson(res, 429, {
+        erro: `IP temporariamente bloqueado por excesso de tentativas. Aguarde ${falha.tentarNovamenteEmSeg} segundos.`,
+        tentarNovamenteEmSeg: falha.tentarNovamenteEmSeg,
+      });
+      return false;
+    }
+
+    enviarJson(res, 401, {
+      erro: ADMIN_TOTP_SECRET
+        ? 'Sessão administrativa inválida ou expirada. Autentique-se com senha e código 2FA.'
+        : 'Chave ou sessão administrativa inválida ou ausente.',
+      tentativasRestantes: falha.restantes,
+    });
+    return false;
+  }
+
+  return true;
 }
 
 function validarTokenApp(tokenBruto, db) {
@@ -687,7 +788,7 @@ function criarDadosIniciais(sessao) {
 function aplicarCors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-key, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-admin-key, x-admin-session, Authorization');
 }
 
 function enviarJson(res, statusCode, payload) {
@@ -883,6 +984,16 @@ async function tratarApi(req, res, urlObj) {
 
   // POST /api/checkout
   if (method === 'POST' && pathname === '/api/checkout') {
+    const limiteCheckout = checkoutLimiter.consumir(req);
+    if (!limiteCheckout.permitido) {
+      res.setHeader('Retry-After', String(limiteCheckout.tentarNovamenteEmSeg));
+      enviarJson(res, 429, {
+        erro: `Limite de pedidos por hora excedido para este IP. Tente novamente em ${limiteCheckout.tentarNovamenteEmSeg} segundos.`,
+        tentarNovamenteEmSeg: limiteCheckout.tentarNovamenteEmSeg,
+      });
+      return;
+    }
+
     const body = await lerCorpoJson(req);
     const nome = String(body.nome || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
@@ -1018,12 +1129,106 @@ async function tratarApi(req, res, urlObj) {
     return;
   }
 
-  // GET /api/admin/pedidos
-  if (method === 'GET' && pathname === '/api/admin/pedidos') {
-    if (!validarAdmin(req)) {
-      enviarJson(res, 401, { erro: 'Chave administrativa inválida ou ausente.' });
+  // GET /api/admin/auth-info
+  if (method === 'GET' && pathname === '/api/admin/auth-info') {
+    enviarJson(res, 200, {
+      twoFactorAtivo: Boolean(ADMIN_TOTP_SECRET),
+      senhaPadraoEmUso: !process.env.ADMIN_KEY,
+    });
+    return;
+  }
+
+  // POST /api/admin/login
+  if (method === 'POST' && pathname === '/api/admin/login') {
+    const statusLimite = adminLoginLimiter.verificar(req);
+    if (!statusLimite.permitido) {
+      res.setHeader('Retry-After', String(statusLimite.tentarNovamenteEmSeg));
+      enviarJson(res, 429, {
+        erro: `Muitas tentativas falhas. Aguarde ${statusLimite.tentarNovamenteEmSeg} segundos para tentar novamente.`,
+        tentarNovamenteEmSeg: statusLimite.tentarNovamenteEmSeg,
+      });
       return;
     }
+
+    const body = await lerCorpoJson(req);
+    const senha = typeof body.senha === 'string' ? body.senha : '';
+    const totp = typeof body.totp === 'string' ? body.totp.trim() : String(body.totp || '').trim();
+
+    if (!senha || !compararSeguro(senha, ADMIN_KEY)) {
+      const falha = adminLoginLimiter.consumir(req, { bloquearAoAtingir: true });
+      enviarJson(res, 401, {
+        erro: 'Senha de administrador inválida.',
+        tentativasRestantes: falha.restantes,
+      });
+      return;
+    }
+
+    if (ADMIN_TOTP_SECRET) {
+      if (!totp || !validarCodigoTotp(ADMIN_TOTP_SECRET, totp, 1)) {
+        const falha = adminLoginLimiter.consumir(req, { bloquearAoAtingir: true });
+        enviarJson(res, 401, {
+          erro: 'Código 2FA (6 dígitos do Authenticator) inválido ou ausente.',
+          requer2fa: true,
+          tentativasRestantes: falha.restantes,
+        });
+        return;
+      }
+    }
+
+    adminLoginLimiter.resetar(req);
+    const sessionToken = criarSessaoAdmin(SESSION_SECRET, ADMIN_SESSION_TTL_MS);
+    const expiraEm = new Date(Date.now() + ADMIN_SESSION_TTL_MS).toISOString();
+
+    enviarJson(res, 200, {
+      ok: true,
+      sessionToken,
+      expiraEm,
+      twoFactorAtivo: Boolean(ADMIN_TOTP_SECRET),
+    });
+    return;
+  }
+
+  // GET /api/admin/seguranca/setup-2fa
+  if (method === 'GET' && pathname === '/api/admin/seguranca/setup-2fa') {
+    if (!exigirAdmin(req, res)) return;
+
+    const secretBase32 = gerarSegredoBase32(20);
+    const otpauthUri = gerarUriOtpAuth({
+      secret: secretBase32,
+      conta: 'brandon@lucrofacilmei.com.br',
+      emissor: 'LucroFacil MEI Admin',
+    });
+    const qrUrl = `/api/qr?data=${encodeURIComponent(otpauthUri)}`;
+    const senhaForteSugerida = gerarSenhaForte(20);
+
+    enviarJson(res, 200, {
+      ok: true,
+      secretBase32,
+      otpauthUri,
+      qrUrl,
+      senhaForteSugerida,
+      twoFactorAtivo: Boolean(ADMIN_TOTP_SECRET),
+      senhaPadraoEmUso: !process.env.ADMIN_KEY,
+    });
+    return;
+  }
+
+  // POST /api/admin/seguranca/testar-2fa
+  if (method === 'POST' && pathname === '/api/admin/seguranca/testar-2fa') {
+    if (!exigirAdmin(req, res)) return;
+
+    const body = await lerCorpoJson(req);
+    const secret = String(body.secret || '').trim();
+    const codigo = String(body.codigo || '').trim();
+    const valido = validarCodigoTotp(secret, codigo, 1);
+
+    enviarJson(res, 200, { valido });
+    return;
+  }
+
+  // GET /api/admin/pedidos
+  if (method === 'GET' && pathname === '/api/admin/pedidos') {
+    if (!exigirAdmin(req, res)) return;
 
     const db = lerDb();
     const pedidosOrdenados = [...db.pedidos].sort(
@@ -1066,10 +1271,7 @@ async function tratarApi(req, res, urlObj) {
   // POST /api/admin/pedidos/:id/confirmar
   const matchConfirmar = pathname.match(/^\/api\/admin\/pedidos\/([^/]+)\/confirmar$/);
   if (method === 'POST' && matchConfirmar) {
-    if (!validarAdmin(req)) {
-      enviarJson(res, 401, { erro: 'Chave administrativa inválida ou ausente.' });
-      return;
-    }
+    if (!exigirAdmin(req, res)) return;
 
     const pedidoId = decodeURIComponent(matchConfirmar[1]);
     const db = lerDb();
@@ -1094,10 +1296,7 @@ async function tratarApi(req, res, urlObj) {
   // POST /api/admin/pedidos/:id/revogar
   const matchRevogar = pathname.match(/^\/api\/admin\/pedidos\/([^/]+)\/revogar$/);
   if (method === 'POST' && matchRevogar) {
-    if (!validarAdmin(req)) {
-      enviarJson(res, 401, { erro: 'Chave administrativa inválida ou ausente.' });
-      return;
-    }
+    if (!exigirAdmin(req, res)) return;
 
     const pedidoId = decodeURIComponent(matchRevogar[1]);
     const db = lerDb();
@@ -1363,6 +1562,7 @@ async function tratarApi(req, res, urlObj) {
 // =============================
 
 const server = http.createServer(async (req, res) => {
+  aplicarHeadersSeguranca(res);
   try {
     const host = req.headers.host || `localhost:${PORT}`;
     const urlObj = new URL(req.url || '/', `http://${host}`);
