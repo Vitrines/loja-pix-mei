@@ -26,7 +26,7 @@ const SESSION_SECRET =
   (process.env.ADMIN_SESSION_SECRET || '').trim() ||
   crypto
     .createHash('sha256')
-    .update(`${ADMIN_KEY}|${ADMIN_TOTP_SECRET}|lucrofacil-mei-session-v1`)
+    .update(`${ADMIN_KEY}|${ADMIN_TOTP_SECRET}|cantinho-criativo-session-v2`)
     .digest('hex');
 const ADMIN_SESSION_TTL_MS = 4 * 60 * 60 * 1000; // 4 horas
 
@@ -41,17 +41,18 @@ const checkoutLimiter = criarRateLimiter({
   janelaMs: 60 * 60 * 1000, // 1 hora
   bloqueioMs: 60 * 60 * 1000, // 1 hora
 });
+
 const CHAVE_PIX = PIX_DEFAULTS.chave;
-const PRECO_BASE = 29.90;
-const PRECO_ORDER_BUMP = 44.80;
-const PRECO_UPSELL = 47.00;
-const PRECO_DELIVERY = 19.90;
-const PRECO_CURRICULO = 14.90;
-const PRECO_COMBO_TOTAL = 69.90;
+const PRECO_CANTINHO_PDF = 12.90;
+const PRECO_BUMP_GUARDIOES = 9.90;
+const PRECO_CANTINHO_COM_BUMP = 22.80;
+const PRECO_GUARDIOES_SERIE = 14.90;
+const PRECO_COMBO_PINTURA = 24.90;
 const MAX_BODY_BYTES = 2 * 1024 * 1024; // 2 MB
 
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
+const ASSETS_DIR = path.resolve(ROOT_DIR, 'assets');
 const DATA_DIR = path.resolve(ROOT_DIR, 'data');
 const DB_PATH = path.resolve(DATA_DIR, 'db.json');
 
@@ -68,12 +69,59 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.gif': 'image/gif',
   '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+};
+
+const ARQUIVOS_ENTREGA = {
+  'cantinho-fofo.pdf': {
+    caminho: 'Cantinho-Fofo-35-Paginas-KDP.pdf',
+    nomeDownload: 'Cantinho-Fofo-35-Paginas-KDP.pdf',
+    titulo: 'Cantinho Fofo — 35 Cenas Cozy & Cute (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto) => produto === 'cantinho_pdf' || produto === 'combo_pintura',
+  },
+  'cantinho-fofo-imprimir.html': {
+    caminho: 'cantinho-fofo-imprimir.html',
+    nomeDownload: 'Cantinho-Fofo-Modo-Anti-Mancha-Imprimir.html',
+    titulo: 'Cantinho Fofo — Modo Anti-Mancha para Imprimir (HTML)',
+    tipo: 'html',
+    permitidoPara: (produto) => produto === 'cantinho_pdf' || produto === 'combo_pintura',
+  },
+  'guardioes-vol1.pdf': {
+    caminho: 'Guardioes-Vol1-Rio-de-Plastico.pdf',
+    nomeDownload: 'Guardioes-Vol1-Rio-de-Plastico.pdf',
+    titulo: 'Os Guardiões Vol. 1 — O Rio de Plástico (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto, orderBump) =>
+      produto === 'guardioes_serie' || produto === 'combo_pintura' || Boolean(orderBump),
+  },
+  'guardioes-vol2.pdf': {
+    caminho: 'Guardioes-Vol2-Floresta-que-Sorriu.pdf',
+    nomeDownload: 'Guardioes-Vol2-Floresta-que-Sorriu.pdf',
+    titulo: 'Os Guardiões Vol. 2 — A Floresta que Sorriu (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto, orderBump) =>
+      produto === 'guardioes_serie' || produto === 'combo_pintura' || Boolean(orderBump),
+  },
+  'guardioes-vol3.pdf': {
+    caminho: 'Guardioes-Vol3-Robo-de-Papelao.pdf',
+    nomeDownload: 'Guardioes-Vol3-Robo-de-Papelao.pdf',
+    titulo: 'Os Guardiões Vol. 3 — O Robô de Papelão (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto, orderBump) =>
+      produto === 'guardioes_serie' || produto === 'combo_pintura' || Boolean(orderBump),
+  },
+};
+
+const CAPAS_PUBLICAS = {
+  '/capas/cantinho-fofo.jpg': 'capa-cantinho-fofo-kdp.jpg',
+  '/capas/guardioes.jpg': 'capa-guardioes-planeta-verde.jpg',
 };
 
 // =============================
@@ -85,197 +133,28 @@ function criarEstadoInicialEmpresa() {
   return {
     agentes: [
       {
-        id: 'ceo-orquestrador',
-        nome: 'Diretor Geral IA',
-        cargo: 'CEO / Orquestrador Central',
-        nivel: 1,
+        id: 'diretor-produto',
+        nome: 'Diretor de Produto Final',
+        cargo: 'Curadoria Editorial & Livros PDF',
+        nivel: 2,
         superior: 'Chefe (Brandon)',
         status: 'OPERANDO 🟢',
-        tarefaAtual: 'Coordenação da Expansão Multi-Produto e metas de faturamento PIX',
-        progresso: 92,
-        pontos: 120,
-        advertencias: 0,
-        premios: 2,
-      },
-      {
-        id: 'estrategista-negocios',
-        nome: 'Estrategista de Negócios',
-        cargo: 'Diretoria de Produto & Funil',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Estruturação do Combo Empresa Total (R$ 69,90) e escada de valor',
-        progresso: 88,
-        pontos: 105,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'diretor-comercial',
-        nome: 'Diretor Comercial & Growth',
-        cargo: 'Aquisição & Conversão',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Otimização da taxa de conversão da Loja Oficial e Upsell Pós-Compra',
-        progresso: 85,
-        pontos: 100,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'cto-arquitetura',
-        nome: 'CTO / Arquiteto de Sistemas',
-        cargo: 'Diretoria de Tecnologia',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Governança de deploy 1-clique (Render/Docker) e uptime 99.9%',
+        tarefaAtual: 'Supervisão do catálogo Cantinho Fofo, Guardiões do Planeta Verde e Super Combo.',
         progresso: 95,
-        pontos: 115,
-        advertencias: 0,
-        premios: 2,
-      },
-      {
-        id: 'corregedor-qa',
-        nome: 'Corregedor QA',
-        cargo: 'Qualidade, Auditoria & Punições',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'AUDITANDO 🔍',
-        tarefaAtual: 'Inspeção contínua de segurança, sanitização e cobertura E2E',
-        progresso: 94,
-        pontos: 110,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'fiscal-financeiro',
-        nome: 'Fiscal Financeiro',
-        cargo: 'Auditoria PIX, Margens & Caixa',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'AUDITANDO 🔍',
-        tarefaAtual: 'Conferência de BR Code EMV/CRC16 para brandon-rei@hotmail.com',
-        progresso: 96,
-        pontos: 115,
-        advertencias: 0,
-        premios: 2,
-      },
-      {
-        id: 'comite-merito',
-        nome: 'Comitê de Mérito & RH',
-        cargo: 'Bonificações & Performance',
-        nivel: 2,
-        superior: 'ceo-orquestrador',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Avaliação de pontuação e premiação dos agentes de alta entrega',
-        progresso: 82,
-        pontos: 95,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'eng-backend',
-        nome: 'Engenheiro Back-end',
-        cargo: 'API Node.js, PIX EMV & Deploy',
-        nivel: 3,
-        superior: 'cto-arquitetura',
-        status: 'DESTAQUE 🏆',
-        tarefaAtual: 'Checkout Multi-Produto (5 ofertas) e API da Sala de Guerra',
-        progresso: 98,
-        pontos: 130,
-        advertencias: 0,
-        premios: 3,
-      },
-      {
-        id: 'eng-frontend',
-        nome: 'Engenheiro Front-end',
-        cargo: 'UI/UX, Loja & Apps Web',
-        nivel: 3,
-        superior: 'cto-arquitetura',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Construção das interfaces /loja, /empresa, /delivery e /curriculo',
-        progresso: 90,
-        pontos: 110,
-        advertencias: 0,
-        premios: 2,
-      },
-      {
-        id: 'copywriter-vendas',
-        nome: 'Copywriter de Conversão',
-        cargo: 'Páginas de Vendas, Upsell & Ofertas',
-        nivel: 3,
-        superior: 'diretor-comercial',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Headlines de alta conversão para Delivery Pro e Currículo ATS',
-        progresso: 87,
-        pontos: 100,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'gestor-trafego',
-        nome: 'Gestor de Tráfego & Social',
-        cargo: 'Reels, Anúncios & Orgânico',
-        nivel: 3,
-        superior: 'diretor-comercial',
-        status: 'ACELERANDO ⚡',
-        tarefaAtual: 'Roteiros virais para MEIs, donos de delivery e profissionais',
-        progresso: 84,
-        pontos: 95,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'designer-produto',
-        nome: 'Designer de Produtos Digitais',
-        cargo: 'Delivery Pro, Currículo ATS & Prompts',
-        nivel: 3,
-        superior: 'estrategista-negocios',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Refinamento dos templates e calculadoras dos 4 produtos digitais',
-        progresso: 89,
-        pontos: 105,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'suporte-sucesso',
-        nome: 'Especialista em Sucesso do Cliente',
-        cargo: 'Onboarding, WhatsApp & Garantia',
-        nivel: 3,
-        superior: 'diretor-comercial',
-        status: 'OPERANDO 🟢',
-        tarefaAtual: 'Atendimento imediato, liberação de tokens e garantia de 7 dias',
-        progresso: 91,
-        pontos: 100,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'agente-seo-trafego',
-        nome: 'Agente de Tráfego Orgânico & SEO',
-        cargo: 'Captação Google & SEO (Sem WhatsApp/Face)',
-        nivel: 4,
-        superior: 'gerente-agentes',
-        status: 'TRABALHANDO',
-        tarefaAtual: 'Otimizando /guias, sitemap.xml e funis orgânicos Google para /loja',
-        progresso: 92,
-        pontos: 115,
-        advertencias: 0,
-        premios: 1,
-      },
-      {
-        id: 'agente-seguranca',
-        nome: 'Agente de Segurança (CISO)',
-        cargo: '2FA TOTP, Anti-BruteForce & Blindagem',
-        nivel: 3,
-        superior: 'gerente-agentes',
-        status: 'DESTAQUE 🏆',
-        tarefaAtual: 'Blindagem 2FA TOTP + Rate Limit + HSTS ativos em produção',
-        progresso: 100,
         pontos: 135,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'gerente-agentes',
+        nome: 'Gerente de Agentes',
+        cargo: 'Orquestração & Sprints Editoriais',
+        nivel: 2,
+        superior: 'Chefe (Brandon)',
+        status: 'ACELERANDO ⚡',
+        tarefaAtual: 'Coordenando entregas de arte, revisão KDP, tráfego TikTok e checkout PIX.',
+        progresso: 92,
+        pontos: 128,
         advertencias: 0,
         premios: 2,
       },
@@ -286,9 +165,178 @@ function criarEstadoInicialEmpresa() {
         nivel: 2,
         superior: 'gerente-agentes',
         status: 'ACELERANDO ⚡',
-        tarefaAtual: 'Cobrando todos os 15 funcionários sem parar até bater a meta PIX!',
+        tarefaAtual: 'Cobrando todos os agentes sem descanso até bater a meta diária de PDFs no PIX!',
+        progresso: 100,
+        pontos: 132,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'agente-seguranca',
+        nome: 'Agente de Segurança (CISO)',
+        cargo: '2FA TOTP, Proteção de PDFs & Anti-BruteForce',
+        nivel: 3,
+        superior: 'gerente-agentes',
+        status: 'DESTAQUE 🏆',
+        tarefaAtual: 'Protegendo downloads /api/download com token PAGO e bloqueando modo DEMO (403).',
+        progresso: 100,
+        pontos: 140,
+        advertencias: 0,
+        premios: 3,
+      },
+      {
+        id: 'corregedor-qa',
+        nome: 'Corregedor QA',
+        cargo: 'Auditoria Técnica, Rotas & Qualidade',
+        nivel: 3,
+        superior: 'diretor-produto',
+        status: 'AUDITANDO 🔍',
+        tarefaAtual: 'Validando integridade dos PDFs, checkout PIX e entrega instantânea por token.',
+        progresso: 94,
+        pontos: 122,
+        advertencias: 0,
+        premios: 1,
+      },
+      {
+        id: 'comite-merito',
+        nome: 'Comitê de Mérito & RH',
+        cargo: 'Ranking, Pontuação & Bonificações',
+        nivel: 3,
+        superior: 'gerente-agentes',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Avaliando desempenho editorial, tráfego ColoringTok e taxa de conversão.',
+        progresso: 88,
+        pontos: 115,
+        advertencias: 0,
+        premios: 1,
+      },
+      {
+        id: 'fiscal-financeiro',
+        nome: 'Fiscal Financeiro',
+        cargo: 'Auditoria PIX, Margens & Webhook Hotmart',
+        nivel: 3,
+        superior: 'diretor-produto',
+        status: 'AUDITANDO 🔍',
+        tarefaAtual: 'Conferindo BR Code EMV/CRC16 (brandon-rei@hotmail.com) nos 3 produtos do catálogo.',
+        progresso: 97,
+        pontos: 130,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'diretor-arte-ia',
+        nome: 'Diretor de Arte IA',
+        cargo: 'Ilustração Cozy & Cute + Traço Grosso',
+        nivel: 4,
+        superior: 'diretor-produto',
+        status: 'DESTAQUE 🏆',
+        tarefaAtual: 'Refinando cenas Cozy & Cute (35 páginas) e ilustrações ecológicas dos Guardiões.',
+        progresso: 96,
+        pontos: 142,
+        advertencias: 0,
+        premios: 3,
+      },
+      {
+        id: 'auditor-editorial-kdp',
+        nome: 'Auditor Editorial KDP',
+        cargo: 'Diagramação 300 DPI, Margens & Modo Anti-Mancha',
+        nivel: 4,
+        superior: 'diretor-produto',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Garantindo qualidade de impressão A4/Carta e folha anti-mancha para canetinhas Touch/Posca.',
+        progresso: 93,
+        pontos: 126,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'agente-expurgo',
+        nome: 'Agente de Expurgo',
+        cargo: 'Limpeza de Legado & Foco 100% Editorial',
+        nivel: 4,
+        superior: 'corregedor-qa',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Eliminando qualquer resquício fora do nicho de livros de colorir e histórias infantis.',
         progresso: 100,
         pontos: 130,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'agente-reengenharia',
+        nome: 'Agente de Reengenharia',
+        cargo: 'Arquiteto de Pivô & Entrega Digital',
+        nivel: 4,
+        superior: 'gerente-agentes',
+        status: 'DESTAQUE 🏆',
+        tarefaAtual: 'Reestruturando server.js, /loja, /entrega e checkout PIX para Editora Cantinho Criativo.',
+        progresso: 98,
+        pontos: 145,
+        advertencias: 0,
+        premios: 3,
+      },
+      {
+        id: 'mkt-amazon-ads',
+        nome: 'Especialista Amazon Ads & KDP',
+        cargo: 'Versão Física Amazon & Palavras-Chave',
+        nivel: 4,
+        superior: 'gerente-agentes',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Conectando vitrine /loja aos livros físicos na Amazon e otimizando SEO KDP.',
+        progresso: 89,
+        pontos: 118,
+        advertencias: 0,
+        premios: 1,
+      },
+      {
+        id: 'mkt-tiktok-coloring',
+        nome: 'Estrategista TikTok ColoringTok',
+        cargo: 'Vídeos Virais Bobbie Goods / Cozy & Cute',
+        nivel: 4,
+        superior: 'gerente-agentes',
+        status: 'ACELERANDO ⚡',
+        tarefaAtual: 'Produzindo roteiros ASMR de pintura com canetinha Touch/Posca para tráfego orgânico.',
+        progresso: 91,
+        pontos: 124,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'dev-backend',
+        nome: 'Engenheiro Back-end',
+        cargo: 'API Node.js, PIX EMV & Download por Token',
+        nivel: 4,
+        superior: 'agente-reengenharia',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Operando endpoints /api/checkout, /api/app/validar e /api/download/:arquivo.',
+        progresso: 95,
+        pontos: 132,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'dev-frontend',
+        nome: 'Engenheiro Front-end',
+        cargo: 'Vitrine Editorial, Checkout & Portal /entrega',
+        nivel: 4,
+        superior: 'agente-reengenharia',
+        status: 'ACELERANDO ⚡',
+        tarefaAtual: 'Entregando páginas / (Cantinho Fofo), /loja (Vitrine) e /entrega (Download Instantâneo).',
+        progresso: 94,
+        pontos: 134,
+        advertencias: 0,
+        premios: 2,
+      },
+      {
+        id: 'setor-financeiro',
+        nome: 'Setor Financeiro',
+        cargo: 'Precificação Low-Ticket & Fluxo PIX',
+        nivel: 4,
+        superior: 'fiscal-financeiro',
+        status: 'OPERANDO 🟢',
+        tarefaAtual: 'Monitorando ticket R$ 12,90 / R$ 14,90 / R$ 24,90 e Order Bump +R$ 9,90.',
+        progresso: 90,
+        pontos: 120,
         advertencias: 0,
         premios: 1,
       },
@@ -297,9 +345,9 @@ function criarEstadoInicialEmpresa() {
       {
         id: 'LOG-INIT-1',
         tipo: 'sistema',
-        autor: 'Diretor Geral IA',
-        agenteId: 'ceo-orquestrador',
-        mensagem: 'Ciclo 3 iniciado: Loja Multi-Produto e Mapa Vivo da Empresa operacionais.',
+        autor: 'Agente de Reengenharia',
+        agenteId: 'agente-reengenharia',
+        mensagem: 'Pivô 100% concluído: Editora Cantinho Criativo (PDFs & Livros de Colorir e Histórias Infantis) operacional.',
         criadoEm: agora,
       },
       {
@@ -307,7 +355,7 @@ function criarEstadoInicialEmpresa() {
         tipo: 'auditoria',
         autor: 'Fiscal Financeiro',
         agenteId: 'fiscal-financeiro',
-        mensagem: 'Chave PIX brandon-rei@hotmail.com validada em todos os 5 produtos do catálogo.',
+        mensagem: 'Chave PIX brandon-rei@hotmail.com validada para Cantinho Fofo (R$ 12,90), Guardiões (R$ 14,90) e Super Combo (R$ 24,90).',
         criadoEm: agora,
       },
     ],
@@ -322,7 +370,6 @@ function garantirEstruturaDb() {
   if (!fs.existsSync(DB_PATH)) {
     const inicial = {
       pedidos: [],
-      dadosUsuarios: {},
       empresa: criarEstadoInicialEmpresa(),
     };
     fs.writeFileSync(DB_PATH, JSON.stringify(inicial, null, 2), 'utf8');
@@ -334,48 +381,42 @@ function lerDb() {
   try {
     const raw = fs.readFileSync(DB_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    const empresaValida =
-      parsed.empresa &&
-      Array.isArray(parsed.empresa.agentes) &&
-      parsed.empresa.agentes.length >= 13;
+    const padraoInicial = criarEstadoInicialEmpresa();
+
+    const agentesAtuais =
+      parsed.empresa && Array.isArray(parsed.empresa.agentes)
+        ? parsed.empresa.agentes
+        : [];
+
+    // Verifica se o db.json já está no novo modelo editorial (contém agente-reengenharia e diretor-arte-ia)
+    const idsAtuais = new Set(agentesAtuais.map((a) => a && a.id));
+    const ehModeloEditorial =
+      agentesAtuais.length >= 16 &&
+      idsAtuais.has('agente-reengenharia') &&
+      idsAtuais.has('diretor-arte-ia') &&
+      idsAtuais.has('mkt-tiktok-coloring');
 
     let empresa;
-    if (empresaValida) {
-      const agentes = [...parsed.empresa.agentes];
-      const padraoInicial = criarEstadoInicialEmpresa().agentes;
-      const idsObrigatorios = ['agente-seo-trafego', 'agente-seguranca', 'cobrador-implacavel'];
-      for (const idObrig of idsObrigatorios) {
-        if (!agentes.some((a) => a && a.id === idObrig)) {
-          const padraoAgente = padraoInicial.find((a) => a.id === idObrig);
-          if (padraoAgente) {
-            agentes.push(padraoAgente);
-          }
-        }
-      }
+    if (ehModeloEditorial) {
       empresa = {
-        agentes,
+        agentes: agentesAtuais,
         atividadeRecente: Array.isArray(parsed.empresa.atividadeRecente)
           ? parsed.empresa.atividadeRecente
           : [],
         atualizadoEm: parsed.empresa.atualizadoEm || new Date().toISOString(),
       };
     } else {
-      empresa = criarEstadoInicialEmpresa();
+      empresa = padraoInicial;
     }
 
     return {
       pedidos: Array.isArray(parsed.pedidos) ? parsed.pedidos : [],
-      dadosUsuarios:
-        parsed.dadosUsuarios && typeof parsed.dadosUsuarios === 'object'
-          ? parsed.dadosUsuarios
-          : {},
       empresa,
     };
   } catch (err) {
     console.error('[DB] Erro ao ler db.json, reinicializando estrutura:', err.message);
     return {
       pedidos: [],
-      dadosUsuarios: {},
       empresa: criarEstadoInicialEmpresa(),
     };
   }
@@ -456,7 +497,7 @@ function gerarTxid() {
   // Alfanumérico [A-Z0-9], até 25 caracteres conforme padrão BCB
   const parteTempo = Date.now().toString(36).toUpperCase();
   const parteRand = crypto.randomBytes(5).toString('hex').toUpperCase();
-  return `LM${parteTempo}${parteRand}`.slice(0, 25);
+  return `CC${parteTempo}${parteRand}`.slice(0, 25);
 }
 
 function gerarTokenAcesso(db) {
@@ -465,7 +506,7 @@ function gerarTokenAcesso(db) {
   do {
     const b1 = crypto.randomBytes(3).toString('hex').toUpperCase();
     const b2 = crypto.randomBytes(3).toString('hex').toUpperCase();
-    token = `LM-${b1}-${b2}`;
+    token = `CC-${b1}-${b2}`;
   } while (existentes.has(token));
   return token;
 }
@@ -522,6 +563,20 @@ function exigirAdmin(req, res) {
   return true;
 }
 
+function listarArquivosDisponiveis(produto, orderBump) {
+  const lista = [];
+  for (const [slug, meta] of Object.entries(ARQUIVOS_ENTREGA)) {
+    if (meta.permitidoPara(produto, orderBump)) {
+      lista.push({
+        arquivo: slug,
+        titulo: meta.titulo,
+        tipo: meta.tipo,
+      });
+    }
+  }
+  return lista;
+}
+
 function validarTokenApp(tokenBruto, db) {
   const token = String(tokenBruto || '').trim();
   if (!token) return null;
@@ -530,12 +585,13 @@ function validarTokenApp(tokenBruto, db) {
     return {
       valido: true,
       modo: 'DEMO',
-      chaveDados: 'DEMO',
-      nome: 'Visitante Demonstração',
-      email: 'demo@lucrofacilmei.com.br',
+      nomeCliente: 'Visitante Demonstração',
+      email: 'demo@editoracantinhocriativo.com.br',
+      produto: 'cantinho_pdf',
+      descricaoProduto: 'Prévia Gratuita — Cantinho Fofo (PDF de Pintura)',
       orderBump: false,
-      produto: 'principal',
       pedidoId: null,
+      arquivosDisponiveis: [],
     };
   }
 
@@ -545,15 +601,19 @@ function validarTokenApp(tokenBruto, db) {
 
   if (!pedido) return null;
 
+  const produto = pedido.produto || 'cantinho_pdf';
+  const orderBump = Boolean(pedido.orderBump);
+
   return {
     valido: true,
-    modo: 'PRO',
-    chaveDados: pedido.tokenAcesso,
-    nome: pedido.nome,
+    modo: 'PAGO',
+    nomeCliente: pedido.nome,
     email: pedido.email,
-    orderBump: Boolean(pedido.orderBump),
-    produto: pedido.produto || 'principal',
+    produto,
+    descricaoProduto: pedido.descricaoProduto || 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute',
+    orderBump,
     pedidoId: pedido.pedidoId,
+    arquivosDisponiveis: listarArquivosDisponiveis(produto, orderBump),
   };
 }
 
@@ -563,222 +623,6 @@ function sanitizarTexto(valor, maxLen = 300) {
     .replace(/[<>]/g, '')
     .trim()
     .slice(0, maxLen);
-}
-
-function sanitizarLancamentos(lista) {
-  return lista.map((item, idx) => {
-    const obj = item && typeof item === 'object' ? item : {};
-    const tipo = String(obj.tipo || 'entrada').toLowerCase() === 'saida' ? 'saida' : 'entrada';
-    const categoria = obj.categoria === 'Retirada Pessoal' ? 'Retirada Pessoal' : 'Negócio';
-    const valorNum = Number(obj.valor);
-    return {
-      id: sanitizarTexto(obj.id || `mov_${idx}_${Date.now()}`, 64),
-      tipo,
-      categoria,
-      descricao: sanitizarTexto(obj.descricao || 'Movimentação', 200),
-      valor: Number.isFinite(valorNum) && valorNum >= 0 ? arredondar2(valorNum) : 0,
-      data: sanitizarTexto(obj.data || new Date().toISOString().slice(0, 10), 20),
-    };
-  });
-}
-
-function sanitizarOrcamentos(lista) {
-  return lista.map((item, idx) => {
-    const obj = item && typeof item === 'object' ? item : {};
-    const valorNum = Number(obj.valor ?? obj.valorTotal);
-    const validadeNum = parseInt(obj.validade, 10);
-    const stRaw = String(obj.status || 'Enviado').toLowerCase();
-    const status =
-      stRaw === 'aprovado' ? 'Aprovado' : stRaw === 'recusado' ? 'Recusado' : 'Enviado';
-
-    return {
-      id: sanitizarTexto(obj.id || `orc_${idx}_${Date.now()}`, 64),
-      cliente: sanitizarTexto(obj.cliente || 'Cliente', 120),
-      telefone: sanitizarTexto(obj.telefone || obj.whatsapp || '', 40),
-      itens: sanitizarTexto(
-        typeof obj.itens === 'string' ? obj.itens : obj.servico || '',
-        2000
-      ),
-      valor: Number.isFinite(valorNum) && valorNum >= 0 ? arredondar2(valorNum) : 0,
-      validade: Number.isFinite(validadeNum) && validadeNum > 0 ? Math.min(validadeNum, 365) : 7,
-      empresa: sanitizarTexto(obj.empresa || '', 120),
-      pix: sanitizarTexto(obj.pix || '', 120),
-      status,
-      criadoEm: sanitizarTexto(obj.criadoEm || new Date().toISOString().slice(0, 10), 30),
-    };
-  });
-}
-
-function sanitizarDas(lista, anoPadrao) {
-  return lista.slice(0, 24).map((item, idx) => {
-    const obj = item && typeof item === 'object' ? item : {};
-    const mesNum = String((idx % 12) + 1).padStart(2, '0');
-    return {
-      competencia: sanitizarTexto(obj.competencia || `${mesNum}/${anoPadrao}`, 20),
-      key: sanitizarTexto(obj.key || `${anoPadrao}-${idx % 12}`, 20),
-      pago: Boolean(obj.pago),
-    };
-  });
-}
-
-function sanitizarPerfil(perfilInput, atual) {
-  const base = atual && typeof atual === 'object' ? atual : {};
-  const src = perfilInput && typeof perfilInput === 'object' ? perfilInput : {};
-  const resultado = { ...base };
-  const camposTexto = [
-    'nomeNegocio',
-    'responsavel',
-    'cnpj',
-    'categoriaMei',
-    'telefone',
-    'email',
-    'cidade',
-    'chavePix',
-  ];
-  for (const campo of camposTexto) {
-    if (src[campo] !== undefined) {
-      resultado[campo] = sanitizarTexto(src[campo], 150);
-    }
-  }
-  if (src.limiteAnual !== undefined) {
-    const lim = Number(src.limiteAnual);
-    if (Number.isFinite(lim) && lim > 0) {
-      resultado.limiteAnual = arredondar2(lim);
-    }
-  }
-  return resultado;
-}
-
-function criarDas12Meses(ano, mesesPagos = []) {
-  const pagosSet = new Set(mesesPagos);
-  return Array.from({ length: 12 }, (_, idx) => {
-    const mesNum = String(idx + 1).padStart(2, '0');
-    return {
-      competencia: `${mesNum}/${ano}`,
-      key: `${ano}-${idx}`,
-      pago: pagosSet.has(idx),
-    };
-  });
-}
-
-function criarDadosIniciais(sessao) {
-  const hoje = new Date();
-  const ano = hoje.getFullYear();
-  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-  const dia = String(hoje.getDate()).padStart(2, '0');
-  const hojeIso = `${ano}-${mes}-${dia}`;
-
-  if (sessao.modo === 'PRO') {
-    return {
-      perfil: {
-        nomeNegocio: `MEI de ${sessao.nome || 'Empreendedor'}`,
-        responsavel: sessao.nome || 'Empreendedor MEI',
-        cnpj: '',
-        categoriaMei: 'Comércio e Serviços',
-        telefone: '',
-        email: sessao.email || '',
-        cidade: '',
-        chavePix: '',
-        limiteAnual: 81000,
-      },
-      lancamentos: [],
-      orcamentos: [],
-      das: criarDas12Meses(ano, []),
-    };
-  }
-
-  // Modo DEMO: dados realistas alinhados ao front-end
-  const mesAtualIdx = hoje.getMonth();
-  const mesesPagosDemo = [];
-  for (let i = 0; i < Math.min(mesAtualIdx, 3); i += 1) {
-    mesesPagosDemo.push(i);
-  }
-  if (mesesPagosDemo.length === 0) {
-    mesesPagosDemo.push(0);
-  }
-
-  return {
-    perfil: {
-      nomeNegocio: 'Studio & Serviços Exemplo MEI',
-      responsavel: 'Visitante Demonstração',
-      cnpj: '48.219.654/0001-12',
-      categoriaMei: 'Comércio e Serviços',
-      telefone: '(11) 99876-5432',
-      email: 'demo@lucrofacilmei.com.br',
-      cidade: 'São Paulo - SP',
-      chavePix: 'meu-pix@email.com',
-      limiteAnual: 81000,
-    },
-    lancamentos: [
-      {
-        id: 'LANC-001',
-        tipo: 'entrada',
-        categoria: 'Negócio',
-        descricao: 'Projeto Cliente Ana Paula',
-        valor: 1850.0,
-        data: `${ano}-${mes}-04`,
-      },
-      {
-        id: 'LANC-002',
-        tipo: 'entrada',
-        categoria: 'Negócio',
-        descricao: 'Consultoria Mensal Loja Central',
-        valor: 2400.0,
-        data: `${ano}-${mes}-09`,
-      },
-      {
-        id: 'LANC-003',
-        tipo: 'saida',
-        categoria: 'Negócio',
-        descricao: 'Compra de insumos e materiais',
-        valor: 620.0,
-        data: `${ano}-${mes}-10`,
-      },
-      {
-        id: 'LANC-004',
-        tipo: 'saida',
-        categoria: 'Retirada Pessoal',
-        descricao: 'Pró-labore / Retirada semanal',
-        valor: 900.0,
-        data: `${ano}-${mes}-12`,
-      },
-      {
-        id: 'LANC-005',
-        tipo: 'entrada',
-        categoria: 'Negócio',
-        descricao: 'Manutenção Expressa #102',
-        valor: 1450.0,
-        data: hojeIso,
-      },
-    ],
-    orcamentos: [
-      {
-        id: 'ORC-101',
-        cliente: 'Marcos Vinícius',
-        telefone: '(11) 98888-7766',
-        itens: 'Pacote completo de manutenção + revisão preventiva com garantia de 90 dias.',
-        valor: 890.0,
-        validade: 7,
-        empresa: 'Studio & Serviços Exemplo MEI',
-        pix: 'meu-pix@email.com',
-        status: 'Enviado',
-        criadoEm: hojeIso,
-      },
-      {
-        id: 'ORC-102',
-        cliente: 'Ana Paula Costa',
-        telefone: '(11) 97777-5544',
-        itens: 'Implementação completa conforme briefing aprovado + suporte pós-entrega.',
-        valor: 1850.0,
-        validade: 7,
-        empresa: 'Studio & Serviços Exemplo MEI',
-        pix: 'meu-pix@email.com',
-        status: 'Aprovado',
-        criadoEm: `${ano}-${mes}-04`,
-      },
-    ],
-    das: criarDas12Meses(ano, mesesPagosDemo),
-  };
 }
 
 // =============================
@@ -839,29 +683,80 @@ function lerCorpoJson(req) {
   });
 }
 
+function enviarArquivoSeguro(req, res, baseDir, caminhoRelativo, opts = {}) {
+  const caminhoAbsoluto = path.resolve(baseDir, caminhoRelativo);
+
+  // Proteção rigorosa contra Path Traversal
+  if (
+    caminhoAbsoluto !== baseDir &&
+    !caminhoAbsoluto.startsWith(baseDir + path.sep)
+  ) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Acesso negado.');
+    return;
+  }
+
+  fs.stat(caminhoAbsoluto, (err, stats) => {
+    if (err || !stats.isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Arquivo não encontrado.');
+      return;
+    }
+
+    const ext = path.extname(caminhoAbsoluto).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const headers = {
+      'Content-Type': contentType,
+      'Content-Length': stats.size,
+      'X-Content-Type-Options': 'nosniff',
+    };
+
+    if (opts.attachmentName) {
+      headers['Content-Disposition'] = `attachment; filename="${opts.attachmentName}"`;
+      headers['Cache-Control'] = 'no-store';
+    } else if (opts.cacheControl) {
+      headers['Cache-Control'] = opts.cacheControl;
+    }
+
+    res.writeHead(200, headers);
+
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+
+    const stream = fs.createReadStream(caminhoAbsoluto);
+    stream.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      }
+      res.end('Erro interno ao ler arquivo.');
+    });
+    stream.pipe(res);
+  });
+}
+
 function servirArquivoEstatico(req, res, pathname) {
+  // Capas oficiais servidas diretamente de ./assets
+  if (CAPAS_PUBLICAS[pathname]) {
+    enviarArquivoSeguro(req, res, ASSETS_DIR, CAPAS_PUBLICAS[pathname], {
+      cacheControl: 'public, max-age=86400',
+    });
+    return;
+  }
+
   // Mapeamento de rotas amigáveis
   let caminhoRelativo;
   if (pathname === '/' || pathname === '/index.html') {
     caminhoRelativo = 'index.html';
-  } else if (pathname === '/app' || pathname === '/app/') {
-    caminhoRelativo = 'app.html';
-  } else if (pathname === '/admin' || pathname === '/admin/') {
-    caminhoRelativo = 'admin.html';
-  } else if (pathname === '/upsell' || pathname === '/upsell/') {
-    caminhoRelativo = 'upsell.html';
-  } else if (pathname === '/prompts' || pathname === '/prompts/') {
-    caminhoRelativo = 'prompts.html';
-  } else if (pathname === '/empresa' || pathname === '/empresa/') {
-    caminhoRelativo = 'empresa.html';
   } else if (pathname === '/loja' || pathname === '/loja/') {
     caminhoRelativo = 'loja.html';
-  } else if (pathname === '/delivery' || pathname === '/delivery/') {
-    caminhoRelativo = 'delivery.html';
-  } else if (pathname === '/curriculo' || pathname === '/curriculo/') {
-    caminhoRelativo = 'curriculo.html';
-  } else if (pathname === '/guias' || pathname === '/guias/') {
-    caminhoRelativo = 'guias.html';
+  } else if (pathname === '/entrega' || pathname === '/entrega/') {
+    caminhoRelativo = 'entrega.html';
+  } else if (pathname === '/admin' || pathname === '/admin/') {
+    caminhoRelativo = 'admin.html';
+  } else if (pathname === '/empresa' || pathname === '/empresa/') {
+    caminhoRelativo = 'empresa.html';
   } else if (pathname === '/robots.txt') {
     caminhoRelativo = 'robots.txt';
   } else if (pathname === '/sitemap.xml') {
@@ -885,48 +780,7 @@ function servirArquivoEstatico(req, res, pathname) {
     caminhoRelativo = decodificado.replace(/^\/+/, '');
   }
 
-  const caminhoAbsoluto = path.resolve(PUBLIC_DIR, caminhoRelativo);
-
-  // Proteção rigorosa contra Path Traversal
-  if (
-    caminhoAbsoluto !== PUBLIC_DIR &&
-    !caminhoAbsoluto.startsWith(PUBLIC_DIR + path.sep)
-  ) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Acesso negado.');
-    return;
-  }
-
-  fs.stat(caminhoAbsoluto, (err, stats) => {
-    if (err || !stats.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Arquivo não encontrado.');
-      return;
-    }
-
-    const ext = path.extname(caminhoAbsoluto).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Content-Length': stats.size,
-      'X-Content-Type-Options': 'nosniff',
-    });
-
-    if (req.method === 'HEAD') {
-      res.end();
-      return;
-    }
-
-    const stream = fs.createReadStream(caminhoAbsoluto);
-    stream.on('error', () => {
-      if (!res.headersSent) {
-        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      }
-      res.end('Erro interno ao ler arquivo.');
-    });
-    stream.pipe(res);
-  });
+  enviarArquivoSeguro(req, res, PUBLIC_DIR, caminhoRelativo);
 }
 
 // =============================
@@ -949,7 +803,7 @@ async function tratarApi(req, res, urlObj) {
   if (method === 'GET' && pathname === '/api/health') {
     enviarJson(res, 200, {
       ok: true,
-      servico: 'LucroFácil MEI',
+      servico: 'Editora Cantinho Criativo — PDFs & Livros de Colorir',
       chavePix: CHAVE_PIX,
       timestamp: new Date().toISOString(),
     });
@@ -995,9 +849,9 @@ async function tratarApi(req, res, urlObj) {
     }
 
     const body = await lerCorpoJson(req);
-    const nome = String(body.nome || '').trim();
-    const email = String(body.email || '').trim().toLowerCase();
-    const whatsapp = String(body.whatsapp || '').trim();
+    const nome = sanitizarTexto(body.nome || '', 120);
+    const email = sanitizarTexto(body.email || '', 150).toLowerCase();
+    const whatsapp = sanitizarTexto(body.whatsapp || '', 40);
     const orderBump = Boolean(body.orderBump);
 
     if (!nome || nome.length < 2) {
@@ -1014,36 +868,29 @@ async function tratarApi(req, res, urlObj) {
       return;
     }
 
-    const produtoInput = String(body.produto || 'principal').trim().toLowerCase();
-    let produto = 'principal';
+    const produtoInput = String(body.produto || 'cantinho_pdf').trim().toLowerCase();
+    let produto = 'cantinho_pdf';
     let orderBumpEfetivo = false;
-    let descricaoProduto = 'LucroFácil MEI';
-    let valor = PRECO_BASE;
+    let descricaoProduto = 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute';
+    let valor = PRECO_CANTINHO_PDF;
 
-    if (produtoInput === 'upsell') {
-      produto = 'upsell';
-      descricaoProduto = 'Pack Turbo IA MEI';
-      valor = PRECO_UPSELL;
-    } else if (produtoInput === 'delivery') {
-      produto = 'delivery';
-      descricaoProduto = 'Cardápio & Preço Delivery Pro';
-      valor = PRECO_DELIVERY;
-    } else if (produtoInput === 'curriculo') {
-      produto = 'curriculo';
-      descricaoProduto = 'Currículo Blindado ATS';
-      valor = PRECO_CURRICULO;
-    } else if (produtoInput === 'combo_total') {
-      produto = 'combo_total';
+    if (produtoInput === 'guardioes_serie') {
+      produto = 'guardioes_serie';
+      orderBumpEfetivo = false;
+      descricaoProduto = 'Coleção Os Guardiões do Planeta Verde — Vols. 1, 2 e 3 em PDF';
+      valor = PRECO_GUARDIOES_SERIE;
+    } else if (produtoInput === 'combo_pintura') {
+      produto = 'combo_pintura';
       orderBumpEfetivo = true;
-      descricaoProduto = 'Combo Empresa Total — Todos os 4 Produtos';
-      valor = PRECO_COMBO_TOTAL;
+      descricaoProduto = 'Super Combo Editora: Cantinho Fofo 35 Págs + Modo Anti-Mancha + Guardiões Vols. 1, 2 e 3';
+      valor = PRECO_COMBO_PINTURA;
     } else {
-      produto = 'principal';
+      produto = 'cantinho_pdf';
       orderBumpEfetivo = orderBump;
       descricaoProduto = orderBumpEfetivo
-        ? 'LucroFácil MEI + Order Bump'
-        : 'LucroFácil MEI';
-      valor = orderBumpEfetivo ? PRECO_ORDER_BUMP : PRECO_BASE;
+        ? 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute + Coleção Os Guardiões (3 Volumes PDF)'
+        : 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute';
+      valor = orderBumpEfetivo ? PRECO_CANTINHO_COM_BUMP : PRECO_CANTINHO_PDF;
     }
 
     const pedidoId = gerarPedidoId();
@@ -1085,6 +932,7 @@ async function tratarApi(req, res, urlObj) {
       txid: pedido.txid,
       produto: pedido.produto,
       descricaoProduto: pedido.descricaoProduto,
+      orderBump: pedido.orderBump,
       valor: pedido.valor,
       pixCopiaECola: pedido.pixCopiaECola,
       chavePix: CHAVE_PIX,
@@ -1110,8 +958,8 @@ async function tratarApi(req, res, urlObj) {
       pedidoId: pedido.pedidoId,
       txid: pedido.txid,
       nome: pedido.nome,
-      produto: pedido.produto || 'principal',
-      descricaoProduto: pedido.descricaoProduto || 'LucroFácil MEI',
+      produto: pedido.produto || 'cantinho_pdf',
+      descricaoProduto: pedido.descricaoProduto || 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute',
       valor: pedido.valor,
       orderBump: Boolean(pedido.orderBump),
       chavePix: pedido.chavePix || CHAVE_PIX,
@@ -1195,8 +1043,8 @@ async function tratarApi(req, res, urlObj) {
     const secretBase32 = gerarSegredoBase32(20);
     const otpauthUri = gerarUriOtpAuth({
       secret: secretBase32,
-      conta: 'brandon@lucrofacilmei.com.br',
-      emissor: 'LucroFacil MEI Admin',
+      conta: 'brandon@editoracantinhocriativo.com.br',
+      emissor: 'Editora Cantinho Criativo Admin',
     });
     const qrUrl = `/api/qr?data=${encodeURIComponent(otpauthUri)}`;
     const senhaForteSugerida = gerarSenhaForte(20);
@@ -1235,35 +1083,9 @@ async function tratarApi(req, res, urlObj) {
       (a, b) => new Date(b.criadoEm).getTime() - new Date(a.criadoEm).getTime()
     );
 
-    let pagos = 0;
-    let pendentes = 0;
-    let revogados = 0;
-    let receitaConfirmada = 0;
-    let receitaPendente = 0;
-
-    for (const p of pedidosOrdenados) {
-      const val = Number(p.valor) || 0;
-      if (p.status === 'PAGO') {
-        pagos += 1;
-        receitaConfirmada += val;
-      } else if (p.status === 'REVOGADO') {
-        revogados += 1;
-      } else {
-        pendentes += 1;
-        receitaPendente += val;
-      }
-    }
-
     enviarJson(res, 200, {
       pedidos: pedidosOrdenados,
-      resumo: {
-        totalPedidos: pedidosOrdenados.length,
-        pagos,
-        pendentes,
-        revogados,
-        receitaConfirmada: arredondar2(receitaConfirmada),
-        receitaPendente: arredondar2(receitaPendente),
-      },
+      resumo: calcularResumoVendas(pedidosOrdenados),
     });
     return;
   }
@@ -1333,106 +1155,55 @@ async function tratarApi(req, res, urlObj) {
     enviarJson(res, 200, {
       valido: true,
       modo: sessao.modo,
-      nome: sessao.nome,
+      nomeCliente: sessao.nomeCliente,
       email: sessao.email,
+      produto: sessao.produto,
+      descricaoProduto: sessao.descricaoProduto,
       orderBump: sessao.orderBump,
-      produto: sessao.produto || 'principal',
       pedidoId: sessao.pedidoId,
+      arquivosDisponiveis: sessao.arquivosDisponiveis,
     });
     return;
   }
 
-  // GET /api/app/dados?token=...
-  if (method === 'GET' && pathname === '/api/app/dados') {
+  // GET /api/download/:arquivo?token=...
+  const matchDownload = pathname.match(/^\/api\/download\/([^/]+)$/);
+  if (method === 'GET' && matchDownload) {
+    const arquivoSlug = decodeURIComponent(matchDownload[1]);
     const token = searchParams.get('token');
     const db = lerDb();
     const sessao = validarTokenApp(token, db);
 
     if (!sessao) {
-      enviarJson(res, 401, { erro: 'Token inválido ou não autorizado.' });
+      enviarJson(res, 401, {
+        erro: 'Token inválido ou pagamento ainda não confirmado.',
+      });
       return;
     }
 
     if (sessao.modo === 'DEMO') {
-      enviarJson(res, 200, criarDadosIniciais(sessao));
+      enviarJson(res, 403, {
+        erro: 'Download bloqueado no modo DEMO. Conclua o pagamento via PIX para liberar os PDFs originais.',
+      });
       return;
     }
 
-    const salvo = db.dadosUsuarios[sessao.chaveDados];
-    if (salvo) {
-      enviarJson(res, 200, salvo);
+    const metaArquivo = ARQUIVOS_ENTREGA[arquivoSlug];
+    if (!metaArquivo) {
+      enviarJson(res, 404, { erro: 'Arquivo solicitado não encontrado no catálogo.' });
       return;
     }
 
-    const iniciais = criarDadosIniciais(sessao);
-    enviarJson(res, 200, iniciais);
-    return;
-  }
-
-  // POST /api/app/dados?token=...
-  if (method === 'POST' && pathname === '/api/app/dados') {
-    const token = searchParams.get('token');
-    const db = lerDb();
-    const sessao = validarTokenApp(token, db);
-
-    if (!sessao) {
-      enviarJson(res, 401, { erro: 'Token inválido ou não autorizado.' });
+    if (!metaArquivo.permitidoPara(sessao.produto, sessao.orderBump)) {
+      enviarJson(res, 403, {
+        erro: 'Este arquivo não faz parte do pacote adquirido neste pedido.',
+      });
       return;
     }
 
-    if (sessao.modo === 'DEMO') {
-      enviarJson(res, 200, { ok: true, modo: 'DEMO', persistido: false });
-      return;
-    }
-
-    const body = await lerCorpoJson(req);
-
-    if (body.lancamentos !== undefined) {
-      if (!Array.isArray(body.lancamentos)) {
-        enviarJson(res, 400, { erro: 'Campo lancamentos deve ser um array.' });
-        return;
-      }
-      if (body.lancamentos.length > 500) {
-        enviarJson(res, 400, { erro: 'Limite máximo de 500 lançamentos excedido.' });
-        return;
-      }
-    }
-
-    if (body.orcamentos !== undefined) {
-      if (!Array.isArray(body.orcamentos)) {
-        enviarJson(res, 400, { erro: 'Campo orcamentos deve ser um array.' });
-        return;
-      }
-      if (body.orcamentos.length > 500) {
-        enviarJson(res, 400, { erro: 'Limite máximo de 500 orçamentos excedido.' });
-        return;
-      }
-    }
-
-    const atual = db.dadosUsuarios[sessao.chaveDados] || criarDadosIniciais(sessao);
-    const anoAtual = new Date().getFullYear();
-
-    const novoEstado = {
-      lancamentos:
-        body.lancamentos !== undefined
-          ? sanitizarLancamentos(body.lancamentos)
-          : atual.lancamentos,
-      orcamentos:
-        body.orcamentos !== undefined
-          ? sanitizarOrcamentos(body.orcamentos)
-          : atual.orcamentos,
-      das: Array.isArray(body.das) ? sanitizarDas(body.das, anoAtual) : atual.das,
-      perfil:
-        body.perfil && typeof body.perfil === 'object'
-          ? sanitizarPerfil(body.perfil, atual.perfil)
-          : atual.perfil,
-      atualizadoEm: new Date().toISOString(),
-    };
-
-    db.dadosUsuarios[sessao.chaveDados] = novoEstado;
-    salvarDb(db);
-
-    enviarJson(res, 200, { ok: true });
+    enviarArquivoSeguro(req, res, ASSETS_DIR, metaArquivo.caminho, {
+      attachmentName: metaArquivo.nomeDownload,
+    });
     return;
   }
 
@@ -1481,7 +1252,7 @@ async function tratarApi(req, res, urlObj) {
         agenteId: 'TODOS',
         mensagem:
           mensagemCustom ||
-          `ORDEM GERAL DO CHEFE: Todos os ${db.empresa.agentes.length} agentes em ritmo máximo de execução e vendas!`,
+          `ORDEM GERAL DO CHEFE: Todos os ${db.empresa.agentes.length} agentes em ritmo máximo de vendas de PDFs & Livros Infantis!`,
         criadoEm: agora,
       };
     } else {
@@ -1568,6 +1339,171 @@ async function tratarApi(req, res, urlObj) {
     return;
   }
 
+  // POST /api/webhook/hotmart
+  if (method === 'POST' && pathname === '/api/webhook/hotmart') {
+    const hottokConfigurado = String(process.env.HOTMART_HOTTOK || '').trim();
+    const hottokRecebido = String(req.headers['x-hotmart-hottok'] || '').trim();
+
+    if (hottokConfigurado) {
+      if (!hottokRecebido || !compararSeguro(hottokRecebido, hottokConfigurado)) {
+        enviarJson(res, 401, { erro: 'x-hotmart-hottok inválido ou ausente.' });
+        return;
+      }
+    } else {
+      console.warn(
+        '[HOTMART] Aviso: HOTMART_HOTTOK não configurado. Webhook aceito em modo de teste inicial.'
+      );
+    }
+
+    const body = await lerCorpoJson(req);
+    const evento = String(body.event || '').trim().toUpperCase();
+    const data = body.data && typeof body.data === 'object' ? body.data : body;
+    const buyer = data.buyer && typeof data.buyer === 'object' ? data.buyer : {};
+    const purchase = data.purchase && typeof data.purchase === 'object' ? data.purchase : {};
+    const product = data.product && typeof data.product === 'object' ? data.product : {};
+
+    const transaction = sanitizarTexto(purchase.transaction || '', 80);
+    const agora = new Date().toISOString();
+
+    if (evento === 'PURCHASE_APPROVED' || evento === 'PURCHASE_COMPLETE') {
+      const db = lerDb();
+
+      // Idempotência: se já existe pedido PAGO com a mesma transação Hotmart
+      const existente = transaction
+        ? db.pedidos.find((p) => p.txid === transaction && p.origem === 'HOTMART')
+        : null;
+
+      if (existente && existente.status === 'PAGO' && existente.tokenAcesso) {
+        enviarJson(res, 200, {
+          ok: true,
+          evento,
+          pedidoId: existente.pedidoId,
+          tokenAcesso: existente.tokenAcesso,
+        });
+        return;
+      }
+
+      const nome = sanitizarTexto(buyer.name || 'Cliente Hotmart', 120);
+      const email = sanitizarTexto(buyer.email || '', 150).toLowerCase();
+      const whatsapp = sanitizarTexto(buyer.checkout_phone || buyer.phone || '', 40);
+      const nomeProduto = sanitizarTexto(
+        product.name || 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute',
+        160
+      );
+      const precoRaw =
+        purchase.price && purchase.price.value !== undefined
+          ? purchase.price.value
+          : purchase.full_price && purchase.full_price.value !== undefined
+            ? purchase.full_price.value
+            : PRECO_CANTINHO_PDF;
+      const valorNum = Number(precoRaw);
+      const valor = Number.isFinite(valorNum) && valorNum >= 0 ? arredondar2(valorNum) : PRECO_CANTINHO_PDF;
+
+      const prodLower = nomeProduto.toLowerCase();
+      let produto = 'cantinho_pdf';
+      let orderBump = false;
+      if (prodLower.includes('combo')) {
+        produto = 'combo_pintura';
+        orderBump = true;
+      } else if (prodLower.includes('guardi') || prodLower.includes('planeta')) {
+        produto = 'guardioes_serie';
+      }
+
+      const pedidoId = existente ? existente.pedidoId : gerarPedidoId();
+      const txid = transaction || gerarTxid();
+      const tokenAcesso = gerarTokenAcesso(db);
+
+      if (existente) {
+        existente.status = 'PAGO';
+        existente.tokenAcesso = tokenAcesso;
+        existente.pagoEm = agora;
+        existente.valor = valor;
+      } else {
+        db.pedidos.push({
+          pedidoId,
+          txid,
+          nome,
+          email,
+          whatsapp,
+          produto,
+          descricaoProduto: nomeProduto,
+          orderBump,
+          valor,
+          origem: 'HOTMART',
+          chavePix: CHAVE_PIX,
+          pixCopiaECola: null,
+          status: 'PAGO',
+          tokenAcesso,
+          criadoEm: agora,
+          pagoEm: agora,
+        });
+      }
+
+      db.empresa.atividadeRecente.unshift({
+        id: `LOG-${Date.now()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+        tipo: 'venda_hotmart',
+        autor: 'Hotmart Webhook',
+        agenteId: 'fiscal-financeiro',
+        mensagem: `💰 VENDA HOTMART APROVADA! ${nome} comprou "${nomeProduto}" (R$ ${valor.toFixed(2)}) — Token ${tokenAcesso} liberado.`,
+        criadoEm: agora,
+      });
+      if (db.empresa.atividadeRecente.length > 50) {
+        db.empresa.atividadeRecente = db.empresa.atividadeRecente.slice(0, 50);
+      }
+      db.empresa.atualizadoEm = agora;
+      salvarDb(db);
+
+      enviarJson(res, 200, {
+        ok: true,
+        evento,
+        pedidoId,
+        tokenAcesso,
+      });
+      return;
+    }
+
+    if (evento === 'PURCHASE_REFUNDED' || evento === 'PURCHASE_CHARGEBACK') {
+      const db = lerDb();
+      const pedido = transaction ? db.pedidos.find((p) => p.txid === transaction) : null;
+
+      if (pedido) {
+        pedido.status = 'REVOGADO';
+        pedido.tokenAcesso = null;
+        pedido.revogadoEm = agora;
+
+        db.empresa.atividadeRecente.unshift({
+          id: `LOG-${Date.now()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`,
+          tipo: 'revogacao_hotmart',
+          autor: 'Hotmart Webhook',
+          agenteId: 'fiscal-financeiro',
+          mensagem: `⚠️ ${evento} Hotmart: pedido ${pedido.pedidoId} (tx ${transaction}) revogado automaticamente.`,
+          criadoEm: agora,
+        });
+        if (db.empresa.atividadeRecente.length > 50) {
+          db.empresa.atividadeRecente = db.empresa.atividadeRecente.slice(0, 50);
+        }
+        db.empresa.atualizadoEm = agora;
+        salvarDb(db);
+      }
+
+      enviarJson(res, 200, {
+        ok: true,
+        evento,
+        pedidoId: pedido ? pedido.pedidoId : null,
+        tokenAcesso: null,
+      });
+      return;
+    }
+
+    enviarJson(res, 200, {
+      ok: true,
+      evento: evento || 'DESCONHECIDO',
+      pedidoId: null,
+      tokenAcesso: null,
+    });
+    return;
+  }
+
   enviarJson(res, 404, { erro: 'Endpoint da API não encontrado.' });
 }
 
@@ -1608,7 +1544,7 @@ if (require.main === module) {
   garantirEstruturaDb();
   server.listen(PORT, () => {
     console.log(`==============================================`);
-    console.log(`  LucroFácil MEI — Servidor rodando!`);
+    console.log(`  Editora Cantinho Criativo — Servidor rodando!`);
     console.log(`  URL: http://localhost:${PORT}`);
     console.log(`  Chave PIX: ${CHAVE_PIX}`);
     console.log(`  Banco local: ${DB_PATH}`);
