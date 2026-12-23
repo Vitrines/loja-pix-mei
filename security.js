@@ -132,13 +132,13 @@ function validarCodigoTotp(secretBase32, codigo, janela = 1, timestampMs = Date.
  */
 function gerarUriOtpAuth({
   secret,
-  conta = 'admin@lucrofacilmei.com.br',
-  emissor = 'LucroFacil MEI',
+  conta = 'admin@cantinhocriativo.com.br',
+  emissor = 'Editora Cantinho Criativo',
 } = {}) {
   const segredoLimpo = String(secret || '')
     .toUpperCase()
     .replace(/[\s=-]+/g, '');
-  const labelEmissor = encodeURIComponent(String(emissor || 'LucroFacil MEI').trim());
+  const labelEmissor = encodeURIComponent(String(emissor || 'Editora Cantinho Criativo').trim());
   const labelConta = encodeURIComponent(String(conta || 'admin').trim());
 
   return (

@@ -1,7 +1,7 @@
 {
-  "name": "lucrofacil-mei",
-  "version": "1.0.0",
-  "description": "Servidor back-end do LucroFácil MEI com geração de PIX EMV/BR Code (Banco Central do Brasil) e API de pedidos e aplicativo.",
+  "name": "editora-cantinho-criativo",
+  "version": "2.0.0",
+  "description": "Servidor da Editora Cantinho Criativo com checkout PIX EMV (Banco Central do Brasil), entrega automática de PDFs de colorir e histórias infantis, 2FA e webhook Hotmart.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

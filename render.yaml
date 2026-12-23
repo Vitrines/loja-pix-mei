@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: lucrofacil-mei
+    name: editora-cantinho-criativo
     runtime: node
     plan: free
     buildCommand: "npm install"
