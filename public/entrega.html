@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área de Entrega &amp; Downloads — Editora Cantinho Criativo</title>
+  <meta name="description" content="Portal oficial de download instantâneo dos livros e PDFs de colorir e histórias infantis da Editora Cantinho Criativo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .download-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .preview-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .preview-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body class="landing-bg" style="min-height: 100vh;">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-icon">CC</span>
+        <span>Editora <span class="accent">Cantinho Criativo</span></span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/" class="btn btn-secondary btn-sm">🎨 Cantinho Fofo</a>
+        <a href="/loja" class="btn btn-secondary btn-sm">📚 Vitrine da Editora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 42px; padding-bottom: 72px; max-width: 860px;">
+    <div id="estado-carregando" class="card" style="text-align: center; padding: 40px;">
+      <div style="font-size: 2rem;">⏳</div>
+      <h1 style="font-size: 1.4rem; margin-top: 10px;">Validando seu token de acesso...</h1>
+      <p class="text-muted" style="margin-top: 6px;">Aguarde um instante enquanto verificamos seu pedido.</p>
+    </div>
+
+    <div id="estado-erro" class="card hidden" style="text-align: center; padding: 40px; border-color: rgba(239, 68, 68, 0.4);">
+      <div style="font-size: 2.2rem;">🔒</div>
+      <h1 style="font-size: 1.5rem; margin-top: 10px;">Token Inválido ou Pagamento Pendente</h1>
+      <p id="erro-mensagem" class="text-muted" style="margin-top: 8px;">
+        Não encontramos um pagamento confirmado para este link. Se você acabou de fazer o PIX, aguarde alguns segundos e recarregue a página.
+      </p>
+      <div style="display:flex; justify-content:center; gap:12px; margin-top: 22px; flex-wrap:wrap;">
+        <a href="/#checkout" class="btn btn-primary">🎨 Comprar Cantinho Fofo (R$ 12,90)</a>
+        <a href="/loja" class="btn btn-secondary">📚 Ver Vitrine</a>
+      </div>
+    </div>
+
+    <div id="estado-demo" class="card hidden" style="border-color: rgba(245, 158, 11, 0.45); padding: 28px;">
+      <span class="badge badge-gold">👀 MODO PRÉVIA (DEMO)</span>
+      <h1 style="font-size: 1.75rem; margin-top: 12px;">Prévia da Área de Entrega Instantânea</h1>
+      <p style="color: var(--text-secondary); margin-top: 8px;">
+        No modo <strong>DEMO</strong>, os downloads dos arquivos PDF originais ficam bloqueados. Assim que você concluir seu pedido via PIX, esta mesma tela libera todos os botões de download imediato!
+      </p>
+
+      <div class="preview-grid">
+        <div class="preview-card">
+          <img src="/capas/cantinho-fofo.jpg" alt="Cantinho Fofo Cozy & Cute" />
+          <strong>Cantinho Fofo (35 Cenas)</strong>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">PDF + Modo Anti-Mancha</div>
+        </div>
+        <div class="preview-card">
+          <img src="/capas/guardioes.jpg" alt="Os Guardiões do Planeta Verde" />
+          <strong>Os Guardiões (3 Volumes)</strong>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Vols. 1, 2 e 3 em PDF</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; text-align: center; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 14px; padding: 20px;">
+        <h2 style="font-size: 1.2rem;">Liberar Download Agora por Apenas R$ 12,90 no PIX</h2>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">
+          Acesso vitalício para imprimir quantas vezes quiser em casa.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; margin-top: 16px; flex-wrap:wrap;">
+          <a href="/#checkout" class="btn btn-primary">⚡ Comprar Cantinho Fofo por R$ 12,90</a>
+          <a href="/loja" class="btn btn-gold">🏆 Ver Super Combo (R$ 24,90)</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="estado-pago" class="card hidden" style="border-color: rgba(16, 185, 129, 0.45); padding: 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+        <div>
+          <span class="badge badge-emerald">✅ PAGAMENTO CONFIRMADO • ACESSO LIBERADO</span>
+          <h1 style="font-size: 1.7rem; margin-top: 10px;">
+            Olá, <span id="cliente-nome" class="text-emerald">Cliente</span>! Seus PDFs estão prontos
+          </h1>
+          <p id="produto-descricao" style="color: var(--text-secondary); margin-top: 4px; font-size: 0.94rem;"></p>
+        </div>
+        <div class="mono" style="font-size: 0.8rem; color: var(--text-muted); background: var(--bg-input); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-subtle);">
+          Pedido: <span id="cliente-pedido">-</span>
+        </div>
+      </div>
+
+      <div id="lista-downloads" style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;"></div>
+
+      <div style="margin-top: 22px; padding: 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 0.85rem; color: var(--text-secondary);">
+        💡 <strong>Dica de Impressão:</strong> Salve este link nos favoritos! Para o <em>Cantinho Fofo</em>, use papel 120g ou 180g se for pintar com canetinhas Touch/Posca, ou abra o arquivo <strong>Modo Anti-Mancha</strong> para imprimir com folha em branco intercalada.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (sel) => document.querySelector(sel);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      async function iniciar() {
+        const params = new URLSearchParams(window.location.search);
+        const token = (params.get('token') || '').trim();
+
+        if (!token) {
+          $('#estado-carregando').classList.add('hidden');
+          $('#estado-erro').classList.remove('hidden');
+          $('#erro-mensagem').textContent = 'Nenhum token informado na URL.';
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/app/validar?token=${encodeURIComponent(token)}`, { cache: 'no-store' });
+          const data = await res.json();
+
+          $('#estado-carregando').classList.add('hidden');
+
+          if (!res.ok || !data.valido) {
+            $('#estado-erro').classList.remove('hidden');
+            $('#erro-mensagem').textContent = data.erro || 'Token inválido ou expirado.';
+            return;
+          }
+
+          if (data.modo === 'DEMO') {
+            $('#estado-demo').classList.remove('hidden');
+            return;
+          }
+
+          $('#cliente-nome').textContent = data.nomeCliente || 'Cliente';
+          $('#produto-descricao').textContent = data.descricaoProduto || 'Pacote Digital Liberado';
+          $('#cliente-pedido').textContent = data.pedidoId || '-';
+
+          const arquivos = Array.isArray(data.arquivosDisponiveis) ? data.arquivosDisponiveis : [];
+          const container = $('#lista-downloads');
+          if (arquivos.length === 0) {
+            container.innerHTML = '<p class="text-muted">Nenhum arquivo encontrado para este pedido.</p>';
+          } else {
+            container.innerHTML = arquivos
+              .map((item) => {
+                const urlDownload = `/api/download/${encodeURIComponent(item.arquivo)}?token=${encodeURIComponent(token)}`;
+                const icone = item.tipo === 'html' ? '🖨️' : '📄';
+                return `
+                  <div class="download-item">
+                    <div>
+                      <div style="font-weight: 800; font-size: 1rem;">${icone} ${escapeHtml(item.titulo)}</div>
+                      <div class="mono" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">${escapeHtml(item.arquivo)}</div>
+                    </div>
+                    <a href="${urlDownload}" class="btn btn-primary btn-sm">⬇️ Baixar Agora</a>
+                  </div>
+                `;
+              })
+              .join('');
+          }
+
+          $('#estado-pago').classList.remove('hidden');
+        } catch {
+          $('#estado-carregando').classList.add('hidden');
+          $('#estado-erro').classList.remove('hidden');
+          $('#erro-mensagem').textContent = 'Erro ao conectar com o servidor.';
+        }
+      }
+
+      iniciar();
+    })();
+  </script>
+</body>
+</html>

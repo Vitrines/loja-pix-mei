@@ -1,13 +1,9 @@
-# robots.txt — Diretrizes de Indexação SEO (Google, Bing e Buscadores)
-# Máquina de Tráfego Orgânico — Acesso total às páginas públicas e guias
+# robots.txt — Editora Cantinho Criativo (Livros & PDFs para Colorir e Histórias Infantis)
 
 User-agent: *
 Allow: /
 Allow: /loja
-Allow: /guias
-Allow: /delivery
-Allow: /curriculo
-Allow: /upsell
+Allow: /entrega
 
 # Áreas administrativas e endpoints internos bloqueados para indexação
 Disallow: /admin

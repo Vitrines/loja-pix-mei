@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sala de Guerra & Mapa Vivo da Empresa — Comando do Chefe Brandon</title>
-  <meta name="description" content="Painel executivo em tempo real da Empresa IA: organograma vivo com 13 agentes, cobrança direta, governança, mérito e faturamento PIX." />
+  <title>Sala de Guerra &amp; Mapa Vivo — Editora Cantinho Criativo (Comando do Chefe Brandon)</title>
+  <meta name="description" content="Painel executivo em tempo real da Editora Cantinho Criativo: organograma vivo com 16 agentes de Livros & PDFs de Colorir e Histórias Infantis, cobrança direta e faturamento PIX." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -799,7 +799,7 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="live-indicator" id="live-status-pill">
           <span class="live-dot"></span>
-          <span id="live-status-text">AO VIVO • 13/13 ONLINE</span>
+          <span id="live-status-text">AO VIVO • 16/16 ONLINE</span>
         </span>
         <span class="mono" style="font-size:0.78rem;color:var(--text-muted);" id="last-sync-label">Sincronizando...</span>
       </div>
@@ -812,7 +812,7 @@
       <div class="command-title">
         <span class="badge badge-emerald">🛰️ SALA DE GUERRA &amp; MAPA VIVO DA EMPRESA</span>
         <h1>Central de Comando Executivo</h1>
-        <p>Monitore os 13 agentes em tempo real, cobre entregas, aplique punições da Corregedoria ou premie destaques com um clique.</p>
+        <p>Monitore os 16 agentes em tempo real, cobre entregas, aplique punições da Corregedoria ou premie destaques com um clique.</p>
       </div>
 
       <div class="command-actions">
@@ -825,9 +825,9 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">
           🔄 Atualizar
         </button>
-        <a href="/loja" class="btn btn-primary btn-sm">🛒 /loja</a>
+        <a href="/loja" class="btn btn-primary btn-sm">📚 /loja</a>
         <a href="/admin" class="btn btn-secondary btn-sm">🔐 /admin</a>
-        <a href="/app?token=DEMO" class="btn btn-secondary btn-sm">🚀 Demo App</a>
+        <a href="/entrega?token=DEMO" class="btn btn-secondary btn-sm">📥 Prévia Entrega</a>
       </div>
     </section>
 
@@ -856,7 +856,7 @@
           <span>Agentes Ativos</span>
           <span>🤖</span>
         </div>
-        <div class="war-kpi-value mono" id="kpi-agentes-ativos">13/13</div>
+        <div class="war-kpi-value mono" id="kpi-agentes-ativos">16/16</div>
         <div class="war-kpi-sub" id="kpi-agentes-sub">Operação em ritmo máximo</div>
       </div>
 
@@ -904,8 +904,8 @@
                 </div>
               </div>
               <div style="text-align:right;flex-shrink:0;">
-                <div class="mono text-gold" style="font-weight:800;font-size:0.9rem;">4 Produtos</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">+ Combo Total</div>
+                <div class="mono text-gold" style="font-weight:800;font-size:0.9rem;">3 Produtos</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">+ Super Combo</div>
               </div>
             </div>
           </div>
@@ -948,7 +948,7 @@
         <!-- NÍVEL 4: OPERAÇÃO & VENDAS -->
         <div class="tier-block" style="margin-bottom:0;">
           <div style="text-align:center;">
-            <span class="tier-label">⚙️ NÍVEL 4 — OPERAÇÃO, ENGENHARIA &amp; VENDAS ATIVAS (8 AGENTES)</span>
+            <div class="tier-label">⚙️ NÍVEL 4 — OPERAÇÃO EDITORIAL, ARTE IA, KDP &amp; VENDAS ATIVAS (9 AGENTES)</div>
           </div>
           <div class="tier4-grid" id="tier-4-container"></div>
         </div>
@@ -991,32 +991,32 @@
       const CHAVE_PIX = 'brandon-rei@hotmail.com';
       const $ = (sel) => document.querySelector(sel);
 
-      // Definição canônica das 4 camadas (13 agentes subordinados ao Chefe Brandon)
+      // Definição canônica das 4 camadas (16 agentes subordinados ao Chefe Brandon — Editora Cantinho Criativo)
       const CATALOGO_AGENTES = [
         // Nível 2
         {
-          id: 'diretor_produto',
-          aliases: ['diretor', 'diretor-produto', 'diretor_produto_final', 'diretor de produto final'],
+          id: 'diretor-produto',
+          aliases: ['diretor', 'diretor_produto', 'diretor de produto final'],
           nome: 'Diretor de Produto Final',
-          cargo: 'Visão & Qualidade Executiva',
+          cargo: 'Curadoria Editorial & Livros PDF',
           nivel: 2,
           icone: '🎯',
-          status: 'TRABALHANDO',
-          tarefa: 'Validando experiência final dos 4 produtos e Combo Total na vitrine.',
-          progresso: 92,
+          status: 'OPERANDO 🟢',
+          tarefa: 'Supervisão do catálogo Cantinho Fofo, Guardiões do Planeta Verde e Super Combo.',
+          progresso: 95,
           pontos: 135
         },
         {
-          id: 'gerente_agentes',
-          aliases: ['gerente', 'gerente-agentes', 'gerente de agentes'],
+          id: 'gerente-agentes',
+          aliases: ['gerente', 'gerente_agentes', 'gerente de agentes'],
           nome: 'Gerente de Agentes',
-          cargo: 'Orquestração & Sprints',
+          cargo: 'Orquestração & Sprints Editoriais',
           nivel: 2,
           icone: '🧭',
           status: 'ACELERANDO ⚡',
-          tarefa: 'Coordenando entregas simultâneas entre Engenharia, Financeiro e Vendas.',
-          progresso: 88,
-          pontos: 125
+          tarefa: 'Coordenando entregas de arte, revisão KDP, tráfego TikTok e checkout PIX.',
+          progresso: 92,
+          pontos: 128
         },
         {
           id: 'cobrador-implacavel',
@@ -1026,167 +1026,167 @@
           nivel: 2,
           icone: '🔥',
           status: 'ACELERANDO ⚡',
-          tarefa: 'Cobrando todos os 15 funcionários sem parar até bater a meta PIX!',
+          tarefa: 'Cobrando todos os agentes sem descanso até bater a meta diária de PDFs no PIX!',
           progresso: 100,
-          pontos: 130
+          pontos: 132
         },
-        // Nível 3 (Governança)
-        {
-          id: 'corregedor',
-          aliases: ['corregedor_qa', 'punidor', 'qa', 'corregedor / punidor (qa)'],
-          nome: 'Corregedor / Punidor (QA)',
-          cargo: 'Auditoria & Zero Bugs',
-          nivel: 3,
-          icone: '⚖️',
-          status: 'TRABALHANDO',
-          tarefa: 'Auditando rotas PIX, validações JS e estabilidade do checkout.',
-          progresso: 84,
-          pontos: 118
-        },
-        {
-          id: 'comite_merito',
-          aliases: ['merito', 'eleitor', 'comite-merito', 'comitê de mérito (eleitor)'],
-          nome: 'Comitê de Mérito (Eleitor)',
-          cargo: 'Ranking & Premiações',
-          nivel: 3,
-          icone: '🏅',
-          status: 'TRABALHANDO',
-          tarefa: 'Apurando pontuação dos 13 agentes e elegendo destaque da rodada.',
-          progresso: 79,
-          pontos: 112
-        },
-        {
-          id: 'fiscal_financeiro',
-          aliases: ['fiscal', 'fiscal-financeiro', 'fiscal do financeiro'],
-          nome: 'Fiscal do Financeiro',
-          cargo: 'Auditoria PIX & Receita',
-          nivel: 3,
-          icone: '🏦',
-          status: 'TRABALHANDO',
-          tarefa: 'Conferindo integridade dos payloads EMV PIX para brandon-rei@hotmail.com.',
-          progresso: 95,
-          pontos: 130
-        },
+        // Nível 3 (Governança & Segurança)
         {
           id: 'agente-seguranca',
           aliases: ['seguranca', 'ciso', 'agente_seguranca', 'agente de segurança (ciso)'],
           nome: 'Agente de Segurança (CISO)',
-          cargo: '2FA TOTP, Anti-BruteForce & Blindagem',
+          cargo: '2FA TOTP, Proteção de PDFs & Anti-BruteForce',
           nivel: 3,
           icone: '🛡️',
           status: 'DESTAQUE 🏆',
-          tarefa: 'Blindagem 2FA TOTP + Rate Limit + HSTS ativos em produção',
+          tarefa: 'Protegendo downloads /api/download com token PAGO e bloqueando modo DEMO (403).',
           progresso: 100,
-          pontos: 135
-        },
-        // Nível 4 (Operação & Vendas)
-        {
-          id: 'consultor_tendencias',
-          aliases: ['tendencias', 'consultor', 'consultor de tendências'],
-          nome: 'Consultor de Tendências',
-          cargo: 'Pesquisa & Demanda BR',
-          nivel: 4,
-          icone: '🔭',
-          status: 'TRABALHANDO',
-          tarefa: 'Mapeando nichos de alta demanda para MEIs, delivery e recolocação.',
-          progresso: 86,
-          pontos: 110
-        },
-        {
-          id: 'criador_produto',
-          aliases: ['criador', 'produto', 'criador de produto'],
-          nome: 'Criador de Produto',
-          cargo: 'Arquitetura de Soluções',
-          nivel: 4,
-          icone: '🧠',
-          status: 'DESTAQUE 🏆',
-          tarefa: 'Estruturando ofertas de alto valor: LucroFácil, Delivery Pro, ATS e Pack IA.',
-          progresso: 96,
-          pontos: 145
-        },
-        {
-          id: 'backend',
-          aliases: ['back-end', 'engenheiro_backend', 'back_end'],
-          nome: 'Back-end',
-          cargo: 'API, PIX EMV & Banco',
-          nivel: 4,
-          icone: '⚡',
-          status: 'TRABALHANDO',
-          tarefa: 'Mantendo endpoints de checkout multi-produto e painel da empresa.',
-          progresso: 91,
-          pontos: 132
-        },
-        {
-          id: 'frontend',
-          aliases: ['front-end', 'engenheiro_frontend', 'front_end'],
-          nome: 'Front-end',
-          cargo: 'UI Dark Fintech Premium',
-          nivel: 4,
-          icone: '🎨',
-          status: 'ACELERANDO ⚡',
-          tarefa: 'Entregando Sala de Guerra interativa e Vitrine Oficial de alta conversão.',
-          progresso: 94,
           pontos: 140
         },
         {
-          id: 'setor_financeiro',
-          aliases: ['financeiro', 'setor financeiro'],
+          id: 'corregedor-qa',
+          aliases: ['corregedor', 'corregedor_qa', 'punidor', 'qa'],
+          nome: 'Corregedor QA',
+          cargo: 'Auditoria Técnica, Rotas & Qualidade',
+          nivel: 3,
+          icone: '⚖️',
+          status: 'AUDITANDO 🔍',
+          tarefa: 'Validando integridade dos PDFs, checkout PIX e entrega instantânea por token.',
+          progresso: 94,
+          pontos: 122
+        },
+        {
+          id: 'comite-merito',
+          aliases: ['merito', 'eleitor', 'comite_merito', 'comitê de mérito & rh'],
+          nome: 'Comitê de Mérito & RH',
+          cargo: 'Ranking, Pontuação & Bonificações',
+          nivel: 3,
+          icone: '🏅',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Avaliando desempenho editorial, tráfego ColoringTok e taxa de conversão.',
+          progresso: 88,
+          pontos: 115
+        },
+        {
+          id: 'fiscal-financeiro',
+          aliases: ['fiscal', 'fiscal_financeiro', 'fiscal financeiro'],
+          nome: 'Fiscal Financeiro',
+          cargo: 'Auditoria PIX, Margens & Webhook Hotmart',
+          nivel: 3,
+          icone: '🏦',
+          status: 'AUDITANDO 🔍',
+          tarefa: 'Conferindo BR Code EMV/CRC16 (brandon-rei@hotmail.com) nos 3 produtos do catálogo.',
+          progresso: 97,
+          pontos: 130
+        },
+        // Nível 4 (Operação Editorial, Arte, Engenharia & Vendas)
+        {
+          id: 'diretor-arte-ia',
+          aliases: ['arte', 'diretor_arte_ia', 'diretor de arte ia'],
+          nome: 'Diretor de Arte IA',
+          cargo: 'Ilustração Cozy & Cute + Traço Grosso',
+          nivel: 4,
+          icone: '🎨',
+          status: 'DESTAQUE 🏆',
+          tarefa: 'Refinando cenas Cozy & Cute (35 páginas) e ilustrações ecológicas dos Guardiões.',
+          progresso: 96,
+          pontos: 142
+        },
+        {
+          id: 'auditor-editorial-kdp',
+          aliases: ['kdp', 'auditor_editorial_kdp', 'auditor editorial kdp'],
+          nome: 'Auditor Editorial KDP',
+          cargo: 'Diagramação 300 DPI, Margens & Modo Anti-Mancha',
+          nivel: 4,
+          icone: '📖',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Garantindo qualidade de impressão A4/Carta e folha anti-mancha para canetinhas Touch/Posca.',
+          progresso: 93,
+          pontos: 126
+        },
+        {
+          id: 'agente-expurgo',
+          aliases: ['expurgo', 'agente_expurgo', 'agente de expurgo'],
+          nome: 'Agente de Expurgo',
+          cargo: 'Limpeza de Legado & Foco 100% Editorial',
+          nivel: 4,
+          icone: '🧹',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Eliminando qualquer resquício fora do nicho de livros de colorir e histórias infantis.',
+          progresso: 100,
+          pontos: 130
+        },
+        {
+          id: 'agente-reengenharia',
+          aliases: ['reengenharia', 'agente_reengenharia', 'agente de reengenharia'],
+          nome: 'Agente de Reengenharia',
+          cargo: 'Arquiteto de Pivô & Entrega Digital',
+          nivel: 4,
+          icone: '🏗️',
+          status: 'DESTAQUE 🏆',
+          tarefa: 'Reestruturando server.js, /loja, /entrega e checkout PIX para Editora Cantinho Criativo.',
+          progresso: 98,
+          pontos: 145
+        },
+        {
+          id: 'mkt-amazon-ads',
+          aliases: ['amazon', 'mkt_amazon_ads', 'especialista amazon ads & kdp'],
+          nome: 'Especialista Amazon Ads & KDP',
+          cargo: 'Versão Física Amazon & Palavras-Chave',
+          nivel: 4,
+          icone: '📦',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Conectando vitrine /loja aos livros físicos na Amazon e otimizando SEO KDP.',
+          progresso: 89,
+          pontos: 118
+        },
+        {
+          id: 'mkt-tiktok-coloring',
+          aliases: ['tiktok', 'coloringtok', 'mkt_tiktok_coloring', 'estrategista tiktok coloringtok'],
+          nome: 'Estrategista TikTok ColoringTok',
+          cargo: 'Vídeos Virais Bobbie Goods / Cozy & Cute',
+          nivel: 4,
+          icone: '🎬',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Produzindo roteiros ASMR de pintura com canetinha Touch/Posca para tráfego orgânico.',
+          progresso: 91,
+          pontos: 124
+        },
+        {
+          id: 'dev-backend',
+          aliases: ['backend', 'dev_backend', 'engenheiro back-end'],
+          nome: 'Engenheiro Back-end',
+          cargo: 'API Node.js, PIX EMV & Download por Token',
+          nivel: 4,
+          icone: '⚡',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Operando endpoints /api/checkout, /api/app/validar e /api/download/:arquivo.',
+          progresso: 95,
+          pontos: 132
+        },
+        {
+          id: 'dev-frontend',
+          aliases: ['frontend', 'dev_frontend', 'engenheiro front-end'],
+          nome: 'Engenheiro Front-end',
+          cargo: 'Vitrine Editorial, Checkout & Portal /entrega',
+          nivel: 4,
+          icone: '🖥️',
+          status: 'ACELERANDO ⚡',
+          tarefa: 'Entregando páginas / (Cantinho Fofo), /loja (Vitrine) e /entrega (Download Instantâneo).',
+          progresso: 94,
+          pontos: 134
+        },
+        {
+          id: 'setor-financeiro',
+          aliases: ['financeiro', 'setor_financeiro', 'setor financeiro'],
           nome: 'Setor Financeiro',
-          cargo: 'Precificação & Fluxo PIX',
+          cargo: 'Precificação Low-Ticket & Fluxo PIX',
           nivel: 4,
           icone: '💰',
-          status: 'TRABALHANDO',
-          tarefa: 'Acompanhando entradas PIX e margem do Combo Empresa Total (R$ 69,90).',
-          progresso: 82,
-          pontos: 115
-        },
-        {
-          id: 'marketing_vendas',
-          aliases: ['marketing', 'vendas', 'marketing & vendas'],
-          nome: 'Marketing & Vendas',
-          cargo: 'Copy & Funil de Conversão',
-          nivel: 4,
-          icone: '📈',
-          status: 'TRABALHANDO',
-          tarefa: 'Otimizando gatilhos de conversão e oferta âncora da Vitrine Oficial.',
-          progresso: 85,
-          pontos: 120
-        },
-        {
-          id: 'deploy_hospedagem',
-          aliases: ['deploy', 'hospedagem', 'devops', 'deploy & hospedagem'],
-          nome: 'Deploy & Hospedagem',
-          cargo: 'Infraestrutura & Uptime',
-          nivel: 4,
-          icone: '☁️',
-          status: 'TRABALHANDO',
-          tarefa: 'Monitorando disponibilidade 24/7, healthcheck e tempo de resposta.',
+          status: 'OPERANDO 🟢',
+          tarefa: 'Monitorando ticket R$ 12,90 / R$ 14,90 / R$ 24,90 e Order Bump +R$ 9,90.',
           progresso: 90,
-          pontos: 116
-        },
-        {
-          id: 'divulgacao_vendas',
-          aliases: ['divulgacao', 'vendas_ativas', 'divulgação & vendas ativas'],
-          nome: 'Divulgação & Vendas Ativas',
-          cargo: 'Aquisição & Tráfego',
-          nivel: 4,
-          icone: '📣',
-          status: 'ACELERANDO ⚡',
-          tarefa: 'Distribuindo campanhas diretas para a Vitrine /loja e links DEMO.',
-          progresso: 78,
-          pontos: 114
-        },
-        {
-          id: 'agente-seo-trafego',
-          aliases: ['seo', 'trafego', 'agente_seo_trafego', 'tráfego orgânico & seo'],
-          nome: 'Tráfego Orgânico & SEO',
-          cargo: 'Captação Google & SEO (Sem WhatsApp/Face)',
-          nivel: 4,
-          icone: '🌐',
-          status: 'TRABALHANDO',
-          tarefa: 'Otimizando /guias, sitemap.xml e funis orgânicos Google para /loja.',
-          progresso: 92,
-          pontos: 115
+          pontos: 120
         }
       ];
 
@@ -1202,7 +1202,7 @@
           {
             hora: horaAgora(),
             tipo: 'entrega',
-            mensagem: 'Sala de Guerra online. Todos os 13 agentes sincronizados sob comando do Chefe Brandon.'
+            mensagem: 'Sala de Guerra online. Todos os 16 agentes sincronizados sob comando do Chefe Brandon.'
           }
         ],
         filtroFeed: 'todos',
