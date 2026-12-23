@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantinho Fofo — 35 Páginas Amazon KDP (8.5 × 11 pol.)</title>
+  <style>
+    /* =========================================================
+       CONFIGURAÇÃO OFICIAL AMAZON KDP — 8.5 × 11 POLEGADAS
+       ========================================================= */
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Trebuchet MS", "Nunito", "Quicksand", "Segoe UI", Arial, sans-serif;
+      background: #efeae2;
+      color: #1a1a1a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Barra superior interativa (oculta na impressão/PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #231f20;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toolbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .toolbar-sub {
+      font-size: 12px;
+      color: #d7cfc4;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ff9900;
+      color: #111111;
+      box-shadow: 0 2px 8px rgba(255, 153, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #ffad33;
+    }
+
+    .btn-toggle {
+      background: #3a3436;
+      color: #ffffff;
+      border: 1.5px solid #6b6164;
+    }
+
+    .btn-toggle:hover {
+      background: #4b4346;
+    }
+
+    .btn-toggle.active {
+      background: #2e8b57;
+      border-color: #4cc380;
+      color: #ffffff;
+    }
+
+    .page-counter {
+      background: #332d2f;
+      color: #f4ece1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Container de pré-visualização em tela */
+    .book-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 56px;
+    }
+
+    /* Cada página oficial KDP */
+    .kdp-page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.5in;
+      page-break-after: always;
+      break-after: page;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(35, 31, 32, 0.14);
+      border-radius: 4px;
+    }
+
+    .kdp-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .kdp-page svg.page-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Página Anti-Mancha (inserida após cada desenho quando ativada) */
+    .anti-bleed-page {
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.anti-bleed-on .anti-bleed-page {
+      display: flex;
+    }
+
+    .anti-bleed-screen-hint {
+      border: 2px dashed #d6d0c8;
+      border-radius: 16px;
+      padding: 24px 32px;
+      text-align: center;
+      color: #9b9389;
+      max-width: 4.8in;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .anti-bleed-screen-hint strong {
+      display: block;
+      font-size: 16px;
+      color: #7c746b;
+      margin-bottom: 6px;
+    }
+
+    /* Rodapé discreto da página de colorir */
+    .scene-footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 2px;
+      font-size: 13px;
+      color: #000000;
+      letter-spacing: 0.3px;
+    }
+
+    .scene-footer-title {
+      font-weight: 700;
+    }
+
+    .scene-footer-num {
+      font-weight: 700;
+      border: 2px solid #000000;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+    }
+
+    .scene-svg-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Regras de impressão / Exportação PDF Amazon KDP */
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .book-wrapper {
+        display: block;
+        padding: 0;
+        gap: 0;
+      }
+
+      .kdp-page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .anti-bleed-screen-hint {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR INTERATIVA (NÃO APARECE NO PDF) -->
+  <header class="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-title">Cantinho Fofo — 35 Páginas Amazon KDP (8.5 × 11 pol.)</div>
+      <div class="toolbar-sub">Formato oficial Amazon KDP • Traço preto puro #000000 • Fundo branco #FFFFFF • Pronto para PDF</div>
+    </div>
+    <div class="toolbar-actions">
+      <span id="pageCounter" class="page-counter">37 páginas (Padrão)</span>
+      <button id="btnAntiBleed" type="button" class="btn btn-toggle" onclick="toggleAntiBleed()">
+        🛡️ Modo Anti-Mancha (folha branca entre desenhos)
+      </button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        📄 Gerar / Salvar PDF Pronto para Amazon KDP
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO DO LIVRO (GERADO VIA JS/SVG VETORIAL PURO) -->
+  <main id="bookRoot" class="book-wrapper"></main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. UTILITÁRIOS SVG — TRAÇO PRETO PURO (#000000), FUNDO BRANCO (#FFFFFF)
+         ===================================================================== */
+      const S = 'stroke="#000000" stroke-linecap="round" stroke-linejoin="round"';
+
+      function el(tag, attrs, inner) {
+        return `<${tag} ${attrs || ""}>${inner || ""}</${tag}>`;
+      }
+
+      function g(x, y, scale, inner, extra) {
+        const s = (scale === undefined || scale === null) ? 1 : scale;
+        const t = `translate(${x},${y})` + (s !== 1 ? ` scale(${s})` : "");
+        return `<g transform="${t}" ${extra || ""}>${inner}</g>`;
+      }
+
+      function strokeFill(sw, fill) {
+        return `${S} stroke-width="${sw || 3.5}" fill="${fill || "#FFFFFF"}"`;
+      }
+
+      function strokeOnly(sw) {
+        return `${S} stroke-width="${sw || 3.5}" fill="none"`;
+      }
+
+      /* Formas decorativas reutilizáveis */
+      function drawStar(x, y, r, sw) {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          const rad = i % 2 === 0 ? r : r * 0.46;
+          pts.push(`${(x + Math.cos(ang) * rad).toFixed(1)},${(y + Math.sin(ang) * rad).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(" ")}" ${strokeFill(sw || 3)} />`;
+      }
+
+      function drawSparkle(x, y, r, sw) {
+        return `<path d="M ${x} ${y - r} Q ${x} ${y} ${x + r} ${y} Q ${x} ${y} ${x} ${y + r} Q ${x} ${y} ${x - r} ${y} Q ${x} ${y} ${x} ${y - r} Z" ${strokeFill(sw || 2.8)} />`;
+      }
+
+      function drawHeart(x, y, s, sw) {
+        return g(x, y, s || 1,
+          `<path d="M 0 12 C -18 -2 -20 -18 -8 -18 C -2 -18 0 -12 0 -10 C 0 -12 2 -18 8 -18 C 20 -18 18 -2 0 12 Z" ${strokeFill(sw || 3)} />`
+        );
+      }
+
+      function drawFlower(x, y, r, sw) {
+        let petals = "";
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 72 - 90) * Math.PI / 180;
+          const px = x + Math.cos(a) * r * 0.78;
+          const py = y + Math.sin(a) * r * 0.78;
+          petals += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(r * 0.52).toFixed(1)}" ${strokeFill(sw || 3)} />`;
+        }
+        petals += `<circle cx="${x}" cy="${y}" r="${(r * 0.42).toFixed(1)}" ${strokeFill(sw || 3)} />`;
+        return `<g>${petals}</g>`;
+      }
+
+      function drawCloud(x, y, s) {
+        return g(x, y, s || 1,
+          `<path d="M -45 14 C -58 14 -62 -6 -44 -10 C -42 -28 -16 -34 -4 -20 C 8 -34 36 -26 36 -8 C 56 -6 56 14 40 14 Z" ${strokeFill(3.5)} />`
+        );
+      }
+
+      function drawSun(x, y, r) {
+        let rays = "";
+        for (let i = 0; i < 10; i++) {
+          const a = (i * 36) * Math.PI / 180;
+          const x1 = x + Math.cos(a) * (r + 8);
+          const y1 = y + Math.sin(a) * (r + 8);
+          const x2 = x + Math.cos(a) * (r + 20);
+          const y2 = y + Math.sin(a) * (r + 20);
+          rays += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" ${strokeOnly(3.5)} />`;
+        }
+        return `<g>${rays}<circle cx="${x}" cy="${y}" r="${r}" ${strokeFill(3.5)} /></g>`;
+      }
+
+      function drawMoon(x, y, r) {
+        return g(x, y, 1,
+          `<path d="M ${r * 0.25} ${-r} A ${r} ${r} 0 1 0 ${r * 0.25} ${r} A ${r * 0.72} ${r * 0.72} 0 1 1 ${r * 0.25} ${-r} Z" ${strokeFill(3.5)} />`
+        );
+      }
+
+      function drawBunting(x1, y1, x2, y2, count) {
+        const n = count || 7;
+        const midX = (x1 + x2) / 2;
+        const sag = 34;
+        const midY = (y1 + y2) / 2 + sag;
+        let out = `<path d="M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}" ${strokeOnly(3)} />`;
+        for (let i = 0; i < n; i++) {
+          const t1 = (i + 0.1) / n;
+          const t2 = (i + 0.9) / n;
+          const tm = (t1 + t2) / 2;
+          const bx = (t) => (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
+          const by = (t) => (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * midY + t * t * y2;
+          out += `<polygon points="${bx(t1).toFixed(1)},${by(t1).toFixed(1)} ${bx(t2).toFixed(1)},${by(t2).toFixed(1)} ${bx(tm).toFixed(1)},${(by(tm) + 34).toFixed(1)}" ${strokeFill(3)} />`;
+        }
+        return `<g>${out}</g>`;
+      }
+
+      function drawStringLights(x1, y1, x2, y2, count) {
+        const n = count || 8;
+        const midX = (x1 + x2) / 2;
+        const midY = (y1 + y2) / 2 + 28;
+        let out = `<path d="M ${x1} ${y1} Q ${midX} ${midY} ${x2} ${y2}" ${strokeOnly(3)} />`;
+        for (let i = 1; i <= n; i++) {
+          const t = i / (n + 1);
+          const lx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
+          const ly = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * midY + t * t * y2;
+          out += `<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 10).toFixed(1)}" ${strokeOnly(2.5)} />`;
+          out += `<circle cx="${lx.toFixed(1)}" cy="${(ly + 18).toFixed(1)}" r="8" ${strokeFill(2.8)} />`;
+        }
+        return `<g>${out}</g>`;
+      }
+
+      /* =====================================================================
+         2. PERSONAGENS COZY & CUTE (9 ESPÉCIES RECONHECÍVEIS E EXPRESSIVAS)
+         Cada personagem fica centrado em (0, 0) ~ altura ~190px (cabeça + corpo)
+         ===================================================================== */
+      function drawFaceEyes(mood, yOffset) {
+        const y = (yOffset || 0) - 42;
+        if (mood === "happy") {
+          return `
+            <path d="M -26 ${y + 2} Q -18 ${y - 8} -10 ${y + 2}" ${strokeOnly(3.5)} />
+            <path d="M 10 ${y + 2} Q 18 ${y - 8} 26 ${y + 2}" ${strokeOnly(3.5)} />
+          `;
+        }
+        if (mood === "calm") {
+          return `
+            <path d="M -25 ${y} Q -18 ${y + 7} -11 ${y}" ${strokeOnly(3.5)} />
+            <path d="M 11 ${y} Q 18 ${y + 7} 25 ${y}" ${strokeOnly(3.5)} />
+          `;
+        }
+        // Olhos fofos padrão com brilho
+        return `
+          <circle cx="-18" cy="${y}" r="5.5" fill="#000000" />
+          <circle cx="-20" cy="${y - 2}" r="2" fill="#FFFFFF" />
+          <circle cx="18" cy="${y}" r="5.5" fill="#000000" />
+          <circle cx="16" cy="${y - 2}" r="2" fill="#FFFFFF" />
+        `;
+      }
+
+      function drawCheeks(yOffset) {
+        const y = (yOffset || 0) - 29;
+        return `
+          <ellipse cx="-30" cy="${y}" rx="7.5" ry="4.5" ${strokeFill(2.2)} />
+          <ellipse cx="30" cy="${y}" rx="7.5" ry="4.5" ${strokeFill(2.2)} />
+        `;
+      }
+
+      function drawAccessory(acc) {
+        if (!acc) return "";
+        if (acc === "apron") {
+          return `
+            <path d="M -28 16 L 28 16 L 34 76 Q 0 84 -34 76 Z" ${strokeFill(3.2)} />
+            <path d="M -18 16 L -18 -2 M 18 16 L 18 -2" ${strokeOnly(3)} />
+            <rect x="-15" y="42" width="30" height="20" rx="6" ${strokeFill(2.8)} />
+          `;
+        }
+        if (acc === "scarf") {
+          return `
+            <path d="M -34 -2 Q 0 12 34 -2 L 36 14 Q 0 28 -36 14 Z" ${strokeFill(3.5)} />
+            <path d="M 10 14 L 28 10 L 34 46 L 16 48 Z" ${strokeFill(3.2)} />
+            <line x1="-18" y1="6" x2="-18" y2="18" ${strokeOnly(2.5)} />
+            <line x1="0" y1="8" x2="0" y2="21" ${strokeOnly(2.5)} />
+          `;
+        }
+        if (acc === "chef") {
+          return `
+            <path d="M -30 -88 C -46 -112 -24 -132 -8 -122 C 0 -138 22 -134 24 -116 C 42 -116 42 -96 28 -88 Z" ${strokeFill(3.5)} />
+            <rect x="-28" y="-92" width="56" height="16" rx="5" ${strokeFill(3.5)} />
+          `;
+        }
+        if (acc === "beret") {
+          return `
+            <path d="M -42 -84 C -44 -116 32 -120 44 -86 C 20 -78 -20 -78 -42 -84 Z" ${strokeFill(3.5)} />
+            <path d="M 0 -114 L 4 -124" ${strokeOnly(3.5)} />
+          `;
+        }
+        if (acc === "glasses") {
+          return `
+            <circle cx="-18" cy="-42" r="13" ${strokeOnly(3)} />
+            <circle cx="18" cy="-42" r="13" ${strokeOnly(3)} />
+            <line x1="-5" y1="-42" x2="5" y2="-42" ${strokeOnly(3)} />
+          `;
+        }
+        if (acc === "santa") {
+          return `
+            <path d="M -36 -82 C -26 -130 28 -128 46 -94 L 36 -82 Z" ${strokeFill(3.5)} />
+            <rect x="-40" y="-88" width="80" height="16" rx="8" ${strokeFill(3.5)} />
+            <circle cx="48" cy="-92" r="10" ${strokeFill(3.5)} />
+          `;
+        }
+        if (acc === "orange") {
+          return `
+            <circle cx="0" cy="-98" r="14" ${strokeFill(3.2)} />
+            <path d="M 0 -112 Q 10 -122 16 -112 Q 8 -106 0 -112 Z" ${strokeFill(2.8)} />
+          `;
+        }
+        if (acc === "strawhat") {
+          return `
+            <ellipse cx="0" cy="-86" rx="54" ry="13" ${strokeFill(3.5)} />
+            <path d="M -30 -88 C -28 -116 28 -116 30 -88 Z" ${strokeFill(3.5)} />
+            <path d="M -29 -94 Q 0 -86 29 -94" ${strokeOnly(3)} />
+          `;
+        }
+        if (acc === "beanie") {
+          return `
+            <path d="M -38 -82 C -38 -122 38 -122 38 -82 Z" ${strokeFill(3.5)} />
+            <rect x="-42" y="-88" width="84" height="16" rx="8" ${strokeFill(3.5)} />
+            <circle cx="0" cy="-120" r="10" ${strokeFill(3.5)} />
+          `;
+        }
+        if (acc === "bow") {
+          return `
+            <path d="M 14 -88 C 2 -102 -2 -74 14 -82 Z" ${strokeFill(3)} />
+            <path d="M 22 -88 C 36 -102 40 -74 22 -82 Z" ${strokeFill(3)} />
+            <circle cx="18" cy="-85" r="5.5" ${strokeFill(3)} />
+          `;
+        }
+        if (acc === "pajama") {
+          return `
+            <path d="M -36 12 L 36 12 L 42 78 Q 0 86 -42 78 Z" ${strokeFill(3.2)} />
+            <line x1="0" y1="12" x2="0" y2="82" ${strokeOnly(2.8)} />
+            <circle cx="-18" cy="36" r="5" ${strokeFill(2.2)} />
+            <circle cx="18" cy="54" r="5" ${strokeFill(2.2)} />
+            <circle cx="-16" cy="64" r="4" ${strokeFill(2.2)} />
+            <circle cx="16" cy="32" r="4" ${strokeFill(2.2)} />
+          `;
+        }
+        return "";
+      }
+
+      function drawCharacter(species, x, y, opts) {
+        const o = opts || {};
+        const sc = o.scale || 1;
+        const mood = o.mood || "cute";
+        const pose = o.pose || "stand"; // stand | sit | wave | hold | yoga
+        const acc = o.acc || "";
+        let body = "";
+        let head = "";
+
+        // Corpo base (exceto pinguim e capivara que têm silhueta própria)
+        if (species === "penguin") {
+          body = `
+            <ellipse cx="0" cy="40" rx="44" ry="50" ${strokeFill(3.8)} />
+            <ellipse cx="0" cy="48" rx="30" ry="38" ${strokeFill(3)} />
+            <path d="M -42 20 C -62 32 -58 58 -38 56" ${strokeFill(3.5)} />
+            <path d="M 42 20 C 62 32 58 58 38 56" ${strokeFill(3.5)} />
+            <ellipse cx="-20" cy="90" rx="14" ry="8" ${strokeFill(3.5)} />
+            <ellipse cx="20" cy="90" rx="14" ry="8" ${strokeFill(3.5)} />
+          `;
+          head = `
+            <circle cx="0" cy="-42" r="44" ${strokeFill(3.8)} />
+            <path d="M -32 -28 C -34 -64 -6 -68 0 -52 C 6 -68 34 -64 32 -28 C 28 -4 -28 -4 -32 -28 Z" ${strokeFill(3)} />
+            ${drawFaceEyes(mood, 0)}
+            ${drawCheeks(2)}
+            <path d="M -10 -32 Q 0 -38 10 -32 Q 0 -18 -10 -32 Z" ${strokeFill(3.2)} />
+          `;
+        } else if (species === "capybara") {
+          body = pose === "yoga" ? `
+            <ellipse cx="0" cy="44" rx="46" ry="42" ${strokeFill(3.8)} />
+            <ellipse cx="-32" cy="78" rx="22" ry="12" ${strokeFill(3.5)} />
+            <ellipse cx="32" cy="78" rx="22" ry="12" ${strokeFill(3.5)} />
+            <path d="M -40 24 Q -62 44 -40 60" ${strokeFill(3.5)} />
+            <path d="M 40 24 Q 62 44 40 60" ${strokeFill(3.5)} />
+          ` : `
+            <ellipse cx="0" cy="44" rx="46" ry="44" ${strokeFill(3.8)} />
+            <ellipse cx="-38" cy="36" rx="13" ry="20" transform="rotate(18 -38 36)" ${strokeFill(3.5)} />
+            <ellipse cx="38" cy="36" rx="13" ry="20" transform="rotate(-18 38 36)" ${strokeFill(3.5)} />
+            <ellipse cx="-22" cy="84" rx="14" ry="10" ${strokeFill(3.5)} />
+            <ellipse cx="22" cy="84" rx="14" ry="10" ${strokeFill(3.5)} />
+          `;
+          head = `
+            <ellipse cx="-34" cy="-76" rx="11" ry="13" transform="rotate(-25 -34 -76)" ${strokeFill(3.5)} />
+            <ellipse cx="34" cy="-76" rx="11" ry="13" transform="rotate(25 34 -76)" ${strokeFill(3.5)} />
+            <rect x="-46" y="-82" width="92" height="76" rx="36" ${strokeFill(3.8)} />
+            ${drawFaceEyes(mood === "cute" ? "calm" : mood, -4)}
+            <ellipse cx="0" cy="-26" rx="18" ry="12" ${strokeFill(3)} />
+            <circle cx="-6" cy="-28" r="2.2" fill="#000000" />
+            <circle cx="6" cy="-28" r="2.2" fill="#000000" />
+            <path d="M 0 -22 L 0 -16 M -7 -16 Q 0 -12 7 -16" ${strokeOnly(2.8)} />
+          `;
+        } else {
+          // Cauda específica atrás do corpo
+          let tail = "";
+          if (species === "cat") {
+            tail = `<path d="M 34 64 C 74 64 78 20 56 16 C 46 14 44 30 52 34 C 60 38 56 54 34 52" ${strokeFill(3.5)} />`;
+          } else if (species === "fox") {
+            tail = `<path d="M 32 68 C 86 74 96 14 62 6 C 42 4 38 34 48 48 Z" ${strokeFill(3.5)} /><path d="M 60 8 C 72 14 78 24 72 34 C 60 30 54 20 60 8 Z" ${strokeFill(3)} />`;
+          } else if (species === "squirrel") {
+            tail = `<path d="M 28 70 C 90 78 106 -16 58 -24 C 34 -28 24 0 46 14 C 58 22 52 44 30 48 Z" ${strokeFill(3.8)} /><path d="M 56 -6 C 72 4 72 32 54 44" ${strokeOnly(3)} />`;
+          } else if (species === "dog") {
+            tail = `<path d="M 36 58 Q 62 42 54 26 Q 42 36 34 46" ${strokeFill(3.5)} />`;
+          } else if (species === "bunny") {
+            tail = `<circle cx="42" cy="64" r="14" ${strokeFill(3.5)} />`;
+          }
+
+          // Corpo fofo
+          const armL = pose === "wave"
+            ? `<path d="M -36 16 C -62 -6 -58 -26 -42 -22 C -32 -18 -28 2 -28 18" ${strokeFill(3.5)} />`
+            : pose === "hold"
+              ? `<ellipse cx="-32" cy="36" rx="18" ry="12" transform="rotate(-15 -32 36)" ${strokeFill(3.5)} />`
+              : `<ellipse cx="-40" cy="36" rx="13" ry="22" transform="rotate(20 -40 36)" ${strokeFill(3.5)} />`;
+
+          const armR = pose === "hold"
+            ? `<ellipse cx="32" cy="36" rx="18" ry="12" transform="rotate(15 32 36)" ${strokeFill(3.5)} />`
+            : `<ellipse cx="40" cy="36" rx="13" ry="22" transform="rotate(-20 40 36)" ${strokeFill(3.5)} />`;
+
+          const legs = pose === "sit"
+            ? `<ellipse cx="-26" cy="78" rx="18" ry="13" ${strokeFill(3.5)} /><ellipse cx="26" cy="78" rx="18" ry="13" ${strokeFill(3.5)} />`
+            : `<ellipse cx="-20" cy="86" rx="14" ry="12" ${strokeFill(3.5)} /><ellipse cx="20" cy="86" rx="14" ry="12" ${strokeFill(3.5)} />`;
+
+          body = `
+            ${tail}
+            <ellipse cx="0" cy="42" rx="40" ry="44" ${strokeFill(3.8)} />
+            <ellipse cx="0" cy="48" rx="24" ry="28" ${strokeFill(2.6)} />
+            ${legs}
+            ${armL}
+            ${armR}
+          `;
+
+          // Cabeças por espécie
+          if (species === "bear") {
+            head = `
+              <circle cx="-34" cy="-78" r="16" ${strokeFill(3.8)} />
+              <circle cx="-34" cy="-78" r="8" ${strokeFill(2.8)} />
+              <circle cx="34" cy="-78" r="16" ${strokeFill(3.8)} />
+              <circle cx="34" cy="-78" r="8" ${strokeFill(2.8)} />
+              <ellipse cx="0" cy="-42" rx="46" ry="40" ${strokeFill(3.8)} />
+              <ellipse cx="0" cy="-28" rx="18" ry="13" ${strokeFill(2.8)} />
+              ${drawFaceEyes(mood, 0)}
+              ${drawCheeks(0)}
+              <ellipse cx="0" cy="-32" rx="6" ry="4.2" fill="#000000" />
+              <path d="M 0 -28 L 0 -22 M -7 -22 Q 0 -17 7 -22" ${strokeOnly(2.8)} />
+            `;
+          } else if (species === "panda") {
+            head = `
+              <circle cx="-35" cy="-78" r="16" ${strokeFill(3.8)} />
+              <circle cx="35" cy="-78" r="16" ${strokeFill(3.8)} />
+              <ellipse cx="0" cy="-42" rx="48" ry="40" ${strokeFill(3.8)} />
+              <ellipse cx="-18" cy="-42" rx="14" ry="11" transform="rotate(-18 -18 -42)" ${strokeFill(3)} />
+              <ellipse cx="18" cy="-42" rx="14" ry="11" transform="rotate(18 18 -42)" ${strokeFill(3)} />
+              ${drawFaceEyes(mood, 0)}
+              ${drawCheeks(2)}
+              <ellipse cx="0" cy="-30" rx="6.5" ry="4.5" fill="#000000" />
+              <path d="M 0 -26 L 0 -20 M -7 -20 Q 0 -15 7 -20" ${strokeOnly(2.8)} />
+            `;
+          } else if (species === "cat") {
+            head = `
+              <path d="M -38 -64 L -36 -100 L -10 -78 Z" ${strokeFill(3.8)} />
+              <path d="M -32 -70 L -31 -89 L -17 -78 Z" ${strokeFill(2.5)} />
+              <path d="M 38 -64 L 36 -100 L 10 -78 Z" ${strokeFill(3.8)} />
+              <path d="M 32 -70 L 31 -89 L 17 -78 Z" ${strokeFill(2.5)} />
+              <ellipse cx="0" cy="-42" rx="46" ry="38" ${strokeFill(3.8)} />
+              <line x1="-6" y1="-78" x2="-6" y2="-66" ${strokeOnly(2.8)} />
+              <line x1="0" y1="-80" x2="0" y2="-66" ${strokeOnly(2.8)} />
+              <line x1="6" y1="-78" x2="6" y2="-66" ${strokeOnly(2.8)} />
+              ${drawFaceEyes(mood, 0)}
+              ${drawCheeks(0)}
+              <polygon points="-5,-33 5,-33 0,-27" fill="#000000" />
+              <path d="M -8 -23 Q -4 -18 0 -24 Q 4 -18 8 -23" ${strokeOnly(2.8)} />
+              <line x1="-54" y1="-34" x2="-36" y2="-32" ${strokeOnly(2.4)} />
+              <line x1="-54" y1="-26" x2="-36" y2="-27" ${strokeOnly(2.4)} />
+              <line x1="54" y1="-34" x2="36" y2="-32" ${strokeOnly(2.4)} />
+              <line x1="54" y1="-26" x2="36" y2="-27" ${strokeOnly(2.4)} />
+            `;
+          } else if (species === "bunny") {
+            head = `
+              <ellipse cx="-18" cy="-102" rx="13" ry="34" transform="rotate(-10 -18 -102)" ${strokeFill(3.8)} />
+              <ellipse cx="-18" cy="-100" rx="6" ry="22" transform="rotate(-10 -18 -100)" ${strokeFill(2.5)} />
+              <ellipse cx="18" cy="-102" rx="13" ry="34" transform="rotate(10 18 -102)" ${strokeFill(3.8)} />
+              <ellipse cx="18" cy="-100" rx="6" ry="22" transform="rotate(10 18 -100)" ${strokeFill(2.5)} />
+              <ellipse cx="0" cy="-42" rx="45" ry="38" ${strokeFill(3.8)} />
+              ${drawFaceEyes(mood, 0)}
+              ${drawCheeks(0)}
+              <polygon points="-5,-33 5,-33 0,-27" fill="#000000" />
+              <path d="M -7 -23 Q -3 -18 0 -24 Q 3 -18 7 -23" ${strokeOnly(2.8)} />
+            `;
+          } else if (species === "dog") {
+            head = `
+              <ellipse cx="-44" cy="-40" rx="15" ry="32" transform="rotate(16 -44 -40)" ${strokeFill(3.8)} />
+              <ellipse cx="44" cy="-40" rx="15" ry="32" transform="rotate(-16 44 -40)" ${strokeFill(3.8)} />
+              <ellipse cx="0" cy="-44" rx="44" ry="38" ${strokeFill(3.8)} />
+              <ellipse cx="0" cy="-28" rx="19" ry="13" ${strokeFill(2.8)} />
+              ${drawFaceEyes(mood, -2)}
+              ${drawCheeks(2)}
+              <ellipse cx="0" cy="-32" rx="7" ry="4.5" fill="#000000" />
+              <path d="M 0 -27 L 0 -21 M -8 -21 Q 0 -15 8 -21" ${strokeOnly(2.8)} />
+            `;
+          } else if (species === "fox") {
+            head = `
+              <path d="M -40 -62 L -44 -104 L -10 -78 Z" ${strokeFill(3.8)} />
+              <path d="M -34 -70 L -36 -92 L -17 -78 Z" ${strokeFill(2.5)} />
+              <path d="M 40 -62 L 44 -104 L 10 -78 Z" ${strokeFill(3.8)} />
+              <path d="M 34 -70 L 36 -92 L 17 -78 Z" ${strokeFill(2.5)} />
+              <path d="M -48 -40 C -48 -78 48 -78 48 -40 C 48 -14 22 -4 0 -4 C -22 -4 -48 -14 -48 -40 Z" ${strokeFill(3.8)} />
+              <path d="M -44 -34 Q -20 -36 0 -18 Q 20 -36 44 -34" ${strokeOnly(2.6)} />
+              ${drawFaceEyes(mood, -2)}
+              ${drawCheeks(2)}
+              <ellipse cx="0" cy="-26" rx="6" ry="4" fill="#000000" />
+              <path d="M -6 -17 Q 0 -12 6 -17" ${strokeOnly(2.8)} />
+            `;
+          } else if (species === "squirrel") {
+            head = `
+              <ellipse cx="-28" cy="-82" rx="11" ry="18" transform="rotate(-14 -28 -82)" ${strokeFill(3.8)} />
+              <ellipse cx="28" cy="-82" rx="11" ry="18" transform="rotate(14 28 -82)" ${strokeFill(3.8)} />
+              <path d="M -44 -44 C -44 -78 44 -78 44 -44 C 52 -24 38 -8 0 -8 C -38 -8 -52 -24 -44 -44 Z" ${strokeFill(3.8)} />
+              ${drawFaceEyes(mood, -2)}
+              ${drawCheeks(4)}
+              <polygon points="-5,-33 5,-33 0,-28" fill="#000000" />
+              <path d="M -7 -23 Q 0 -17 7 -23" ${strokeOnly(2.8)} />
+            `;
+          }
+        }
+
+        const accSvg = drawAccessory(acc);
+        const bodyAcc = (acc === "apron" || acc === "scarf" || acc === "pajama") ? accSvg : "";
+        const headAcc = (acc && !bodyAcc) ? accSvg : "";
+
+        return g(x, y, sc, `${body}${bodyAcc}${head}${headAcc}`);
+      }
+
+      /* =====================================================================
+         3. COMPONENTES DE CENÁRIO E PROPS (MÓVEIS, COMIDAS, PLANTAS, NATUREZA)
+         ===================================================================== */
+      function drawWindow(x, y, w, h, style) {
+        let inside = "";
+        if (style === "rain") {
+          for (let i = 0; i < 12; i++) {
+            const rx = x + 22 + (i % 4) * ((w - 44) / 3);
+            const ry = y + 32 + Math.floor(i / 4) * ((h - 60) / 3);
+            inside += `<path d="M ${rx} ${ry} Q ${rx - 5} ${ry + 10} ${rx} ${ry + 14} Q ${rx + 5} ${ry + 10} ${rx} ${ry} Z" ${strokeFill(2.4)} />`;
+          }
+        } else if (style === "night") {
+          inside += drawMoon(x + w * 0.3, y + h * 0.3, 18);
+          inside += drawStar(x + w * 0.72, y + h * 0.28, 10, 2.4);
+          inside += drawStar(x + w * 0.65, y + h * 0.65, 8, 2.4);
+        } else if (style === "snow") {
+          inside += `<path d="M ${x} ${y + h - 30} Q ${x + w * 0.35} ${y + h - 55} ${x + w} ${y + h - 28} L ${x + w} ${y + h} L ${x} ${y + h} Z" ${strokeFill(2.8)} />`;
+          for (let i = 0; i < 8; i++) {
+            inside += `<circle cx="${x + 25 + (i * 29) % (w - 50)}" cy="${y + 25 + (i * 37) % (h - 70)}" r="4.5" ${strokeFill(2.2)} />`;
+          }
+        } else {
+          inside += drawCloud(x + w * 0.35, y + h * 0.38, 0.55);
+          inside += drawSun(x + w * 0.74, y + h * 0.28, 15);
+        }
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" ${strokeFill(3.8)} />
+            ${inside}
+            <line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" ${strokeOnly(3.5)} />
+            <line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" ${strokeOnly(3.5)} />
+            <rect x="${x - 10}" y="${y + h - 4}" width="${w + 20}" height="14" rx="6" ${strokeFill(3.5)} />
+            <path d="M ${x - 8} ${y - 6} Q ${x + 34} ${y + h * 0.35} ${x - 4} ${y + h + 6} L ${x - 26} ${y + h + 6} L ${x - 26} ${y - 6} Z" ${strokeFill(3.2)} />
+            <path d="M ${x + w + 8} ${y - 6} Q ${x + w - 34} ${y + h * 0.35} ${x + w + 4} ${y + h + 6} L ${x + w + 26} ${y + h + 6} L ${x + w + 26} ${y - 6} Z" ${strokeFill(3.2)} />
+            <line x1="${x - 32}" y1="${y - 8}" x2="${x + w + 32}" y2="${y - 8}" ${strokeOnly(4)} />
+          </g>
+        `;
+      }
+
+      function drawCup(x, y, s, steam) {
+        let st = "";
+        if (steam !== false) {
+          st = `
+            <path d="M -8 -26 Q -14 -38 -6 -48" ${strokeOnly(2.6)} />
+            <path d="M 6 -28 Q 12 -40 4 -50" ${strokeOnly(2.6)} />
+          `;
+        }
+        return g(x, y, s || 1, `
+          ${st}
+          <path d="M 20 -12 C 34 -12 34 10 18 10" ${strokeOnly(3.5)} />
+          <path d="M -22 -18 L 22 -18 L 18 14 C 16 24 -16 24 -18 14 Z" ${strokeFill(3.5)} />
+          <ellipse cx="0" cy="-18" rx="22" ry="6" ${strokeFill(3)} />
+          <ellipse cx="0" cy="24" rx="28" ry="6" ${strokeFill(3)} />
+        `);
+      }
+
+      function drawCake(x, y, s) {
+        return g(x, y, s || 1, `
+          <ellipse cx="0" cy="34" rx="56" ry="12" ${strokeFill(3.5)} />
+          <rect x="-44" y="-8" width="88" height="40" rx="8" ${strokeFill(3.5)} />
+          <path d="M -44 2 Q -33 14 -22 2 Q -11 14 0 2 Q 11 14 22 2 Q 33 14 44 2" ${strokeOnly(3)} />
+          <rect x="-30" y="-38" width="60" height="30" rx="8" ${strokeFill(3.5)} />
+          <path d="M -30 -28 Q -20 -18 -10 -28 Q 0 -18 10 -28 Q 20 -18 30 -28" ${strokeOnly(2.8)} />
+          <circle cx="0" cy="-46" r="9" ${strokeFill(3)} />
+          <circle cx="-18" cy="-43" r="7" ${strokeFill(3)} />
+          <circle cx="18" cy="-43" r="7" ${strokeFill(3)} />
+        `);
+      }
+
+      function drawDonut(x, y, r) {
+        const rad = r || 24;
+        return g(x, y, 1, `
+          <circle cx="0" cy="0" r="${rad}" ${strokeFill(3.2)} />
+          <path d="M ${-rad + 3} -2 Q ${-rad * 0.5} 8 0 0 Q ${rad * 0.5} 8 ${rad - 3} -2" ${strokeOnly(2.4)} />
+          <circle cx="0" cy="0" r="${(rad * 0.35).toFixed(1)}" ${strokeFill(3)} />
+          <line x1="${-rad * 0.5}" y1="${-rad * 0.45}" x2="${-rad * 0.3}" y2="${-rad * 0.35}" ${strokeOnly(2.4)} />
+          <line x1="${rad * 0.35}" y1="${-rad * 0.5}" x2="${rad * 0.55}" y2="${-rad * 0.35}" ${strokeOnly(2.4)} />
+          <line x1="${-rad * 0.1}" y1="${-rad * 0.65}" x2="${rad * 0.1}" y2="${-rad * 0.6}" ${strokeOnly(2.4)} />
+        `);
+      }
+
+      function drawCupcake(x, y, s) {
+        return g(x, y, s || 1, `
+          <path d="M -22 2 L 22 2 L 16 30 L -16 30 Z" ${strokeFill(3.2)} />
+          <line x1="-10" y1="2" x2="-8" y2="30" ${strokeOnly(2.2)} />
+          <line x1="0" y1="2" x2="0" y2="30" ${strokeOnly(2.2)} />
+          <line x1="10" y1="2" x2="8" y2="30" ${strokeOnly(2.2)} />
+          <path d="M -26 4 C -30 -14 -14 -18 -14 -20 C -14 -32 14 -32 14 -20 C 14 -18 30 -14 26 4 Z" ${strokeFill(3.2)} />
+          <circle cx="0" cy="-32" r="7" ${strokeFill(3)} />
+        `);
+      }
+
+      function drawPottedPlant(x, y, s, type) {
+        let foliage = "";
+        if (type === "cactus") {
+          foliage = `
+            <rect x="-14" y="-64" width="28" height="68" rx="14" ${strokeFill(3.4)} />
+            <path d="M -14 -36 L -28 -36 C -34 -36 -34 -52 -26 -52 C -18 -52 -18 -42 -18 -42" ${strokeFill(3.2)} />
+            <path d="M 14 -28 L 28 -28 C 34 -28 34 -44 26 -44 C 18 -44 18 -34 18 -34" ${strokeFill(3.2)} />
+            ${drawFlower(0, -68, 9, 2.5)}
+          `;
+        } else if (type === "succulent") {
+          foliage = `
+            <ellipse cx="-22" cy="-14" rx="16" ry="9" transform="rotate(-25 -22 -14)" ${strokeFill(3.2)} />
+            <ellipse cx="22" cy="-14" rx="16" ry="9" transform="rotate(25 22 -14)" ${strokeFill(3.2)} />
+            <ellipse cx="-14" cy="-26" rx="14" ry="8" transform="rotate(-48 -14 -26)" ${strokeFill(3.2)} />
+            <ellipse cx="14" cy="-26" rx="14" ry="8" transform="rotate(48 14 -26)" ${strokeFill(3.2)} />
+            <ellipse cx="0" cy="-30" rx="10" ry="15" ${strokeFill(3.2)} />
+          `;
+        } else {
+          foliage = `
+            <path d="M 0 0 C -36 -18 -42 -58 -12 -64 C 2 -48 2 -18 0 0 Z" ${strokeFill(3.2)} />
+            <path d="M 0 0 C 36 -18 42 -58 12 -64 C -2 -48 -2 -18 0 0 Z" ${strokeFill(3.2)} />
+            <path d="M 0 0 C -14 -34 -12 -74 0 -82 C 12 -74 14 -34 0 0 Z" ${strokeFill(3.2)} />
+          `;
+        }
+        return g(x, y, s || 1, `
+          ${foliage}
+          <path d="M -24 0 L 24 0 L 18 36 L -18 36 Z" ${strokeFill(3.5)} />
+          <rect x="-28" y="-8" width="56" height="12" rx="5" ${strokeFill(3.5)} />
+        `);
+      }
+
+      function drawBookStack(x, y, s) {
+        return g(x, y, s || 1, `
+          <rect x="-42" y="10" width="84" height="20" rx="5" ${strokeFill(3.2)} />
+          <line x1="-26" y1="10" x2="-26" y2="30" ${strokeOnly(2.5)} />
+          <rect x="-36" y="-10" width="76" height="20" rx="5" ${strokeFill(3.2)} />
+          <line x1="20" y1="-10" x2="20" y2="10" ${strokeOnly(2.5)} />
+          <rect x="-40" y="-30" width="72" height="20" rx="5" ${strokeFill(3.2)} />
+          <line x1="-22" y1="-30" x2="-22" y2="-10" ${strokeOnly(2.5)} />
+        `);
+      }
+
+      function drawTree(x, y, s, pine) {
+        if (pine) {
+          return g(x, y, s || 1, `
+            <rect x="-12" y="20" width="24" height="44" rx="4" ${strokeFill(3.5)} />
+            <polygon points="0,-90 -56,-14 56,-14" ${strokeFill(3.5)} />
+            <polygon points="0,-60 -66,12 66,12" ${strokeFill(3.5)} />
+            <polygon points="0,-28 -74,34 74,34" ${strokeFill(3.5)} />
+          `);
+        }
+        return g(x, y, s || 1, `
+          <rect x="-14" y="8" width="28" height="60" rx="6" ${strokeFill(3.5)} />
+          <circle cx="-34" cy="-14" r="34" ${strokeFill(3.5)} />
+          <circle cx="34" cy="-14" r="34" ${strokeFill(3.5)} />
+          <circle cx="0" cy="-44" r="40" ${strokeFill(3.5)} />
+          <circle cx="0" cy="-12" r="32" fill="#FFFFFF" stroke="none" />
+        `);
+      }
+
+      function drawPumpkin(x, y, s) {
+        return g(x, y, s || 1, `
+          <path d="M -4 -36 Q 4 -54 14 -50 Q 10 -38 6 -34" ${strokeFill(3.2)} />
+          <ellipse cx="-24" cy="0" rx="22" ry="34" ${strokeFill(3.5)} />
+          <ellipse cx="24" cy="0" rx="22" ry="34" ${strokeFill(3.5)} />
+          <ellipse cx="0" cy="0" rx="20" ry="36" ${strokeFill(3.5)} />
+        `);
+      }
+
+      function drawStrawberry(x, y, s) {
+        return g(x, y, s || 1, `
+          <path d="M 0 24 C -20 12 -22 -14 0 -16 C 22 -14 20 12 0 24 Z" ${strokeFill(3)} />
+          <path d="M -14 -14 Q 0 -6 14 -14 L 8 -24 L 0 -18 L -8 -24 Z" ${strokeFill(2.8)} />
+          <circle cx="-6" cy="-2" r="1.8" fill="#000000" />
+          <circle cx="6" cy="-2" r="1.8" fill="#000000" />
+          <circle cx="0" cy="9" r="1.8" fill="#000000" />
+        `);
+      }
+
+      function drawWallFrame(x, y, w, h, motif) {
+        let m = "";
+        if (motif === "heart") m = drawHeart(x + w / 2, y + h / 2 + 2, 0.7, 2.5);
+        else if (motif === "flower") m = drawFlower(x + w / 2, y + h / 2, 12, 2.5);
+        else if (motif === "star") m = drawStar(x + w / 2, y + h / 2, 14, 2.5);
+        else m = `<path d="M ${x + 12} ${y + h - 14} L ${x + w * 0.42} ${y + h * 0.42} L ${x + w * 0.7} ${y + h - 14} Z" ${strokeFill(2.5)} /><circle cx="${x + w - 22}" cy="${y + 22}" r="7" ${strokeFill(2.4)} />`;
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${strokeFill(3.2)} />
+          <rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" rx="4" ${strokeFill(2.2)} />
+          ${m}
+        `;
+      }
+
+      function drawPendantLamp(x, y, drop) {
+        return `
+          <line x1="${x}" y1="${y}" x2="${x}" y2="${y + drop}" ${strokeOnly(3)} />
+          <path d="M ${x - 28} ${y + drop + 26} C ${x - 24} ${y + drop - 2} ${x + 24} ${y + drop - 2} ${x + 28} ${y + drop + 26} Z" ${strokeFill(3.2)} />
+          <circle cx="${x}" cy="${y + drop + 28}" r="7" ${strokeFill(2.8)} />
+        `;
+      }
+
+      function drawRug(x, y, rx, ry) {
+        return `
+          <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${strokeFill(3.5)} />
+          <ellipse cx="${x}" cy="${y}" rx="${rx - 14}" ry="${ry - 8}" ${strokeOnly(2.4)} stroke-dasharray="10 8" />
+        `;
+      }
+
+      function drawFloorLine(y) {
+        return `<line x1="24" y1="${y}" x2="676" y2="${y}" ${strokeOnly(3.5)} />`;
+      }
+
+      function drawHills(baseY) {
+        return `
+          <path d="M 24 ${baseY} Q 180 ${baseY - 90} 370 ${baseY - 10} Q 540 ${baseY - 85} 676 ${baseY - 15} L 676 816 L 24 816 Z" ${strokeFill(3.5)} />
+          <path d="M 24 ${baseY + 45} Q 240 ${baseY - 10} 460 ${baseY + 55} Q 590 ${baseY + 20} 676 ${baseY + 50} L 676 816 L 24 816 Z" ${strokeFill(3.5)} />
+        `;
+      }
+
+      function drawCounter(y, striped) {
+        let stripes = "";
+        if (striped) {
+          for (let x = 70; x < 630; x += 48) {
+            stripes += `<line x1="${x}" y1="${y + 24}" x2="${x}" y2="790" ${strokeOnly(2.6)} />`;
+          }
+        }
+        return `
+          <rect x="46" y="${y + 20}" width="608" height="${790 - (y + 20)}" rx="8" ${strokeFill(3.8)} />
+          ${stripes}
+          <rect x="34" y="${y}" width="632" height="28" rx="10" ${strokeFill(3.8)} />
+        `;
+      }
+
+      function drawAwning(x, y, w, h, scallops) {
+        const n = scallops || 7;
+        const sw = w / n;
+        let out = `<rect x="${x}" y="${y}" width="${w}" height="${h - 18}" rx="8" ${strokeFill(3.5)} />`;
+        for (let i = 0; i < n; i++) {
+          const sx = x + i * sw;
+          out += `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${y + h - 18}" ${strokeOnly(2.8)} />`;
+          out += `<path d="M ${sx} ${y + h - 18} A ${sw / 2} 18 0 0 0 ${sx + sw} ${y + h - 18} Z" ${strokeFill(3.2)} />`;
+        }
+        return `<g>${out}</g>`;
+      }
+
+      /* =====================================================================
+         4. AS 35 CENAS EXCLUSIVAS DO LIVRO "CANTINHO FOFO"
+         Cada cena desenha dentro do retângulo seguro (24..676 × 24..816)
+         ===================================================================== */
+      const SCENES = [
+        {
+          title: "Ursinho na Cafeteria",
+          draw: () => `
+            ${drawFloorLine(560)}
+            ${drawPendantLamp(180, 24, 65)}
+            ${drawPendantLamp(520, 24, 65)}
+            <rect x="235" y="70" width="230" height="105" rx="14" ${strokeFill(3.8)} />
+            <text x="350" y="114" text-anchor="middle" font-size="28" font-weight="800" fill="#FFFFFF" stroke="#000000" stroke-width="2">CAFÉ FOFO</text>
+            <line x1="265" y1="134" x2="435" y2="134" ${strokeOnly(2.8)} />
+            <line x1="285" y1="152" x2="415" y2="152" ${strokeOnly(2.8)} />
+            <rect x="65" y="210" width="145" height="18" rx="6" ${strokeFill(3.2)} />
+            ${drawCup(105, 192, 0.72, false)}
+            ${drawCup(165, 192, 0.72, false)}
+            <rect x="490" y="210" width="145" height="18" rx="6" ${strokeFill(3.2)} />
+            ${drawPottedPlant(535, 178, 0.75, "succulent")}
+            ${drawPottedPlant(600, 178, 0.75, "cactus")}
+            ${drawCharacter("bear", 350, 445, { scale: 1.38, acc: "apron", mood: "happy" })}
+            ${drawCounter(540, true)}
+            <!-- Máquina de espresso -->
+            <rect x="82" y="425" width="115" height="115" rx="12" ${strokeFill(3.6)} />
+            <rect x="96" y="440" width="87" height="36" rx="6" ${strokeFill(3)} />
+            <circle cx="118" cy="458" r="7" ${strokeFill(2.6)} />
+            <circle cx="162" cy="458" r="7" ${strokeFill(2.6)} />
+            ${drawCup(138, 514, 0.75, true)}
+            <!-- Vitrine de bolinho e café -->
+            <path d="M 480 540 A 78 72 0 0 1 636 540 Z" ${strokeFill(3.4)} />
+            <circle cx="558" cy="462" r="9" ${strokeFill(3.2)} />
+            ${drawCupcake(532, 510, 0.85)}
+            ${drawCupcake(584, 510, 0.85)}
+            ${drawCup(350, 514, 1.05, true)}
+            ${drawHeart(350, 310, 0.75, 2.8)}
+          `
+        },
+        {
+          title: "Gatinho Lendo na Poltrona",
+          draw: () => `
+            ${drawFloorLine(610)}
+            ${drawWindow(425, 85, 195, 225, "day")}
+            ${drawWallFrame(95, 105, 105, 125, "flower")}
+            ${drawWallFrame(225, 120, 95, 100, "heart")}
+            <!-- Luminária de piso -->
+            <line x1="120" y1="305" x2="120" y2="615" ${strokeOnly(4)} />
+            <ellipse cx="120" cy="618" rx="36" ry="10" ${strokeFill(3.5)} />
+            <path d="M 80 315 L 98 250 L 142 250 L 160 315 Z" ${strokeFill(3.5)} />
+            <!-- Tapete -->
+            ${drawRug(360, 720, 230, 54)}
+            <!-- Poltrona fofa -->
+            <rect x="195" y="375" width="250" height="240" rx="52" ${strokeFill(3.8)} />
+            <rect x="165" y="475" width="60" height="145" rx="28" ${strokeFill(3.8)} />
+            <rect x="415" y="475" width="60" height="145" rx="28" ${strokeFill(3.8)} />
+            <rect x="215" y="540" width="210" height="78" rx="26" ${strokeFill(3.8)} />
+            <rect x="215" y="615" width="22" height="32" rx="6" ${strokeFill(3.5)} />
+            <rect x="403" y="615" width="22" height="32" rx="6" ${strokeFill(3.5)} />
+            ${drawCharacter("cat", 320, 495, { scale: 1.25, pose: "sit", acc: "glasses", mood: "calm" })}
+            <!-- Livro aberto nas patinhas -->
+            <path d="M 262 528 Q 292 514 320 532 Q 348 514 378 528 L 372 574 Q 345 562 320 578 Q 295 562 268 574 Z" ${strokeFill(3.4)} />
+            <line x1="320" y1="532" x2="320" y2="578" ${strokeOnly(3)} />
+            <!-- Mesinha lateral -->
+            <rect x="510" y="530" width="120" height="18" rx="8" ${strokeFill(3.5)} />
+            <rect x="525" y="548" width="16" height="96" rx="5" ${strokeFill(3.5)} />
+            <rect x="599" y="548" width="16" height="96" rx="5" ${strokeFill(3.5)} />
+            ${drawCup(565, 502, 0.9, true)}
+            ${drawBookStack(145, 710, 0.95)}
+            ${drawPottedPlant(585, 700, 1.05, "leaf")}
+          `
+        },
+        {
+          title: "Coelhinho Assando Bolo",
+          draw: () => `
+            ${drawFloorLine(590)}
+            ${drawBunting(40, 58, 660, 58, 8)}
+            <!-- Prateleira de cozinha -->
+            <rect x="70" y="185" width="220" height="16" rx="6" ${strokeFill(3.5)} />
+            <rect x="92" y="135" width="44" height="50" rx="10" ${strokeFill(3.2)} />
+            <rect x="155" y="145" width="40" height="40" rx="8" ${strokeFill(3.2)} />
+            <rect x="212" y="130" width="52" height="55" rx="12" ${strokeFill(3.2)} />
+            ${drawWindow(425, 115, 200, 185, "day")}
+            ${drawCharacter("bunny", 255, 450, { scale: 1.32, acc: "chef", mood: "happy" })}
+            <!-- Mesa de confeitaria -->
+            <rect x="65" y="535" width="570" height="24" rx="10" ${strokeFill(3.8)} />
+            <path d="M 85 559 Q 125 588 165 559 Q 205 588 245 559 Q 285 588 325 559 Q 365 588 405 559 Q 445 588 485 559 Q 525 588 565 559 Q 595 585 615 559 L 615 740 L 85 740 Z" ${strokeFill(3.6)} />
+            <!-- Tigela de massa e batedor -->
+            <path d="M 110 492 L 210 492 C 206 532 114 532 110 492 Z" ${strokeFill(3.5)} />
+            <line x1="175" y1="450" x2="155" y2="494" ${strokeOnly(3.5)} />
+            <!-- Bolo lindo no centro -->
+            ${drawCake(410, 495, 1.25)}
+            <!-- Rolo de massa e ovos -->
+            <rect x="520" y="512" width="76" height="18" rx="9" ${strokeFill(3.2)} />
+            <ellipse cx="550" cy="488" rx="13" ry="17" ${strokeFill(3)} />
+            <ellipse cx="580" cy="492" rx="13" ry="17" ${strokeFill(3)} />
+            ${drawHeart(355, 345, 0.75, 2.6)}
+            ${drawSparkle(485, 385, 16, 2.6)}
+          `
+        },
+        {
+          title: "Cachorrinho no Piquenique",
+          draw: () => `
+            ${drawSun(575, 115, 42)}
+            ${drawCloud(160, 125, 1.05)}
+            ${drawCloud(385, 95, 0.85)}
+            ${drawHills(430)}
+            ${drawTree(115, 355, 1.35, false)}
+            ${drawTree(590, 365, 1.2, false)}
+            <!-- Toalha xadrez de piquenique -->
+            <polygon points="105,610 595,610 645,765 55,765" ${strokeFill(3.8)} />
+            <line x1="200" y1="610" x2="175" y2="765" ${strokeOnly(2.4)} />
+            <line x1="300" y1="610" x2="290" y2="765" ${strokeOnly(2.4)} />
+            <line x1="400" y1="610" x2="410" y2="765" ${strokeOnly(2.4)} />
+            <line x1="500" y1="610" x2="525" y2="765" ${strokeOnly(2.4)} />
+            <line x1="88" y1="660" x2="612" y2="660" ${strokeOnly(2.4)} />
+            <line x1="72" y1="712" x2="628" y2="712" ${strokeOnly(2.4)} />
+            ${drawCharacter("dog", 270, 560, { scale: 1.3, pose: "sit", acc: "strawhat", mood: "happy" })}
+            <!-- Cesta de piquenique -->
+            <path d="M 430 565 C 430 500 550 500 550 565" ${strokeOnly(4.5)} />
+            <path d="M 415 565 L 565 565 L 550 650 L 430 650 Z" ${strokeFill(3.6)} />
+            <line x1="422" y1="595" x2="558" y2="595" ${strokeOnly(2.6)} />
+            <line x1="426" y1="622" x2="554" y2="622" ${strokeOnly(2.6)} />
+            <line x1="465" y1="565" x2="465" y2="650" ${strokeOnly(2.6)} />
+            <line x1="515" y1="565" x2="515" y2="650" ${strokeOnly(2.6)} />
+            <!-- Sanduíche, frutas e suco -->
+            <polygon points="340,680 415,680 378,635" ${strokeFill(3.2)} />
+            ${drawStrawberry(200, 690, 0.9)}
+            ${drawStrawberry(240, 705, 0.85)}
+            ${drawCup(465, 695, 0.9, false)}
+            ${drawFlower(95, 550, 14, 2.8)}
+            ${drawFlower(605, 560, 14, 2.8)}
+          `
+        },
+        {
+          title: "Capivara na Banheira de Espuma",
+          draw: () => `
+            ${drawFloorLine(650)}
+            <!-- Azulejos decorativos -->
+            <rect x="65" y="85" width="570" height="220" rx="14" ${strokeFill(3)} />
+            ${[160, 255, 350, 445, 540].map(x => `<line x1="${x}" y1="85" x2="${x}" y2="305" ${strokeOnly(2)} />`).join("")}
+            <line x1="65" y1="158" x2="635" y2="158" ${strokeOnly(2)} />
+            <line x1="65" y1="232" x2="635" y2="232" ${strokeOnly(2)} />
+            ${drawWindow(445, 110, 155, 165, "day")}
+            <!-- Bolhas flutuando -->
+            <circle cx="155" cy="185" r="24" ${strokeFill(3)} />
+            <circle cx="215" cy="140" r="16" ${strokeFill(2.8)} />
+            <circle cx="275" cy="215" r="28" ${strokeFill(3)} />
+            <circle cx="355" cy="160" r="18" ${strokeFill(2.8)} />
+            <circle cx="405" cy="235" r="14" ${strokeFill(2.8)} />
+            <!-- Capivara relaxando com laranjinha na cabeça -->
+            ${drawCharacter("capybara", 345, 470, { scale: 1.45, acc: "orange", mood: "calm" })}
+            <!-- Nuvens de espuma na borda -->
+            <circle cx="165" cy="495" r="34" ${strokeFill(3.4)} />
+            <circle cx="220" cy="488" r="38" ${strokeFill(3.4)} />
+            <circle cx="280" cy="498" r="34" ${strokeFill(3.4)} />
+            <circle cx="425" cy="495" r="36" ${strokeFill(3.4)} />
+            <circle cx="485" cy="488" r="34" ${strokeFill(3.4)} />
+            <circle cx="535" cy="500" r="30" ${strokeFill(3.4)} />
+            <!-- Patinho de borracha -->
+            <g transform="translate(490, 448)">
+              <ellipse cx="0" cy="14" rx="24" ry="15" ${strokeFill(3.2)} />
+              <circle cx="-10" cy="-4" r="13" ${strokeFill(3.2)} />
+              <path d="M -23 -4 L -32 -1 L -23 3 Z" ${strokeFill(2.8)} />
+              <circle cx="-13" cy="-6" r="2.2" fill="#000000" />
+            </g>
+            <!-- Banheira retrô com pés -->
+            <path d="M 105 505 L 595 505 L 568 645 C 555 685 145 685 132 645 Z" ${strokeFill(4)} />
+            <rect x="92" y="492" width="516" height="24" rx="12" ${strokeFill(4)} />
+            <path d="M 165 676 Q 150 715 128 712" ${strokeOnly(5)} />
+            <path d="M 535 676 Q 550 715 572 712" ${strokeOnly(5)} />
+            <!-- Torneira e tapete -->
+            <path d="M 575 492 L 575 430 Q 575 408 552 408 L 538 408" ${strokeOnly(4.5)} />
+            ${drawRug(350, 745, 195, 34)}
+            ${drawPottedPlant(92, 650, 0.9, "leaf")}
+          `
+        },
+        {
+          title: "Raposinha Acampando sob as Estrelas",
+          draw: () => `
+            ${drawMoon(135, 125, 42)}
+            ${drawStar(265, 95, 16, 3)}
+            ${drawStar(415, 130, 14, 3)}
+            ${drawStar(555, 90, 18, 3)}
+            ${drawStar(340, 210, 11, 2.6)}
+            ${drawStar(615, 195, 13, 2.8)}
+            ${drawHills(475)}
+            ${drawTree(105, 385, 1.25, true)}
+            ${drawTree(210, 415, 0.95, true)}
+            ${drawTree(585, 395, 1.2, true)}
+            <!-- Barraca de camping -->
+            <polygon points="340,320 175,610 505,610" ${strokeFill(4)} />
+            <polygon points="340,425 275,610 405,610" ${strokeFill(3.5)} />
+            <line x1="340" y1="320" x2="340" y2="425" ${strokeOnly(3.5)} />
+            <!-- Bandeirinhas no acampamento -->
+            ${drawBunting(110, 325, 340, 320, 5)}
+            <!-- Raposinha com caneca -->
+            ${drawCharacter("fox", 510, 575, { scale: 1.25, pose: "sit", acc: "scarf", mood: "happy" })}
+            <!-- Fogueira -->
+            <ellipse cx="320" cy="720" rx="56" ry="18" ${strokeFill(3.5)} />
+            <rect x="275" y="704" width="90" height="18" rx="8" transform="rotate(-12 320 713)" ${strokeFill(3.2)} />
+            <rect x="275" y="704" width="90" height="18" rx="8" transform="rotate(14 320 713)" ${strokeFill(3.2)} />
+            <path d="M 320 622 C 292 652 288 688 320 704 C 352 688 348 652 320 622 Z" ${strokeFill(3.4)} />
+            <path d="M 320 652 C 306 670 306 690 320 698 C 334 690 334 670 320 652 Z" ${strokeFill(2.8)} />
+            ${drawCup(435, 695, 0.9, true)}
+          `
+        },
+        {
+          title: "Pandinha na Padaria de Donuts",
+          draw: () => `
+            ${drawAwning(40, 44, 620, 96, 8)}
+            ${drawFloorLine(565)}
+            <!-- Placa Donut Shop -->
+            <rect x="215" y="162" width="270" height="68" rx="18" ${strokeFill(3.6)} />
+            <text x="350" y="206" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF" stroke="#000000" stroke-width="1.8">DONUTS DO PANDA</text>
+            <!-- Donuts decorativos na parede -->
+            ${drawDonut(115, 245, 34)}
+            ${drawDonut(585, 245, 34)}
+            ${drawCharacter("panda", 350, 445, { scale: 1.38, acc: "chef", mood: "happy" })}
+            ${drawCounter(540, true)}
+            <!-- Torre e bandejas de donuts -->
+            <rect x="85" y="518" width="175" height="18" rx="7" ${strokeFill(3.4)} />
+            ${drawDonut(125, 495, 24)}
+            ${drawDonut(172, 495, 24)}
+            ${drawDonut(220, 495, 24)}
+            ${drawDonut(150, 456, 23)}
+            ${drawDonut(198, 456, 23)}
+            <rect x="445" y="518" width="175" height="18" rx="7" ${strokeFill(3.4)} />
+            ${drawDonut(488, 495, 24)}
+            ${drawDonut(535, 495, 24)}
+            ${drawDonut(582, 495, 24)}
+            ${drawCup(350, 514, 0.95, true)}
+            ${drawSparkle(240, 320, 14, 2.6)}
+            ${drawSparkle(465, 320, 14, 2.6)}
+          `
+        },
+        {
+          title: "Gatinho na Estufa de Suculentas",
+          draw: () => `
+            <!-- Estrutura de vidro da estufa -->
+            <path d="M 48 250 L 350 65 L 652 250 L 652 785 L 48 785 Z" ${strokeFill(3.8)} />
+            <line x1="350" y1="65" x2="350" y2="565" ${strokeOnly(2.6)} />
+            <line x1="195" y1="160" x2="195" y2="565" ${strokeOnly(2.6)} />
+            <line x1="505" y1="160" x2="505" y2="565" ${strokeOnly(2.6)} />
+            <line x1="48" y1="250" x2="652" y2="250" ${strokeOnly(3.2)} />
+            <!-- Plantas penduradas -->
+            <line x1="165" y1="180" x2="165" y2="245" ${strokeOnly(2.8)} />
+            ${drawPottedPlant(165, 265, 0.8, "succulent")}
+            <line x1="535" y1="180" x2="535" y2="245" ${strokeOnly(2.8)} />
+            ${drawPottedPlant(535, 265, 0.8, "succulent")}
+            <!-- Bancada de plantas -->
+            <rect x="75" y="545" width="550" height="22" rx="8" ${strokeFill(3.6)} />
+            <rect x="95" y="567" width="22" height="175" rx="6" ${strokeFill(3.5)} />
+            <rect x="583" y="567" width="22" height="175" rx="6" ${strokeFill(3.5)} />
+            <rect x="95" y="685" width="510" height="18" rx="6" ${strokeFill(3.4)} />
+            ${drawCharacter("cat", 350, 455, { scale: 1.32, acc: "strawhat", mood: "happy" })}
+            <!-- Coleção de suculentas e cactos -->
+            ${drawPottedPlant(140, 510, 0.95, "cactus")}
+            ${drawPottedPlant(220, 512, 0.9, "succulent")}
+            ${drawPottedPlant(485, 512, 0.9, "succulent")}
+            ${drawPottedPlant(565, 510, 0.95, "leaf")}
+            ${drawPottedPlant(190, 650, 0.95, "succulent")}
+            ${drawPottedPlant(310, 650, 0.95, "cactus")}
+            ${drawPottedPlant(430, 650, 0.95, "leaf")}
+            <!-- Regador fofo -->
+            <g transform="translate(530, 658)">
+              <rect x="-28" y="-12" width="50" height="38" rx="8" ${strokeFill(3.2)} />
+              <path d="M 22 -6 C 42 -6 42 20 22 20" ${strokeOnly(3.2)} />
+              <line x1="-28" y1="4" x2="-54" y2="-14" ${strokeOnly(3.5)} />
+              <ellipse cx="-56" cy="-16" rx="8" ry="11" transform="rotate(-35 -56 -16)" ${strokeFill(3)} />
+            </g>
+          `
+        },
+        {
+          title: "Ursinho Escrevendo no Diário",
+          draw: () => `
+            ${drawFloorLine(590)}
+            ${drawWindow(230, 75, 240, 210, "day")}
+            ${drawWallFrame(75, 115, 110, 125, "star")}
+            ${drawWallFrame(515, 115, 110, 125, "heart")}
+            ${drawCharacter("bear", 350, 455, { scale: 1.35, acc: "glasses", mood: "calm" })}
+            <!-- Escrivaninha -->
+            <rect x="65" y="540" width="570" height="24" rx="10" ${strokeFill(3.8)} />
+            <rect x="85" y="564" width="125" height="190" rx="8" ${strokeFill(3.6)} />
+            <line x1="85" y1="625" x2="210" y2="625" ${strokeOnly(3)} />
+            <line x1="85" y1="690" x2="210" y2="690" ${strokeOnly(3)} />
+            <circle cx="148" cy="595" r="6" ${strokeFill(2.6)} />
+            <circle cx="148" cy="658" r="6" ${strokeFill(2.6)} />
+            <circle cx="148" cy="722" r="6" ${strokeFill(2.6)} />
+            <rect x="575" y="564" width="32" height="190" rx="6" ${strokeFill(3.6)} />
+            <!-- Diário aberto na mesa -->
+            <polygon points="245,515 350,525 350,578 232,566" ${strokeFill(3.4)} />
+            <polygon points="455,515 350,525 350,578 468,566" ${strokeFill(3.4)} />
+            <line x1="262" y1="536" x2="332" y2="542" ${strokeOnly(2.2)} />
+            <line x1="258" y1="552" x2="332" y2="558" ${strokeOnly(2.2)} />
+            ${drawHeart(408, 548, 0.55, 2.4)}
+            <!-- Porta-lápis, fita washi e xícara -->
+            <rect x="115" y="485" width="44" height="55" rx="8" ${strokeFill(3.2)} />
+            <line x1="128" y1="450" x2="132" y2="485" ${strokeOnly(3.5)} />
+            <line x1="145" y1="445" x2="142" y2="485" ${strokeOnly(3.5)} />
+            ${drawCup(545, 514, 0.95, true)}
+            ${drawPottedPlant(605, 505, 0.78, "succulent")}
+            ${drawBookStack(375, 720, 1.05)}
+          `
+        },
+        {
+          title: "Coelhinho na Floricultura",
+          draw: () => `
+            ${drawAwning(42, 46, 616, 94, 8)}
+            ${drawFloorLine(570)}
+            <rect x="200" y="162" width="300" height="62" rx="16" ${strokeFill(3.6)} />
+            <text x="350" y="203" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF" stroke="#000000" stroke-width="1.8">FLORES DO CAMPO</text>
+            ${drawCharacter("bunny", 350, 445, { scale: 1.38, acc: "apron", mood: "happy" })}
+            ${drawCounter(540, false)}
+            <!-- Baldes de flores coloridas -->
+            ${[125, 225, 475, 575].map((bx, idx) => `
+              <path d="M ${bx - 32} 590 L ${bx + 32} 590 L ${bx + 24} 670 L ${bx - 24} 670 Z" ${strokeFill(3.4)} />
+              ${drawFlower(bx - 16, 566, 15, 2.8)}
+              ${drawFlower(bx + 16, 566, 15, 2.8)}
+              ${drawFlower(bx, 542, 17, 2.8)}
+              <line x1="${bx - 12}" y1="580" x2="${bx - 8}" y2="590" ${strokeOnly(2.6)} />
+              <line x1="${bx + 12}" y1="580" x2="${bx + 8}" y2="590" ${strokeOnly(2.6)} />
+            `).join("")}
+            <!-- Buquê no balcão -->
+            <polygon points="315,495 385,495 350,552" ${strokeFill(3.4)} />
+            ${drawFlower(330, 480, 15, 2.8)}
+            ${drawFlower(370, 480, 15, 2.8)}
+            ${drawFlower(350, 462, 17, 2.8)}
+            ${drawHeart(150, 315, 0.75, 2.6)}
+            ${drawHeart(550, 315, 0.75, 2.6)}
+          `
+        },
+        {
+          title: "Pinguim com Chocolate Quente na Neve",
+          draw: () => `
+            ${drawCloud(165, 115, 1.0)}
+            ${drawCloud(535, 105, 0.95)}
+            <!-- Flocos de neve -->
+            ${[[115,215],[235,175],[355,135],[465,195],[585,225],[175,295],[495,285],[310,235]].map(([sx, sy]) =>
+              `<circle cx="${sx}" cy="${sy}" r="6" ${strokeFill(2.6)} />`
+            ).join("")}
+            <!-- Montanhas nevadas -->
+            <path d="M 24 470 L 185 265 L 335 450 L 495 255 L 676 470 L 676 816 L 24 816 Z" ${strokeFill(3.6)} />
+            <path d="M 140 322 Q 185 342 230 322" ${strokeOnly(3)} />
+            <path d="M 445 318 Q 495 342 545 318" ${strokeOnly(3)} />
+            ${drawHills(520)}
+            ${drawTree(115, 455, 1.1, true)}
+            ${drawTree(585, 455, 1.1, true)}
+            <!-- Boneco de neve fofo -->
+            <circle cx="535" cy="655" r="44" ${strokeFill(3.5)} />
+            <circle cx="535" cy="585" r="30" ${strokeFill(3.5)} />
+            <circle cx="526" cy="578" r="3.5" fill="#000000" />
+            <circle cx="544" cy="578" r="3.5" fill="#000000" />
+            <polygon points="535,585 556,590 535,595" ${strokeFill(2.6)} />
+            <rect x="515" y="536" width="40" height="22" rx="4" ${strokeFill(3)} />
+            <line x1="505" y1="558" x2="565" y2="558" ${strokeOnly(3.5)} />
+            <!-- Pinguim com cachecol e gorro -->
+            ${drawCharacter("penguin", 295, 595, { scale: 1.45, acc: "beanie", mood: "happy" })}
+            <!-- Caneca grande de chocolate quente com marshmallows -->
+            ${drawCup(295, 635, 1.25, true)}
+            <rect x="278" y="606" width="12" height="10" rx="3" ${strokeFill(2.4)} />
+            <rect x="294" y="604" width="12" height="10" rx="3" ${strokeFill(2.4)} />
+          `
+        },
+        {
+          title: "Cachorrinho de Bicicleta",
+          draw: () => `
+            ${drawSun(580, 115, 40)}
+            ${drawCloud(150, 120, 1.0)}
+            ${drawCloud(370, 98, 0.85)}
+            ${drawHills(430)}
+            ${drawTree(120, 365, 1.15, false)}
+            ${drawTree(575, 365, 1.15, false)}
+            <!-- Estradinha -->
+            <path d="M 24 635 L 676 635 L 676 765 L 24 765 Z" ${strokeFill(3.6)} />
+            <line x1="65" y1="700" x2="165" y2="700" ${strokeOnly(3.5)} />
+            <line x1="235" y1="700" x2="335" y2="700" ${strokeOnly(3.5)} />
+            <line x1="405" y1="700" x2="505" y2="700" ${strokeOnly(3.5)} />
+            <line x1="565" y1="700" x2="645" y2="700" ${strokeOnly(3.5)} />
+            <!-- Cachorrinho pedalando -->
+            ${drawCharacter("dog", 345, 465, { scale: 1.25, acc: "scarf", mood: "happy" })}
+            <!-- Bicicleta retrô -->
+            <circle cx="220" cy="635" r="72" ${strokeFill(4.2)} />
+            <circle cx="220" cy="635" r="56" ${strokeOnly(2.6)} />
+            <circle cx="220" cy="635" r="10" ${strokeFill(3)} />
+            <circle cx="485" cy="635" r="72" ${strokeFill(4.2)} />
+            <circle cx="485" cy="635" r="56" ${strokeOnly(2.6)} />
+            <circle cx="485" cy="635" r="10" ${strokeFill(3)} />
+            <path d="M 220 635 L 330 635 L 435 530 L 300 530 Z" ${strokeOnly(4.5)} />
+            <line x1="485" y1="635" x2="430" y2="495" ${strokeOnly(4.5)} />
+            <path d="M 405 495 L 455 495" ${strokeOnly(4.5)} />
+            <!-- Cestinha na frente com flores -->
+            <path d="M 455 505 L 535 505 L 522 565 L 468 565 Z" ${strokeFill(3.4)} />
+            ${drawFlower(478, 492, 14, 2.8)}
+            ${drawFlower(510, 490, 15, 2.8)}
+            ${drawFlower(115, 585, 13, 2.6)}
+            ${drawFlower(605, 585, 13, 2.6)}
+          `
+        },
+        {
+          title: "Capivara na Praia",
+          draw: () => `
+            ${drawSun(140, 125, 46)}
+            ${drawCloud(360, 115, 0.95)}
+            ${drawCloud(560, 145, 0.85)}
+            <!-- Mar com ondas -->
+            <rect x="24" y="395" width="652" height="155" ${strokeFill(3.5)} />
+            <path d="M 50 445 Q 95 430 140 445 Q 185 460 230 445" ${strokeOnly(3)} />
+            <path d="M 380 455 Q 425 440 470 455 Q 515 470 560 455" ${strokeOnly(3)} />
+            <path d="M 210 495 Q 255 480 300 495 Q 345 510 390 495" ${strokeOnly(3)} />
+            <!-- Areia -->
+            <path d="M 24 535 Q 350 505 676 545 L 676 816 L 24 816 Z" ${strokeFill(3.8)} />
+            <!-- Guarda-sol -->
+            <line x1="470" y1="295" x2="505" y2="625" ${strokeOnly(5)} />
+            <path d="M 325 320 C 350 225 570 215 615 305 Q 570 330 520 312 Q 470 335 420 315 Q 370 335 325 320 Z" ${strokeFill(3.8)} />
+            <line x1="468" y1="242" x2="420" y2="315" ${strokeOnly(2.8)} />
+            <line x1="468" y1="242" x2="520" y2="312" ${strokeOnly(2.8)} />
+            <!-- Canga / Toalha de praia -->
+            <polygon points="155,610 445,610 495,745 105,745" ${strokeFill(3.5)} />
+            <line x1="140" y1="650" x2="460" y2="650" ${strokeOnly(2.6)} />
+            <line x1="122" y1="700" x2="478" y2="700" ${strokeOnly(2.6)} />
+            ${drawCharacter("capybara", 300, 565, { scale: 1.38, acc: "strawhat", mood: "calm" })}
+            <!-- Coco com canudinho e estrela-do-mar -->
+            <circle cx="430" cy="655" r="24" ${strokeFill(3.4)} />
+            <path d="M 435 632 L 448 602 L 465 598" ${strokeOnly(3.2)} />
+            ${drawStar(585, 695, 28, 3.2)}
+            <!-- Bola de praia -->
+            <circle cx="145" cy="595" r="34" ${strokeFill(3.4)} />
+            <path d="M 145 561 Q 125 595 145 629" ${strokeOnly(2.8)} />
+            <path d="M 145 561 Q 165 595 145 629" ${strokeOnly(2.8)} />
+          `
+        },
+        {
+          title: "Gatinho na Janela em Dia de Chuva",
+          draw: () => `
+            ${drawFloorLine(650)}
+            <!-- Grande janela chuvosa -->
+            ${drawWindow(135, 95, 430, 415, "rain")}
+            <!-- Banco almofadado da janela -->
+            <rect x="95" y="510" width="510" height="44" rx="18" ${strokeFill(3.8)} />
+            <rect x="115" y="554" width="470" height="145" rx="8" ${strokeFill(3.6)} />
+            <line x1="270" y1="554" x2="270" y2="699" ${strokeOnly(2.8)} />
+            <line x1="430" y1="554" x2="430" y2="699" ${strokeOnly(2.8)} />
+            <!-- Almofadas fofas -->
+            <rect x="125" y="425" width="90" height="90" rx="22" transform="rotate(-10 170 470)" ${strokeFill(3.4)} />
+            <rect x="485" y="425" width="90" height="90" rx="22" transform="rotate(10 530 470)" ${strokeFill(3.4)} />
+            ${drawCharacter("cat", 345, 435, { scale: 1.35, pose: "sit", acc: "scarf", mood: "calm" })}
+            ${drawCup(240, 488, 0.95, true)}
+            ${drawBookStack(460, 496, 0.85)}
+            ${drawPottedPlant(92, 650, 0.95, "leaf")}
+            ${drawPottedPlant(608, 650, 0.95, "succulent")}
+            ${drawRug(350, 755, 190, 32)}
+          `
+        },
+        {
+          title: "Ursinho na Feirinha",
+          draw: () => `
+            ${drawSun(580, 105, 36)}
+            ${drawCloud(150, 110, 0.9)}
+            ${drawFloorLine(590)}
+            <!-- Barraca de feira com toldo -->
+            <rect x="95" y="195" width="18" height="395" ${strokeFill(3.5)} />
+            <rect x="587" y="195" width="18" height="395" ${strokeFill(3.5)} />
+            ${drawAwning(75, 145, 550, 88, 7)}
+            ${drawBunting(113, 250, 587, 250, 6)}
+            ${drawCharacter("bear", 350, 445, { scale: 1.35, acc: "strawhat", mood: "happy" })}
+            <!-- Balcão com caixotes de vegetais -->
+            <rect x="95" y="540" width="510" height="205" rx="8" ${strokeFill(3.8)} />
+            <rect x="82" y="520" width="536" height="28" rx="10" ${strokeFill(3.8)} />
+            <!-- Caixotes de madeira -->
+            <rect x="115" y="580" width="140" height="115" rx="8" ${strokeFill(3.4)} />
+            <rect x="280" y="580" width="140" height="115" rx="8" ${strokeFill(3.4)} />
+            <rect x="445" y="580" width="140" height="115" rx="8" ${strokeFill(3.4)} />
+            <!-- Maçãs, cenouras e abóboras -->
+            <circle cx="155" cy="575" r="18" ${strokeFill(3)} />
+            <circle cx="195" cy="575" r="18" ${strokeFill(3)} />
+            <circle cx="230" cy="575" r="18" ${strokeFill(3)} />
+            ${drawPumpkin(350, 562, 0.78)}
+            ${drawStrawberry(485, 568, 0.9)}
+            ${drawStrawberry(525, 568, 0.9)}
+            ${drawStrawberry(558, 568, 0.9)}
+            <!-- Balança fofa no balcão -->
+            <rect x="150" y="480" width="60" height="42" rx="8" ${strokeFill(3.2)} />
+            <circle cx="180" cy="500" r="12" ${strokeFill(2.6)} />
+            <path d="M 140 468 L 220 468 L 208 480 L 152 480 Z" ${strokeFill(3)} />
+          `
+        },
+        {
+          title: "Esquilo com Abóboras de Outono",
+          draw: () => `
+            ${drawCloud(155, 115, 0.95)}
+            ${drawCloud(535, 110, 0.9)}
+            ${drawHills(475)}
+            ${drawTree(115, 360, 1.3, false)}
+            ${drawTree(585, 360, 1.25, false)}
+            <!-- Folhinhas de outono caindo -->
+            ${[[245,185],[350,145],[445,215],[295,285],[485,305],[215,355]].map(([lx, ly], i) =>
+              `<g transform="translate(${lx},${ly}) rotate(${(i * 35) - 40}) scale(0.9)"><path d="M 0 -16 C 14 -6 14 10 0 18 C -14 10 -14 -6 0 -16 Z" ${strokeFill(2.8)} /><line x1="0" y1="-16" x2="0" y2="22" ${strokeOnly(2.2)} /></g>`
+            ).join("")}
+            <!-- Monte de abóboras -->
+            ${drawPumpkin(165, 650, 1.35)}
+            ${drawPumpkin(530, 655, 1.3)}
+            ${drawPumpkin(350, 685, 1.55)}
+            ${drawPumpkin(245, 710, 0.95)}
+            ${drawPumpkin(465, 715, 0.95)}
+            <!-- Esquilo fofo sentado em cima da abóbora gigante -->
+            ${drawCharacter("squirrel", 350, 520, { scale: 1.32, pose: "sit", acc: "scarf", mood: "happy" })}
+            <!-- Bolota (acorn) na patinha -->
+            <g transform="translate(350, 565)">
+              <path d="M -14 0 C -14 22 14 22 14 0 Z" ${strokeFill(3)} />
+              <path d="M -18 0 C -18 -14 18 -14 18 0 Z" ${strokeFill(3.2)} />
+              <line x1="0" y1="-12" x2="3" y2="-22" ${strokeOnly(3)} />
+            </g>
+          `
+        },
+        {
+          title: "Coelhinho Pintando no Ateliê",
+          draw: () => `
+            ${drawFloorLine(615)}
+            ${drawWindow(445, 85, 190, 210, "day")}
+            ${drawWallFrame(85, 105, 110, 130, "mountain")}
+            ${drawWallFrame(220, 115, 110, 110, "flower")}
+            <!-- Cavalete de madeira -->
+            <line x1="415" y1="265" x2="335" y2="735" ${strokeOnly(6)} />
+            <line x1="485" y1="265" x2="565" y2="735" ${strokeOnly(6)} />
+            <line x1="450" y1="245" x2="450" y2="690" ${strokeOnly(5)} />
+            <rect x="345" y="305" width="210" height="235" rx="8" ${strokeFill(3.8)} />
+            <!-- Quadro sendo pintado -->
+            <rect x="355" y="315" width="190" height="215" rx="4" ${strokeFill(2.6)} />
+            ${drawSun(495, 365, 22)}
+            ${drawCloud(410, 375, 0.5)}
+            <path d="M 355 480 Q 425 435 545 485 L 545 530 L 355 530 Z" ${strokeFill(3)} />
+            ${drawFlower(415, 495, 14, 2.5)}
+            ${drawFlower(485, 498, 14, 2.5)}
+            <rect x="330" y="540" width="240" height="18" rx="6" ${strokeFill(3.6)} />
+            <!-- Coelhinho artista com boina -->
+            ${drawCharacter("bunny", 225, 535, { scale: 1.35, acc: "beret", mood: "happy" })}
+            <!-- Paleta de tintas e pincel -->
+            <ellipse cx="295" cy="565" rx="42" ry="30" ${strokeFill(3.4)} />
+            <circle cx="275" cy="555" r="6" ${strokeFill(2.4)} />
+            <circle cx="295" cy="548" r="6" ${strokeFill(2.4)} />
+            <circle cx="315" cy="556" r="6" ${strokeFill(2.4)} />
+            <circle cx="310" cy="575" r="7" ${strokeFill(2.4)} />
+            <!-- Pote de pincéis no chão -->
+            <rect x="95" y="650" width="58" height="72" rx="10" ${strokeFill(3.4)} />
+            <line x1="112" y1="600" x2="118" y2="650" ${strokeOnly(4)} />
+            <line x1="138" y1="595" x2="132" y2="650" ${strokeOnly(4)} />
+            ${drawPottedPlant(595, 670, 0.95, "leaf")}
+          `
+        },
+        {
+          title: "Pandinha Fazendo Lamen",
+          draw: () => `
+            ${drawFloorLine(565)}
+            <!-- Cortina japonesa Noren no topo -->
+            <line x1="45" y1="70" x2="655" y2="70" ${strokeOnly(4.5)} />
+            ${[65, 220, 375, 530].map(nx => `
+              <rect x="${nx}" y="70" width="108" height="125" rx="8" ${strokeFill(3.5)} />
+              <circle cx="${nx + 54}" cy="132" r="26" ${strokeOnly(2.6)} />
+            `).join("")}
+            <!-- Lanternas japonesas -->
+            <ellipse cx="115" cy="285" rx="34" ry="46" ${strokeFill(3.4)} />
+            <line x1="84" y1="270" x2="146" y2="270" ${strokeOnly(2.4)} />
+            <line x1="84" y1="300" x2="146" y2="300" ${strokeOnly(2.4)} />
+            <ellipse cx="585" cy="285" rx="34" ry="46" ${strokeFill(3.4)} />
+            <line x1="554" y1="270" x2="616" y2="270" ${strokeOnly(2.4)} />
+            <line x1="554" y1="300" x2="616" y2="300" ${strokeOnly(2.4)} />
+            ${drawCharacter("panda", 350, 445, { scale: 1.38, acc: "apron", mood: "happy" })}
+            ${drawCounter(540, false)}
+            <!-- Tigela gigante de Lamen -->
+            <path d="M 245 480 L 455 480 C 445 552 255 552 245 480 Z" ${strokeFill(3.8)} />
+            <rect x="305" y="540" width="90" height="16" rx="6" ${strokeFill(3.4)} />
+            <!-- Ovo, narutomaki e macarrão -->
+            <ellipse cx="305" cy="472" rx="26" ry="18" ${strokeFill(3.2)} />
+            <circle cx="305" cy="472" r="10" ${strokeFill(2.6)} />
+            <circle cx="385" cy="468" r="22" ${strokeFill(3.2)} />
+            <path d="M 385 468 m -10 0 a 10 10 0 1 0 20 0 a 6 6 0 1 0 -12 0" ${strokeOnly(2.4)} />
+            <!-- Hashis levantando macarrão -->
+            <line x1="415" y1="385" x2="495" y2="360" ${strokeOnly(3.8)} />
+            <line x1="418" y1="398" x2="498" y2="375" ${strokeOnly(3.8)} />
+            <path d="M 422 394 Q 410 425 426 445 Q 412 465 424 480" ${strokeOnly(2.8)} />
+            <path d="M 434 392 Q 422 425 438 445 Q 424 465 436 480" ${strokeOnly(2.8)} />
+            ${drawCup(150, 514, 0.9, true)}
+            ${drawCup(555, 514, 0.9, true)}
+          `
+        },
+        {
+          title: "Cachorrinho na Livraria",
+          draw: () => `
+            ${drawFloorLine(635)}
+            <!-- Estante gigante de livros ao fundo -->
+            <rect x="65" y="75" width="570" height="495" rx="12" ${strokeFill(3.8)} />
+            ${[185, 305, 425].map(sy => `
+              <rect x="65" y="${sy}" width="570" height="18" ${strokeFill(3.4)} />
+              ${[85, 120, 152, 190, 232, 265, 310, 355, 392, 430, 472, 510, 550, 588].map((bx, i) =>
+                `<rect x="${bx}" y="${sy - 72 - (i % 3) * 14}" width="${26 + (i % 2) * 8}" height="${72 + (i % 3) * 14}" rx="4" ${strokeFill(2.8)} />`
+              ).join("")}
+            `).join("")}
+            <!-- Escada de livraria -->
+            <line x1="510" y1="125" x2="465" y2="635" ${strokeOnly(5)} />
+            <line x1="575" y1="125" x2="530" y2="635" ${strokeOnly(5)} />
+            ${[200, 285, 370, 455, 540].map((ly, i) => `<line x1="${504 - i * 8}" y1="${ly}" x2="${568 - i * 8}" y2="${ly}" ${strokeOnly(4)} />`).join("")}
+            ${drawRug(335, 735, 225, 46)}
+            ${drawCharacter("dog", 300, 585, { scale: 1.35, pose: "sit", acc: "glasses", mood: "happy" })}
+            ${drawBookStack(155, 675, 1.15)}
+            ${drawBookStack(465, 685, 1.05)}
+            ${drawCup(215, 720, 0.85, true)}
+          `
+        },
+        {
+          title: "Gatinho na Fogueira",
+          draw: () => `
+            ${drawMoon(565, 120, 40)}
+            ${drawStar(135, 105, 16, 3)}
+            ${drawStar(275, 145, 12, 2.8)}
+            ${drawStar(420, 95, 18, 3)}
+            ${drawStar(615, 210, 13, 2.6)}
+            ${drawHills(470)}
+            ${drawTree(115, 385, 1.3, true)}
+            ${drawTree(225, 415, 0.95, true)}
+            ${drawTree(575, 385, 1.3, true)}
+            <!-- Tronco onde o gatinho senta -->
+            <rect x="85" y="615" width="215" height="62" rx="28" ${strokeFill(3.8)} />
+            <ellipse cx="290" cy="646" rx="18" ry="30" ${strokeFill(3.5)} />
+            ${drawCharacter("cat", 195, 545, { scale: 1.3, pose: "sit", acc: "beanie", mood: "happy" })}
+            <!-- Espetinho com marshmallow -->
+            <line x1="235" y1="585" x2="368" y2="598" ${strokeOnly(3.5)} />
+            <rect x="364" y="582" width="28" height="24" rx="7" ${strokeFill(3.2)} />
+            <!-- Fogueira quentinha -->
+            <ellipse cx="445" cy="705" rx="78" ry="22" ${strokeFill(3.5)} />
+            <rect x="382" y="685" width="126" height="22" rx="9" transform="rotate(-14 445 696)" ${strokeFill(3.4)} />
+            <rect x="382" y="685" width="126" height="22" rx="9" transform="rotate(14 445 696)" ${strokeFill(3.4)} />
+            <path d="M 445 572 C 402 612 396 664 445 686 C 494 664 488 612 445 572 Z" ${strokeFill(3.6)} />
+            <path d="M 445 612 C 422 638 422 666 445 678 C 468 666 468 638 445 612 Z" ${strokeFill(3)} />
+            <!-- Pedras em volta -->
+            <ellipse cx="375" cy="720" rx="22" ry="13" ${strokeFill(3.2)} />
+            <ellipse cx="430" cy="730" rx="24" ry="14" ${strokeFill(3.2)} />
+            <ellipse cx="495" cy="726" rx="22" ry="13" ${strokeFill(3.2)} />
+            <ellipse cx="535" cy="708" rx="20" ry="12" ${strokeFill(3.2)} />
+          `
+        },
+        {
+          title: "Ursinho na Lavanderia",
+          draw: () => `
+            ${drawFloorLine(640)}
+            <!-- Varal com roupinhas fofas -->
+            <path d="M 45 135 Q 350 185 655 135" ${strokeOnly(3.5)} />
+            <!-- Camiseta no varal -->
+            <path d="M 135 154 L 165 148 L 195 148 L 225 154 L 215 182 L 200 178 L 200 225 L 160 225 L 160 178 L 145 182 Z" ${strokeFill(3.2)} />
+            <!-- Meias no varal -->
+            <path d="M 320 162 L 342 162 L 342 205 C 342 220 315 220 315 208 C 315 200 320 198 320 198 Z" ${strokeFill(3.2)} />
+            <path d="M 365 162 L 387 162 L 387 205 C 387 220 360 220 360 208 C 360 200 365 198 365 198 Z" ${strokeFill(3.2)} />
+            <!-- Vestidinho no varal -->
+            <path d="M 495 150 L 535 150 L 555 225 L 475 225 Z" ${strokeFill(3.2)} />
+            <!-- Máquina de lavar retrô -->
+            <rect x="370" y="345" width="235" height="295" rx="22" ${strokeFill(4)} />
+            <line x1="370" y1="410" x2="605" y2="410" ${strokeOnly(3.5)} />
+            <rect x="395" y="365" width="70" height="26" rx="6" ${strokeFill(3)} />
+            <circle cx="515" cy="378" r="14" ${strokeFill(3)} />
+            <circle cx="562" cy="378" r="14" ${strokeFill(3)} />
+            <circle cx="488" cy="525" r="78" ${strokeFill(3.8)} />
+            <circle cx="488" cy="525" r="56" ${strokeFill(3.2)} />
+            <path d="M 442 535 Q 468 515 492 535 Q 515 552 538 530" ${strokeOnly(3)} />
+            <!-- Sabão em pó em cima da máquina -->
+            <rect x="445" y="275" width="66" height="70" rx="10" ${strokeFill(3.2)} />
+            ${drawHeart(478, 314, 0.7, 2.5)}
+            ${drawCharacter("bear", 225, 515, { scale: 1.35, pose: "stand", acc: "apron", mood: "happy" })}
+            <!-- Cesto de roupas limpas -->
+            <path d="M 95 615 L 275 615 L 255 725 L 115 725 Z" ${strokeFill(3.6)} />
+            <circle cx="145" cy="605" r="24" ${strokeFill(3.2)} />
+            <circle cx="185" cy="598" r="26" ${strokeFill(3.2)} />
+            <circle cx="225" cy="605" r="24" ${strokeFill(3.2)} />
+            <circle cx="315" cy="370" r="16" ${strokeFill(2.8)} />
+            <circle cx="345" cy="325" r="11" ${strokeFill(2.6)} />
+          `
+        },
+        {
+          title: "Capivara no Barquinho",
+          draw: () => `
+            ${drawSun(565, 115, 42)}
+            ${drawCloud(160, 125, 1.0)}
+            ${drawCloud(365, 95, 0.85)}
+            <!-- Montanhas ao fundo -->
+            <path d="M 24 445 Q 190 295 365 420 Q 525 295 676 435 L 676 510 L 24 510 Z" ${strokeFill(3.5)} />
+            <!-- Lago calmo -->
+            <rect x="24" y="455" width="652" height="361" ${strokeFill(3.6)} />
+            <!-- Capivara remando feliz -->
+            ${drawCharacter("capybara", 355, 520, { scale: 1.32, acc: "orange", mood: "calm" })}
+            <!-- Barquinho de madeira -->
+            <path d="M 135 585 L 575 585 C 555 668 155 668 135 585 Z" ${strokeFill(4)} />
+            <line x1="158" y1="615" x2="552" y2="615" ${strokeOnly(3)} />
+            <!-- Remo -->
+            <line x1="395" y1="555" x2="515" y2="690" ${strokeOnly(4.5)} />
+            <ellipse cx="525" cy="702" rx="18" ry="30" transform="rotate(-42 525 702)" ${strokeFill(3.4)} />
+            <!-- Vitórias-régias e flor de lótus -->
+            <ellipse cx="145" cy="725" rx="48" ry="18" ${strokeFill(3.2)} />
+            ${drawFlower(145, 712, 16, 2.8)}
+            <ellipse cx="575" cy="740" rx="44" ry="16" ${strokeFill(3.2)} />
+            <path d="M 65 525 Q 110 510 155 525" ${strokeOnly(2.8)} />
+            <path d="M 525 535 Q 570 520 615 535" ${strokeOnly(2.8)} />
+            <path d="M 265 730 Q 335 715 405 730" ${strokeOnly(2.8)} />
+          `
+        },
+        {
+          title: "Coelhinho na Sorveteria",
+          draw: () => `
+            ${drawAwning(42, 46, 616, 94, 8)}
+            ${drawFloorLine(565)}
+            <rect x="195" y="162" width="310" height="64" rx="16" ${strokeFill(3.6)} />
+            <text x="350" y="204" text-anchor="middle" font-size="25" font-weight="800" fill="#FFFFFF" stroke="#000000" stroke-width="1.8">SORVETERIA FOFA</text>
+            ${drawCharacter("bunny", 350, 445, { scale: 1.38, acc: "bow", mood: "happy" })}
+            ${drawCounter(540, true)}
+            <!-- Casquinhas de sorvete gigantes no balcão -->
+            ${[145, 225, 475, 555].map(sx => `
+              <polygon points="${sx - 24},485 ${sx + 24},485 ${sx},542" ${strokeFill(3.4)} />
+              <circle cx="${sx}" cy="468" r="24" ${strokeFill(3.4)} />
+              <circle cx="${sx}" cy="436" r="20" ${strokeFill(3.4)} />
+              <circle cx="${sx}" cy="412" r="7" ${strokeFill(2.8)} />
+            `).join("")}
+            <!-- Taça de sundae no centro -->
+            <path d="M 310 492 L 390 492 L 372 532 L 328 532 Z" ${strokeFill(3.4)} />
+            <rect x="330" y="532" width="40" height="10" rx="4" ${strokeFill(3)} />
+            <circle cx="335" cy="478" r="18" ${strokeFill(3.2)} />
+            <circle cx="365" cy="478" r="18" ${strokeFill(3.2)} />
+            <circle cx="350" cy="458" r="18" ${strokeFill(3.2)} />
+            <circle cx="350" cy="436" r="7" ${strokeFill(2.8)} />
+            ${drawHeart(135, 305, 0.8, 2.8)}
+            ${drawSparkle(565, 305, 16, 2.8)}
+          `
+        },
+        {
+          title: "Raposinha no Chá da Tarde",
+          draw: () => `
+            ${drawFloorLine(610)}
+            ${drawWindow(235, 78, 230, 200, "day")}
+            ${drawBunting(40, 56, 660, 56, 8)}
+            ${drawCharacter("fox", 350, 455, { scale: 1.35, acc: "bow", mood: "happy" })}
+            <!-- Mesa redonda de chá -->
+            <ellipse cx="350" cy="575" rx="235" ry="52" ${strokeFill(3.8)} />
+            <path d="M 115 575 L 115 735 Q 175 765 235 735 Q 295 765 350 735 Q 405 765 465 735 Q 525 765 585 735 L 585 575" ${strokeFill(3.6)} />
+            <!-- Bule de chá fofo -->
+            <g transform="translate(230, 520)">
+              <path d="M -34 10 C -58 4 -62 -18 -40 -22" ${strokeOnly(4.5)} />
+              <path d="M 32 -12 C 56 -12 56 20 30 20" ${strokeOnly(4)} />
+              <ellipse cx="0" cy="6" rx="38" ry="30" ${strokeFill(3.5)} />
+              <ellipse cx="0" cy="-22" rx="20" ry="7" ${strokeFill(3.2)} />
+              <circle cx="0" cy="-32" r="7" ${strokeFill(3)} />
+              ${drawFlower(0, 8, 12, 2.4)}
+            </g>
+            <!-- Xícara e torre de cupcakes -->
+            ${drawCup(350, 545, 0.95, true)}
+            ${drawCupcake(465, 535, 0.95)}
+            ${drawCupcake(518, 542, 0.85)}
+            ${drawPottedPlant(92, 665, 0.9, "leaf")}
+            ${drawPottedPlant(608, 665, 0.9, "leaf")}
+          `
+        },
+        {
+          title: "Gatinho no Quarto Aconchegante",
+          draw: () => `
+            ${drawFloorLine(615)}
+            ${drawStringLights(55, 78, 645, 78, 9)}
+            ${drawWindow(445, 130, 185, 200, "night")}
+            ${drawWallFrame(95, 155, 115, 125, "star")}
+            ${drawWallFrame(235, 175, 95, 95, "heart")}
+            <!-- Cama aconchegante -->
+            <rect x="115" y="420" width="380" height="190" rx="26" ${strokeFill(3.8)} />
+            <!-- Travesseiros -->
+            <rect x="145" y="440" width="145" height="82" rx="24" ${strokeFill(3.5)} />
+            <rect x="315" y="440" width="145" height="82" rx="24" ${strokeFill(3.5)} />
+            ${drawCharacter("cat", 305, 500, { scale: 1.28, acc: "pajama", mood: "calm" })}
+            <!-- Cobertor fofinho cobrindo -->
+            <path d="M 105 555 Q 305 525 505 555 L 505 685 L 105 685 Z" ${strokeFill(3.8)} />
+            <path d="M 105 595 Q 305 568 505 595" ${strokeOnly(3)} />
+            <rect x="125" y="685" width="24" height="32" rx="6" ${strokeFill(3.5)} />
+            <rect x="461" y="685" width="24" height="32" rx="6" ${strokeFill(3.5)} />
+            <!-- Criado-mudo com abajur -->
+            <rect x="528" y="545" width="108" height="140" rx="12" ${strokeFill(3.6)} />
+            <line x1="528" y1="615" x2="636" y2="615" ${strokeOnly(3)} />
+            <circle cx="582" cy="580" r="6" ${strokeFill(2.5)} />
+            <circle cx="582" cy="650" r="6" ${strokeFill(2.5)} />
+            <path d="M 550 512 L 566 465 L 598 465 L 614 512 Z" ${strokeFill(3.2)} />
+            <rect x="574" y="512" width="16" height="33" rx="4" ${strokeFill(3.2)} />
+            ${drawRug(315, 755, 205, 34)}
+          `
+        },
+        {
+          title: "Ursinho na Árvore de Natal",
+          draw: () => `
+            ${drawFloorLine(650)}
+            ${drawWindow(75, 95, 175, 195, "snow")}
+            ${drawStringLights(50, 58, 650, 58, 9)}
+            <!-- Grande Árvore de Natal -->
+            <rect x="425" y="595" width="50" height="75" rx="6" ${strokeFill(3.6)} />
+            <polygon points="450,155 325,335 575,335" ${strokeFill(3.8)} />
+            <polygon points="450,245 295,465 605,465" ${strokeFill(3.8)} />
+            <polygon points="450,355 265,610 635,610" ${strokeFill(3.8)} />
+            ${drawStar(450, 145, 30, 3.5)}
+            <!-- Bolinhas de Natal -->
+            ${[[415,285],[485,295],[380,415],[450,395],[520,425],[345,555],[425,540],[505,555],[565,575]].map(([bx, by]) =>
+              `<circle cx="${bx}" cy="${by}" r="16" ${strokeFill(3)} />`
+            ).join("")}
+            <!-- Ursinho com gorro de Papai Noel -->
+            ${drawCharacter("bear", 195, 565, { scale: 1.38, acc: "santa", mood: "happy" })}
+            <!-- Presentes embaixo da árvore -->
+            <rect x="305" y="625" width="95" height="82" rx="8" ${strokeFill(3.6)} />
+            <line x1="352" y1="625" x2="352" y2="707" ${strokeOnly(4)} />
+            <line x1="305" y1="666" x2="400" y2="666" ${strokeOnly(4)} />
+            <rect x="435" y="640" width="85" height="72" rx="8" ${strokeFill(3.6)} />
+            <line x1="477" y1="640" x2="477" y2="712" ${strokeOnly(4)} />
+            <rect x="535" y="615" width="75" height="92" rx="8" ${strokeFill(3.6)} />
+            <line x1="572" y1="615" x2="572" y2="707" ${strokeOnly(4)} />
+            ${drawRug(360, 755, 240, 36)}
+          `
+        },
+        {
+          title: "Pandinha na Barraquinha de Frutas",
+          draw: () => `
+            ${drawSun(130, 105, 38)}
+            ${drawCloud(535, 110, 0.95)}
+            ${drawFloorLine(590)}
+            <rect x="95" y="195" width="18" height="395" ${strokeFill(3.5)} />
+            <rect x="587" y="195" width="18" height="395" ${strokeFill(3.5)} />
+            ${drawAwning(75, 145, 550, 88, 7)}
+            <rect x="215" y="250" width="270" height="54" rx="14" ${strokeFill(3.4)} />
+            <text x="350" y="286" text-anchor="middle" font-size="23" font-weight="800" fill="#FFFFFF" stroke="#000000" stroke-width="1.6">FRUTAS FRESCAS</text>
+            ${drawCharacter("panda", 350, 450, { scale: 1.35, acc: "strawhat", mood: "happy" })}
+            ${drawCounter(535, true)}
+            <!-- Melancia, abacaxi, laranjas e morangos -->
+            <path d="M 110 535 A 62 62 0 0 1 234 535 Z" ${strokeFill(3.5)} />
+            <path d="M 124 535 A 48 48 0 0 1 220 535 Z" ${strokeFill(2.8)} />
+            <circle cx="155" cy="512" r="3" fill="#000000" />
+            <circle cx="172" cy="502" r="3" fill="#000000" />
+            <circle cx="190" cy="512" r="3" fill="#000000" />
+            <!-- Abacaxi -->
+            <ellipse cx="555" cy="495" rx="32" ry="42" ${strokeFill(3.4)} />
+            <path d="M 555 452 L 535 422 L 550 438 L 555 415 L 562 438 L 578 422 Z" ${strokeFill(3)} />
+            <line x1="532" y1="485" x2="578" y2="505" ${strokeOnly(2.2)} />
+            <line x1="532" y1="505" x2="578" y2="485" ${strokeOnly(2.2)} />
+            ${drawStrawberry(455, 512, 1.0)}
+            ${drawStrawberry(495, 515, 0.95)}
+            <circle cx="320" cy="518" r="19" ${strokeFill(3.2)} />
+            <circle cx="362" cy="518" r="19" ${strokeFill(3.2)} />
+            <circle cx="341" cy="492" r="19" ${strokeFill(3.2)} />
+          `
+        },
+        {
+          title: "Cachorrinho no Cinema com Pipoca",
+          draw: () => `
+            <!-- Tela de cinema e cortinas -->
+            <rect x="115" y="70" width="470" height="255" rx="14" ${strokeFill(4)} />
+            <rect x="135" y="90" width="430" height="215" rx="6" ${strokeFill(2.8)} />
+            <!-- Cena fofa passando no filme -->
+            ${drawMoon(235, 160, 26)}
+            ${drawStar(475, 145, 16, 2.6)}
+            ${drawStar(360, 130, 12, 2.4)}
+            ${drawHeart(350, 225, 1.15, 3)}
+            <!-- Cortinas laterais -->
+            <path d="M 45 55 L 125 55 L 115 355 L 45 355 Z" ${strokeFill(3.5)} />
+            <path d="M 575 55 L 655 55 L 655 355 L 585 355 Z" ${strokeFill(3.5)} />
+            <!-- Poltronas de cinema -->
+            <rect x="85" y="475" width="155" height="210" rx="34" ${strokeFill(3.6)} />
+            <rect x="265" y="455" width="175" height="230" rx="36" ${strokeFill(3.8)} />
+            <rect x="465" y="475" width="155" height="210" rx="34" ${strokeFill(3.6)} />
+            ${drawCharacter("dog", 352, 545, { scale: 1.32, pose: "sit", acc: "glasses", mood: "happy" })}
+            <!-- Balde gigante de pipoca listrado -->
+            <path d="M 295 595 L 410 595 L 395 725 L 310 725 Z" ${strokeFill(3.6)} />
+            <line x1="328" y1="595" x2="334" y2="725" ${strokeOnly(3)} />
+            <line x1="352" y1="595" x2="352" y2="725" ${strokeOnly(3)} />
+            <line x1="376" y1="595" x2="370" y2="725" ${strokeOnly(3)} />
+            <circle cx="315" cy="585" r="16" ${strokeFill(3)} />
+            <circle cx="340" cy="576" r="18" ${strokeFill(3)} />
+            <circle cx="366" cy="578" r="18" ${strokeFill(3)} />
+            <circle cx="390" cy="586" r="15" ${strokeFill(3)} />
+            <!-- Refrigerante com canudo -->
+            <path d="M 485 605 L 545 605 L 538 705 L 492 705 Z" ${strokeFill(3.4)} />
+            <rect x="480" y="592" width="70" height="16" rx="6" ${strokeFill(3.2)} />
+            <line x1="515" y1="592" x2="532" y2="555" ${strokeOnly(3.5)} />
+          `
+        },
+        {
+          title: "Coelhinho Colhendo Morangos",
+          draw: () => `
+            ${drawSun(575, 110, 42)}
+            ${drawCloud(155, 118, 1.0)}
+            ${drawCloud(365, 96, 0.85)}
+            ${drawHills(415)}
+            <!-- Cercadinho de madeira -->
+            <line x1="40" y1="455" x2="660" y2="455" ${strokeOnly(4)} />
+            <line x1="40" y1="505" x2="660" y2="505" ${strokeOnly(4)} />
+            ${[75, 155, 235, 315, 395, 475, 555, 625].map(fx =>
+              `<rect x="${fx - 10}" y="425" width="20" height="105" rx="6" ${strokeFill(3.2)} />`
+            ).join("")}
+            <!-- Arbustos de morangueiro -->
+            <path d="M 45 655 C 45 575 155 565 185 615 C 215 575 305 585 305 655 Z" ${strokeFill(3.5)} />
+            <path d="M 425 655 C 425 575 535 565 565 615 C 595 575 660 585 660 655 Z" ${strokeFill(3.5)} />
+            ${drawStrawberry(115, 615, 1.05)}
+            ${drawStrawberry(185, 632, 1.05)}
+            ${drawStrawberry(255, 615, 1.05)}
+            ${drawStrawberry(485, 620, 1.05)}
+            ${drawStrawberry(565, 632, 1.05)}
+            ${drawStrawberry(622, 612, 1.0)}
+            ${drawCharacter("bunny", 355, 565, { scale: 1.38, acc: "strawhat", mood: "happy" })}
+            <!-- Cesta cheia de morangos -->
+            <path d="M 295 660 L 425 660 L 410 745 L 310 745 Z" ${strokeFill(3.6)} />
+            ${drawStrawberry(325, 645, 0.9)}
+            ${drawStrawberry(360, 638, 0.95)}
+            ${drawStrawberry(395, 645, 0.9)}
+            ${drawFlower(125, 735, 15, 2.8)}
+            ${drawFlower(575, 735, 15, 2.8)}
+          `
+        },
+        {
+          title: "Capivara Fazendo Yoga",
+          draw: () => `
+            ${drawFloorLine(615)}
+            ${drawWindow(225, 85, 250, 235, "day")}
+            ${drawPottedPlant(115, 565, 1.25, "leaf")}
+            ${drawPottedPlant(585, 565, 1.25, "cactus")}
+            ${drawWallFrame(85, 125, 95, 110, "flower")}
+            ${drawWallFrame(520, 125, 95, 110, "star")}
+            <!-- Tapete de yoga -->
+            <polygon points="155,635 545,635 615,755 85,755" ${strokeFill(3.8)} />
+            <line x1="175" y1="660" x2="525" y2="660" ${strokeOnly(2.4)} />
+            <line x1="115" y1="730" x2="585" y2="730" ${strokeOnly(2.4)} />
+            <!-- Capivara em pose de lótus com laranjinha -->
+            ${drawCharacter("capybara", 350, 565, { scale: 1.48, pose: "yoga", acc: "orange", mood: "calm" })}
+            <!-- Velinhas aromáticas e incenso -->
+            <rect x="145" y="685" width="32" height="45" rx="6" ${strokeFill(3.2)} />
+            <path d="M 161 662 Q 152 675 161 685 Q 170 675 161 662 Z" ${strokeFill(2.6)} />
+            <rect x="520" y="692" width="32" height="38" rx="6" ${strokeFill(3.2)} />
+            <path d="M 536 668 Q 527 680 536 692 Q 545 680 536 668 Z" ${strokeFill(2.6)} />
+            ${drawSparkle(225, 425, 15, 2.6)}
+            ${drawSparkle(475, 425, 15, 2.6)}
+          `
+        },
+        {
+          title: "Gatinho Decorando Cupcakes",
+          draw: () => `
+            ${drawFloorLine(575)}
+            ${drawBunting(42, 60, 658, 60, 8)}
+            ${drawWallFrame(95, 145, 115, 120, "heart")}
+            ${drawWallFrame(490, 145, 115, 120, "flower")}
+            ${drawCharacter("cat", 350, 445, { scale: 1.38, acc: "chef", mood: "happy" })}
+            <!-- Saco de confeitar na patinha -->
+            <polygon points="395,435 450,405 462,438" ${strokeFill(3.2)} />
+            ${drawCounter(540, false)}
+            <!-- 5 Cupcakes lindos para colorir -->
+            ${drawCupcake(135, 505, 1.2)}
+            ${drawCupcake(240, 505, 1.2)}
+            ${drawCupcake(350, 500, 1.35)}
+            ${drawCupcake(460, 505, 1.2)}
+            ${drawCupcake(565, 505, 1.2)}
+            <!-- Pote de granulados -->
+            <rect x="145" y="615" width="65" height="82" rx="12" ${strokeFill(3.4)} />
+            <rect x="138" y="600" width="79" height="18" rx="6" ${strokeFill(3.2)} />
+            <rect x="490" y="615" width="65" height="82" rx="12" ${strokeFill(3.4)} />
+            <rect x="483" y="600" width="79" height="18" rx="6" ${strokeFill(3.2)} />
+            ${drawHeart(350, 295, 0.85, 2.8)}
+          `
+        },
+        {
+          title: "Ursinho com Telescópio",
+          draw: () => `
+            ${drawMoon(545, 135, 48)}
+            ${drawStar(135, 115, 18, 3)}
+            ${drawStar(275, 95, 14, 2.8)}
+            ${drawStar(395, 155, 20, 3)}
+            ${drawStar(195, 225, 12, 2.6)}
+            ${drawStar(605, 255, 14, 2.8)}
+            <!-- Planeta Saturno fofo no céu -->
+            <circle cx="315" cy="245" r="28" ${strokeFill(3.2)} />
+            <ellipse cx="315" cy="245" rx="54" ry="13" transform="rotate(-18 315 245)" ${strokeOnly(3.2)} />
+            ${drawHills(535)}
+            ${drawTree(100, 475, 1.0, true)}
+            ${drawTree(600, 475, 1.0, true)}
+            <!-- Ursinho olhando as estrelas -->
+            ${drawCharacter("bear", 245, 575, { scale: 1.35, acc: "beanie", mood: "happy" })}
+            <!-- Telescópio em tripé -->
+            <line x1="435" y1="535" x2="365" y2="735" ${strokeOnly(5)} />
+            <line x1="435" y1="535" x2="505" y2="735" ${strokeOnly(5)} />
+            <line x1="435" y1="535" x2="435" y2="745" ${strokeOnly(5)} />
+            <g transform="translate(435, 510) rotate(-26)">
+              <rect x="-85" y="-18" width="165" height="36" rx="10" ${strokeFill(3.8)} />
+              <rect x="70" y="-24" width="26" height="48" rx="6" ${strokeFill(3.6)} />
+              <rect x="-105" y="-11" width="24" height="22" rx="5" ${strokeFill(3.4)} />
+            </g>
+            ${drawBookStack(145, 725, 0.95)}
+          `
+        },
+        {
+          title: "Raposinha no Trem nas Montanhas",
+          draw: () => `
+            <!-- Interior aconchegante do vagão de trem -->
+            <rect x="24" y="24" width="652" height="792" ${strokeFill(3.8)} />
+            <!-- Grande janela panorâmica do trem -->
+            <rect x="85" y="95" width="530" height="325" rx="28" ${strokeFill(4)} />
+            <!-- Montanhas e pinheiros pela janela -->
+            ${drawSun(525, 165, 30)}
+            ${drawCloud(215, 175, 0.78)}
+            <path d="M 85 375 L 210 215 L 335 355 L 465 205 L 615 375 L 615 420 L 85 420 Z" ${strokeFill(3.4)} />
+            ${drawTree(155, 365, 0.65, true)}
+            ${drawTree(545, 365, 0.65, true)}
+            <!-- Poltronas do vagão -->
+            <rect x="75" y="475" width="195" height="265" rx="34" ${strokeFill(3.8)} />
+            <rect x="430" y="475" width="195" height="265" rx="34" ${strokeFill(3.8)} />
+            ${drawCharacter("fox", 185, 555, { scale: 1.32, pose: "sit", acc: "scarf", mood: "happy" })}
+            <!-- Mesinha central do trem -->
+            <rect x="265" y="595" width="170" height="22" rx="8" ${strokeFill(3.6)} />
+            <rect x="338" y="617" width="24" height="135" rx="6" ${strokeFill(3.5)} />
+            ${drawCup(315, 568, 0.85, true)}
+            ${drawCupcake(388, 566, 0.8)}
+            <!-- Mala vintage no banco oposto -->
+            <rect x="465" y="545" width="125" height="92" rx="14" ${strokeFill(3.6)} />
+            <path d="M 505 545 L 505 525 L 550 525 L 550 545" ${strokeOnly(4)} />
+            <line x1="495" y1="545" x2="495" y2="637" ${strokeOnly(3)} />
+            <line x1="560" y1="545" x2="560" y2="637" ${strokeOnly(3)} />
+          `
+        },
+        {
+          title: "Coelhinho na Casa na Árvore",
+          draw: () => `
+            ${drawSun(575, 110, 40)}
+            ${drawCloud(145, 115, 0.95)}
+            ${drawHills(635)}
+            <!-- Tronco gigante da árvore -->
+            <path d="M 275 816 L 295 455 L 405 455 L 425 816 Z" ${strokeFill(4)} />
+            <!-- Copa frondosa -->
+            <circle cx="175" cy="245" r="105" ${strokeFill(3.8)} />
+            <circle cx="525" cy="245" r="105" ${strokeFill(3.8)} />
+            <circle cx="350" cy="175" r="120" ${strokeFill(3.8)} />
+            <circle cx="350" cy="260" r="115" fill="#FFFFFF" stroke="none" />
+            <!-- Casinha de madeira na árvore -->
+            <rect x="205" y="255" width="290" height="215" rx="10" ${strokeFill(4)} />
+            <polygon points="175,268 350,155 525,268" ${strokeFill(4)} />
+            <!-- Varanda e janela -->
+            <rect x="245" y="305" width="95" height="95" rx="12" ${strokeFill(3.5)} />
+            <circle cx="420" cy="345" r="38" ${strokeFill(3.5)} />
+            ${drawCharacter("bunny", 292, 370, { scale: 0.9, pose: "wave", mood: "happy" })}
+            <rect x="180" y="455" width="340" height="24" rx="8" ${strokeFill(3.8)} />
+            <!-- Escada de corda descendo -->
+            <line x1="315" y1="479" x2="315" y2="765" ${strokeOnly(3.8)} />
+            <line x1="385" y1="479" x2="385" y2="765" ${strokeOnly(3.8)} />
+            ${[520, 565, 610, 655, 700, 745].map(ry => `<line x1="315" y1="${ry}" x2="385" y2="${ry}" ${strokeOnly(4)} />`).join("")}
+            ${drawFlower(125, 735, 16, 2.8)}
+            ${drawFlower(575, 735, 16, 2.8)}
+            ${drawBunting(195, 290, 505, 290, 6)}
+          `
+        },
+        {
+          title: "Festa do Pijama dos Bichinhos",
+          draw: () => `
+            ${drawFloorLine(605)}
+            ${drawStringLights(45, 68, 655, 68, 10)}
+            ${drawBunting(45, 118, 655, 118, 8)}
+            ${drawWindow(245, 165, 210, 175, "night")}
+            ${drawWallFrame(85, 185, 110, 115, "star")}
+            ${drawWallFrame(505, 185, 110, 115, "heart")}
+            <!-- Tapete gigante de festa -->
+            ${drawRug(350, 685, 285, 82)}
+            <!-- Travesseiros espalhados -->
+            <rect x="85" y="545" width="110" height="65" rx="22" transform="rotate(-12 140 578)" ${strokeFill(3.4)} />
+            <rect x="505" y="545" width="110" height="65" rx="22" transform="rotate(12 560 578)" ${strokeFill(3.4)} />
+            <!-- 4 Bichinhos de pijama comemorando juntos! -->
+            ${drawCharacter("bear", 165, 535, { scale: 1.08, pose: "sit", acc: "pajama", mood: "happy" })}
+            ${drawCharacter("cat", 290, 515, { scale: 1.05, pose: "sit", acc: "pajama", mood: "happy" })}
+            ${drawCharacter("bunny", 415, 515, { scale: 1.05, pose: "sit", acc: "pajama", mood: "happy" })}
+            ${drawCharacter("panda", 538, 535, { scale: 1.08, pose: "sit", acc: "pajama", mood: "happy" })}
+            <!-- Comidinhas no meio da roda -->
+            ${drawCake(350, 675, 0.95)}
+            ${drawCup(230, 695, 0.8, true)}
+            ${drawCup(470, 695, 0.8, true)}
+            ${drawDonut(165, 715, 22)}
+            ${drawDonut(535, 715, 22)}
+            ${drawStar(225, 395, 14, 2.6)}
+            ${drawHeart(350, 380, 0.85, 2.8)}
+            ${drawStar(475, 395, 14, 2.6)}
+          `
+        }
+      ];
+
+      /* =====================================================================
+         5. RENDERIZAÇÃO DAS PÁGINAS (FOLHA DE ROSTO + TESTE DE CORES + 35 CENAS)
+         ===================================================================== */
+      function buildCoverPage() {
+        const svg = `
+          <svg class="page-svg" viewBox="0 0 700 920" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="672" height="892" rx="34" ${strokeFill(4.5)} />
+            <rect x="28" y="28" width="644" height="864" rx="26" ${strokeOnly(2.4)} stroke-dasharray="10 8" />
+
+            <!-- Cantos decorativos com flores e corações -->
+            ${drawFlower(66, 68, 22, 3.2)}
+            ${drawFlower(634, 68, 22, 3.2)}
+            ${drawFlower(66, 852, 22, 3.2)}
+            ${drawFlower(634, 852, 22, 3.2)}
+            ${drawHeart(118, 66, 0.75, 2.8)}
+            ${drawHeart(582, 66, 0.75, 2.8)}
+            ${drawStar(165, 72, 13, 2.8)}
+            ${drawStar(535, 72, 13, 2.8)}
+            ${drawSparkle(118, 850, 15, 2.8)}
+            ${drawSparkle(582, 850, 15, 2.8)}
+
+            <!-- Bichinhos dando boas-vindas -->
+            ${drawCharacter("bear", 245, 225, { scale: 1.05, pose: "wave", mood: "happy" })}
+            ${drawCharacter("cat", 455, 225, { scale: 1.05, pose: "wave", acc: "bow", mood: "happy" })}
+            ${drawHeart(350, 165, 1.05, 3.2)}
+
+            <!-- Título vazado para colorir -->
+            <text x="350" y="395" text-anchor="middle" font-size="68" font-weight="900" fill="#FFFFFF" stroke="#000000" stroke-width="3.2" letter-spacing="1">Cantinho Fofo</text>
+            <text x="350" y="445" text-anchor="middle" font-size="22" font-weight="700" fill="#000000" letter-spacing="2">LIVRO DE COLORIR COZY &amp; CUTE</text>
+            <text x="350" y="476" text-anchor="middle" font-size="16" font-weight="600" fill="#000000">35 Ilustrações Exclusivas para Relaxar e Desestressar</text>
+
+            <!-- Moldura "Este livro pertence a:" -->
+            <rect x="105" y="535" width="490" height="165" rx="28" ${strokeFill(3.8)} />
+            <text x="350" y="588" text-anchor="middle" font-size="24" font-weight="800" fill="#000000">Este livro pertence a:</text>
+            <line x1="155" y1="658" x2="545" y2="658" ${strokeOnly(3)} stroke-dasharray="6 8" />
+
+            <!-- Arranjo inferior fofo para colorir -->
+            ${drawCup(175, 795, 0.95, true)}
+            ${drawCupcake(350, 795, 1.05)}
+            ${drawPottedPlant(525, 795, 0.95, "succulent")}
+            ${drawStar(262, 795, 14, 2.8)}
+            ${drawStar(438, 795, 14, 2.8)}
+          </svg>
+        `;
+        return `<section class="kdp-page" aria-label="Folha de Rosto">${svg}</section>`;
+      }
+
+      function buildSwatchPage() {
+        let boxes = "";
+        const cols = 6;
+        const rows = 6;
+        const startX = 64;
+        const startY = 175;
+        const cellW = 96;
+        const cellH = 82;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = startX + c * cellW;
+            const y = startY + r * cellH;
+            boxes += `
+              <rect x="${x}" y="${y}" width="80" height="54" rx="14" ${strokeFill(3)} />
+              <line x1="${x + 6}" y1="${y + 70}" x2="${x + 74}" y2="${y + 70}" ${strokeOnly(1.8)} />
+            `;
+          }
+        }
+
+        const palettes = [
+          { name: "Café & Caramelo", x: 64 },
+          { name: "Jardim Pastel", x: 214 },
+          { name: "Noite Estrelada", x: 364 },
+          { name: "Doces & Frutas", x: 514 }
+        ];
+        const palSvg = palettes.map(p => `
+          <rect x="${p.x}" y="730" width="134" height="122" rx="18" ${strokeFill(3)} />
+          <text x="${p.x + 67}" y="758" text-anchor="middle" font-size="13.5" font-weight="800" fill="#000000">${p.name}</text>
+          <circle cx="${p.x + 32}" cy="794" r="14" ${strokeFill(2.6)} />
+          <circle cx="${p.x + 67}" cy="794" r="14" ${strokeFill(2.6)} />
+          <circle cx="${p.x + 102}" cy="794" r="14" ${strokeFill(2.6)} />
+          <circle cx="${p.x + 48}" cy="828" r="14" ${strokeFill(2.6)} />
+          <circle cx="${p.x + 86}" cy="828" r="14" ${strokeFill(2.6)} />
+        `).join("");
+
+        const svg = `
+          <svg class="page-svg" viewBox="0 0 700 920" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="672" height="892" rx="30" ${strokeFill(4)} />
+            ${drawSparkle(72, 72, 16, 2.8)}
+            ${drawSparkle(628, 72, 16, 2.8)}
+            <text x="350" y="88" text-anchor="middle" font-size="46" font-weight="900" fill="#FFFFFF" stroke="#000000" stroke-width="2.6">Teste de Cores</text>
+            <text x="350" y="122" text-anchor="middle" font-size="15.5" font-weight="700" fill="#000000">Teste suas canetinhas Touch, Posca, marcadores e lápis de cor antes de pintar!</text>
+            <text x="350" y="144" text-anchor="middle" font-size="13.5" fill="#000000">Anote o número ou nome da cor na linha abaixo de cada quadrinho.</text>
+
+            ${boxes}
+
+            <line x1="64" y1="686" x2="636" y2="686" ${strokeOnly(2.4)} stroke-dasharray="8 8" />
+            <text x="350" y="714" text-anchor="middle" font-size="18" font-weight="800" fill="#000000">Paletas Aconchegantes — Crie suas Combinações Favoritas</text>
+            ${palSvg}
+          </svg>
+        `;
+        return `<section class="kdp-page" aria-label="Página de Teste de Cores">${svg}</section>`;
+      }
+
+      function buildScenePage(scene, index) {
+        const num = String(index + 1).padStart(2, "0");
+        const clipId = `clip-scene-${num}`;
+        const svg = `
+          <div class="scene-svg-wrap">
+            <svg class="page-svg" viewBox="0 0 700 840" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="${clipId}">
+                  <rect x="24" y="24" width="652" height="792" rx="26" />
+                </clipPath>
+              </defs>
+              <rect x="24" y="24" width="652" height="792" rx="26" fill="#FFFFFF" />
+              <g clip-path="url(#${clipId})">
+                ${scene.draw()}
+              </g>
+              <rect x="24" y="24" width="652" height="792" rx="26" fill="none" stroke="#000000" stroke-width="4.5" />
+              <rect x="14" y="14" width="672" height="812" rx="32" fill="none" stroke="#000000" stroke-width="2" />
+            </svg>
+          </div>
+          <footer class="scene-footer">
+            <span class="scene-footer-title">${num} · ${scene.title}</span>
+            <span class="scene-footer-num">Cantinho Fofo · ${num}/35</span>
+          </footer>
+        `;
+
+        const antiBleed = `
+          <section class="kdp-page anti-bleed-page" aria-label="Folha Branca Anti-Mancha">
+            <div class="anti-bleed-screen-hint">
+              <strong>Folha Branca Anti-Mancha (Página Verso)</strong>
+              Esta página sai 100% em branco no PDF impresso, protegendo o próximo desenho contra manchas de canetinhas hidrocor e marcadores à base de álcool.
+            </div>
+          </section>
+        `;
+
+        return `<section class="kdp-page" aria-label="Desenho ${num}: ${scene.title}">${svg}</section>${antiBleed}`;
+      }
+
+      function renderBook() {
+        const root = document.getElementById("bookRoot");
+        let html = "";
+        html += buildCoverPage();
+        html += buildSwatchPage();
+        for (let i = 0; i < SCENES.length; i++) {
+          html += buildScenePage(SCENES[i], i);
+        }
+        root.innerHTML = html;
+      }
+
+      window.toggleAntiBleed = function () {
+        const body = document.body;
+        const btn = document.getElementById("btnAntiBleed");
+        const counter = document.getElementById("pageCounter");
+        const active = body.classList.toggle("anti-bleed-on");
+        btn.classList.toggle("active", active);
+        if (active) {
+          counter.textContent = "72 páginas (Modo Anti-Mancha ATIVO)";
+          btn.textContent = "✅ Modo Anti-Mancha ATIVO (folha branca entre desenhos)";
+        } else {
+          counter.textContent = "37 páginas (Padrão)";
+          btn.textContent = "🛡️ Modo Anti-Mancha (folha branca entre desenhos)";
+        }
+      };
+
+      renderBook();
+    })();
+  </script>
+</body>
+</html>
