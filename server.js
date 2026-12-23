@@ -44,6 +44,7 @@ const checkoutLimiter = criarRateLimiter({
 
 const CHAVE_PIX = PIX_DEFAULTS.chave;
 const PRECO_CANTINHO_PDF = 12.90;
+const PRECO_FAZENDINHA_PDF = 9.90;
 const PRECO_BUMP_GUARDIOES = 9.90;
 const PRECO_CANTINHO_COM_BUMP = 22.80;
 const PRECO_GUARDIOES_SERIE = 14.90;
@@ -93,6 +94,13 @@ const ARQUIVOS_ENTREGA = {
     tipo: 'html',
     permitidoPara: (produto) => produto === 'cantinho_pdf' || produto === 'combo_pintura',
   },
+  'fazendinha.pdf': {
+    caminho: 'Fazendinha-Fofa-Colorir.pdf',
+    nomeDownload: 'Fazendinha-Fofa-Colorir.pdf',
+    titulo: 'Fazendinha Fofa — Desenhos Cozy & Cute para Colorir (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto) => produto === 'fazendinha_pdf' || produto === 'combo_pintura',
+  },
   'guardioes-vol1.pdf': {
     caminho: 'Guardioes-Vol1-Rio-de-Plastico.pdf',
     nomeDownload: 'Guardioes-Vol1-Rio-de-Plastico.pdf',
@@ -117,11 +125,21 @@ const ARQUIVOS_ENTREGA = {
     permitidoPara: (produto, orderBump) =>
       produto === 'guardioes_serie' || produto === 'combo_pintura' || Boolean(orderBump),
   },
+  'guardioes-vol4.pdf': {
+    caminho: 'Guardioes-Vol4-Energia-do-Sol.pdf',
+    nomeDownload: 'Guardioes-Vol4-Energia-do-Sol.pdf',
+    titulo: 'Os Guardiões Vol. 4 — O Segredo da Energia do Sol (PDF)',
+    tipo: 'pdf',
+    permitidoPara: (produto, orderBump) =>
+      produto === 'guardioes_serie' || produto === 'combo_pintura' || Boolean(orderBump),
+  },
 };
 
 const CAPAS_PUBLICAS = {
   '/capas/cantinho-fofo.jpg': 'capa-cantinho-fofo-kdp.jpg',
+  '/capas/fazendinha.jpg': 'capa-fazendinha.jpg',
   '/capas/guardioes.jpg': 'capa-guardioes-planeta-verde.jpg',
+  '/capas/guardioes-vol4.jpg': 'capa-guardioes-vol4.jpg',
 };
 
 // =============================
@@ -874,15 +892,20 @@ async function tratarApi(req, res, urlObj) {
     let descricaoProduto = 'Cantinho Fofo — PDF de Pintura 35 Cenas Cozy & Cute';
     let valor = PRECO_CANTINHO_PDF;
 
-    if (produtoInput === 'guardioes_serie') {
+    if (produtoInput === 'fazendinha_pdf') {
+      produto = 'fazendinha_pdf';
+      orderBumpEfetivo = false;
+      descricaoProduto = 'Fazendinha Fofa — PDF de Colorir Cozy & Cute';
+      valor = PRECO_FAZENDINHA_PDF;
+    } else if (produtoInput === 'guardioes_serie') {
       produto = 'guardioes_serie';
       orderBumpEfetivo = false;
-      descricaoProduto = 'Coleção Os Guardiões do Planeta Verde — Vols. 1, 2 e 3 em PDF';
+      descricaoProduto = 'Coleção Os Guardiões do Planeta Verde — Vols. 1, 2, 3 e 4 em PDF';
       valor = PRECO_GUARDIOES_SERIE;
     } else if (produtoInput === 'combo_pintura') {
       produto = 'combo_pintura';
       orderBumpEfetivo = true;
-      descricaoProduto = 'Super Combo Editora: Cantinho Fofo 35 Págs + Modo Anti-Mancha + Guardiões Vols. 1, 2 e 3';
+      descricaoProduto = 'Super Combo Editora: Todos os 5 Livros/PDFs (Cantinho Fofo + Fazendinha Fofa + Guardiões Vols. 1 a 4)';
       valor = PRECO_COMBO_PINTURA;
     } else {
       produto = 'cantinho_pdf';
